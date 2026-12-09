@@ -1,0 +1,85 @@
+# AI prompt log
+
+Every prompt given to the AI agent (Claude Code) while designing and building this
+project, verbatim and in order. Kept as the "AI proficiency" deliverable.
+
+Agent: Claude Code. Process: requirements were discussed and a design document was
+approved before any code was written (see `docs/superpowers/specs/`).
+
+## 2026-12-09 — Design session
+
+**1.**
+> cool! im going through and interview , i want you to help me plan it, and implement it,
+> Its pretty straight forward, we will need postgress, docker compose ready
+> python based , NLP and llm extractor and classifier, it needs to ve S.O.L.I.D no file passes 400 rows. has one responsibility, each function has only one reason to change open for extending closed for modification. type safe code should be 30% of entire code 70% should be tests, no other agent / developer should be able to break our code.
+> for llm we need to have solid evaluators , traces locally , pydantic objects lets start planning sending yoy the interview file learn it most important is to answer on business requirements.
+
+**2.** (attached the assignment PDF, `Senior_SWE_Home_Assignment.pdf`)
+
+**3.**
+> Basiclly i would have given 1 file per pod , but since we are not going to raise eks here, will do it all in process or raise a sub process for each file while the main process is orchestration, the one thing that bugs me in this design is the kill switch to stop mid flight
+
+**4.**
+> yes sounds good 👌 lets go over entities design, documents, runs, ect list all entities we will need and full erd invision
+
+**5.**
+> arnt we bloating the tokens? isint char start and end enough?
+>
+> instead of job attempt just jobs , with status.
+> whats the diff between jobs and stage job? unify them and add stage column
+>
+> we will also need to keep track on llm / model prompt version ect.. tokens in / out latency
+>
+> and on traces we will show maybe entire input outputs for debugging
+
+**6.**
+> i would like to save the doc file size as well , and i want us to decide what is the appropriate sizing to process and if bigger send to a normalizer func that splits to parts since i was thinking if we get a doc of 100 mega i think its too big for llm
+
+**7.**
+> yes it works . i want us to get back to schema, i want our nlp and everything to be easily extended by the entire team not just developers, researches and product without additional deploy, so i want extanded entity ruler evaluation for the spAcy and prompts
+>
+> all in the db , seeded from jsons in code,
+>
+> and spaCy needs to put confidence column as well so we will have
+> high
+> low
+> review
+>
+> where our llm will know to go over low and review and go over contextual entities
+> and in those cases llm should be fed with entire section paragraph
+>
+> and we can think of escalation layers
+> from low cost to high where we feed more context / bigger model
+
+**8.**
+> i think i would like to be more specific in config and split it to prompts and evaluators
+>
+> and instead of eval cases "golden set"
+>
+> and eval runs lets keep json locally not on db .
+
+**9.**
+> evaluator belongs to spacy it extands its a rule based
+
+**10.**
+> yes we would also need llm as a judge and a structure for the entire evaluation process
+> maybe we have too many evaluation words and our db table should be named spacy entityRuler
+
+**11.**
+> the category list should include all spacy defaults .
+
+**12.**
+> lets create the documents needed erd and interfaces functional and dependencies needed , i do want us to use real llm ( you can use and interface for it( locally use prompting cli yourself, and put apikey in env and ill put a key there later and will send them for testing ) and lmk if i am missing any doc
+> diagrams needed
+> erd  and indexing .
+> data flow
+> workflow / event components flow,
+> error handling and recovery flow ,
+> security ,
+> monitoring on each stage/feature with bottlenecks alerting
+
+**13.** (set as a session goal: "verify we covered all requirements from interview document")
+> verified?
+
+**14.** (in answer to "Do you approve the design so I can write the implementation plan and start building?")
+> yep. i think we might want to classify every number we see in document usually numbers are important

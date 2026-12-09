@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.superpowers/
+.import_linter_cache/
+eval_reports/*
+!eval_reports/baseline.json
+conversation.txt
+.DS_Store
