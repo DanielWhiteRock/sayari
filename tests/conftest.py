@@ -2,6 +2,8 @@
 
 import os
 from collections.abc import Iterator
+from pathlib import Path
+from typing import TYPE_CHECKING
 
 # Docker Desktop on macOS cannot mount its socket into the Ryuk reaper container.
 # The container is stopped by the fixture's context manager instead.
@@ -13,6 +15,9 @@ from testcontainers.postgres import PostgresContainer
 
 from docpipe.infrastructure.db.migrate import upgrade
 from docpipe.infrastructure.db.tables import metadata
+
+if TYPE_CHECKING:
+    from docpipe.infrastructure.db.uow import SqlUnitOfWork
 
 
 @pytest.fixture(scope="session")
@@ -41,3 +46,23 @@ def clean_db(engine: Engine) -> Engine:
 def conn(clean_db: Engine) -> Iterator[Connection]:
     with clean_db.connect() as connection:
         yield connection
+
+
+@pytest.fixture
+def uow(clean_db: Engine) -> "SqlUnitOfWork":
+    from docpipe.infrastructure.db.uow import SqlUnitOfWork
+
+    return SqlUnitOfWork(clean_db)
+
+
+@pytest.fixture(scope="session")
+def seeds_dir() -> Path:
+    return Path(__file__).resolve().parents[1] / "seeds"
+
+
+@pytest.fixture
+def seeded(uow: "SqlUnitOfWork", seeds_dir: Path) -> "SqlUnitOfWork":
+    from docpipe.infrastructure.seeds.loader import load_seeds
+
+    load_seeds(uow, seeds_dir)
+    return uow

@@ -40,6 +40,13 @@ def timestamp(name: str, nullable: bool = False) -> Column[object]:
     return Column(name, DateTime(timezone=True), nullable=nullable)
 
 
+def created_now() -> Column[object]:
+    """A created_at column the database fills in."""
+    return Column(
+        "created_at", DateTime(timezone=True), nullable=False, server_default=text("now()")
+    )
+
+
 documents = Table(
     "documents",
     metadata,
@@ -116,7 +123,7 @@ prompts = Table(
     Column("template", Text, nullable=False),
     Column("status", Text, nullable=False),
     Column("created_by", Text, nullable=False),
-    timestamp("created_at"),
+    created_now(),
     UniqueConstraint("name", "version", name="uq_prompts_name_version"),
     one_of("kind", enums.PromptKind, "prompts"),
     one_of("status", enums.ConfigStatus, "prompts"),
@@ -197,7 +204,7 @@ entity_ruler_patterns = Table(
     Column("confidence", Text, nullable=False),
     Column("status", Text, nullable=False),
     Column("created_by", Text, nullable=False),
-    timestamp("created_at"),
+    created_now(),
     one_of("confidence", enums.NlpConfidence, "entity_ruler_patterns"),
     one_of("status", enums.ConfigStatus, "entity_ruler_patterns"),
     Index("ix_entity_ruler_patterns_version", "ruleset_version"),
@@ -229,7 +236,7 @@ golden_set = Table(
     Column("text", Text, nullable=False),
     Column("expected", JSONB, nullable=False),
     Column("created_by", Text, nullable=False),
-    timestamp("created_at"),
+    created_now(),
     one_of("target_stage", enums.Stage, "golden_set"),
     Index("ix_golden_set_dataset_stage", "dataset", "target_stage"),
 )
