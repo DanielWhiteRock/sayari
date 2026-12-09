@@ -1,0 +1,26 @@
+[importlinter]
+root_package = docpipe
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = Layers: entrypoints over application and infrastructure over domain
+type = layers
+layers =
+    docpipe.entrypoints
+    docpipe.application | docpipe.infrastructure
+    docpipe.domain
+
+[importlinter:contract:pure-core]
+name = Domain and application do not import frameworks or drivers
+type = forbidden
+source_modules =
+    docpipe.domain
+    docpipe.application
+forbidden_modules =
+    sqlalchemy
+    fastapi
+    spacy
+    anthropic
+    psycopg
+    alembic
+    structlog
