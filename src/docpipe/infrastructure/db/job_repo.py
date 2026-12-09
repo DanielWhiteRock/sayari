@@ -1,11 +1,12 @@
 """Jobs: one stage of one run. The queue, the lease and the stage timestamps."""
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from uuid import UUID
 
-from sqlalchemy import Connection, Row, insert, select, update
+from sqlalchemy import ColumnElement, Connection, Row, func, insert, or_, select, update
 
 from docpipe.domain.enums import JobStatus, Stage
+from docpipe.domain.errors import LeaseLost
 from docpipe.domain.records import JobRecord
 from docpipe.infrastructure.db import tables as t
 
@@ -18,6 +19,12 @@ REQUEUED: dict[str, object] = {
     "ended_at": None,
     "last_error": None,
 }
+
+
+def is_claimable(now: datetime) -> ColumnElement[bool]:
+    """Pending, or running with a lease that has run out."""
+    expired = (t.jobs.c.status == JobStatus.RUNNING.value) & (t.jobs.c.lease_expires_at < now)
+    return or_(t.jobs.c.status == JobStatus.PENDING.value, expired)
 
 
 def to_job(row: Row[tuple[object, ...]]) -> JobRecord:
@@ -73,3 +80,75 @@ class SqlJobRepository:
             .values(**REQUEUED)
         )
         return result.rowcount == 1
+
+    def claimable(self, stage: Stage, now: datetime, limit: int) -> list[JobRecord]:
+        """Oldest claimable jobs of a stage, skipping rows another transaction holds."""
+        query = (
+            select(t.jobs)
+            .where(t.jobs.c.stage == stage.value, is_claimable(now))
+            .order_by(t.jobs.c.created_at)
+            .limit(limit)
+            .with_for_update(skip_locked=True)
+        )
+        return [to_job(row) for row in self._conn.execute(query)]
+
+    def claim(
+        self, job_id: UUID, owner: str, now: datetime, lease_seconds: int
+    ) -> JobRecord | None:
+        """Take the job if it is claimable. One atomic update, so one claimer wins."""
+        statement = (
+            update(t.jobs)
+            .where(t.jobs.c.id == job_id, is_claimable(now))
+            .values(
+                status=JobStatus.RUNNING.value,
+                lease_owner=owner,
+                lease_expires_at=now + timedelta(seconds=lease_seconds),
+                attempts=t.jobs.c.attempts + 1,
+                started_at=func.coalesce(t.jobs.c.started_at, now),
+            )
+            .returning(t.jobs)
+        )
+        row = self._conn.execute(statement).first()
+        return to_job(row) if row else None
+
+    def heartbeat(self, job_id: UUID, owner: str, now: datetime, lease_seconds: int) -> bool:
+        result = self._conn.execute(
+            update(t.jobs)
+            .where(
+                t.jobs.c.id == job_id,
+                t.jobs.c.lease_owner == owner,
+                t.jobs.c.status == JobStatus.RUNNING.value,
+            )
+            .values(lease_expires_at=now + timedelta(seconds=lease_seconds))
+        )
+        return result.rowcount == 1
+
+    def assert_owned(self, job_id: UUID, owner: str, now: datetime) -> None:
+        """Lock the job row and fail unless this owner still holds a live lease."""
+        query = select(t.jobs).where(t.jobs.c.id == job_id).with_for_update()
+        job = to_job(self._conn.execute(query).one())
+        expired = job.lease_expires_at is None or job.lease_expires_at < now
+        if job.status is not JobStatus.RUNNING or job.lease_owner != owner or expired:
+            raise LeaseLost(f"job {job_id} is no longer owned by {owner}")
+
+    def set_checkpoint(self, job_id: UUID, offset: int) -> None:
+        self._conn.execute(update(t.jobs).where(t.jobs.c.id == job_id).values(checkpoint=offset))
+
+    def succeed(self, job_id: UUID, now: datetime) -> None:
+        self._finish(job_id, JobStatus.SUCCEEDED, now, error=None)
+
+    def fail(self, job_id: UUID, now: datetime, error: str) -> None:
+        self._finish(job_id, JobStatus.FAILED, now, error)
+
+    def _finish(self, job_id: UUID, status: JobStatus, now: datetime, error: str | None) -> None:
+        self._conn.execute(
+            update(t.jobs)
+            .where(t.jobs.c.id == job_id)
+            .values(
+                status=status.value,
+                ended_at=now,
+                last_error=error,
+                lease_owner=None,
+                lease_expires_at=None,
+            )
+        )
