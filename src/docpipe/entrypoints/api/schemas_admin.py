@@ -1,6 +1,6 @@
 """Request and response bodies of the admin API."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -71,6 +71,14 @@ class GoldenBody(BaseModel):
     model_config = Strict
 
     cases: Annotated[list[GoldenCase], Field(min_length=1, max_length=1000)]
+
+
+class EvaluationBody(BaseModel):
+    model_config = Strict
+
+    kind: Literal["prompt", "ruleset", "ladder"]
+    version: Annotated[str, Field(min_length=1, max_length=100)]
+    activate: bool = False
 
 
 class GoldenResult(BaseModel):

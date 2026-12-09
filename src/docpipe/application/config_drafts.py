@@ -84,6 +84,8 @@ class CreateRulesetDraft:
         with self._uow.begin() as tx:
             removed = set(changes.remove_ids)
             kept = [item for item in tx.config.active_ruleset().patterns if item.id not in removed]
+            if not kept and not changes.add:
+                raise InvalidConfig("a ruleset needs at least one pattern")
             try:
                 self._validate([*kept, *changes.add])
             except ValueError as error:

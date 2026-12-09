@@ -83,3 +83,6 @@ approved before any code was written (see `docs/superpowers/specs/`).
 
 **14.** (in answer to "Do you approve the design so I can write the implementation plan and start building?")
 > yep. i think we might want to classify every number we see in document usually numbers are important
+
+**15.** (sent while Task 17, evaluation, was being built; 13 document files and one `ground_truth` file attached)
+> here is the golden sets, please analyse them  extract + classify all tokens yourself seed the golden set ( each should have expected tokens) then run the system evals to see it catches everything, then run them from /process api you built, check all route , make a nice ui, and claude cmd see all is as expected, then your /goal is to finish the interview requirements and tests with 30 different documents from the web, that are not the golden set, see we are not in overfitting. before each test , analyse the previous, learn and improve. we want to make any error once and grow our platform from it

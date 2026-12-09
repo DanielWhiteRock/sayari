@@ -54,7 +54,7 @@ class ClaudeCliClassifier:
             "--json-schema", self._schema, "--system-prompt", prompt.system,
         ]  # fmt: skip
         raw_request: dict[str, object] = {"argv": argv, "stdin": prompt.user}
-        reply = self._reply(argv, prompt.user, raw_request)
+        reply = cli_reply(self._run, argv, prompt.user, self._timeout_s, raw_request)
         seen: dict[str, Any] = {"raw_request": raw_request, "raw_response": reply}
         try:
             requested = [token.token_id for token in request.tokens]
@@ -63,22 +63,25 @@ class ClaudeCliClassifier:
             raise LlmInvalidOutput(str(error), usage=cli_usage(reply), **seen) from error
         return ClassificationResponse(results=results, usage=cli_usage(reply), **seen)
 
-    def _reply(self, argv: list[str], stdin: str, raw_request: dict[str, object]) -> dict[str, Any]:
-        """Run the CLI and return its JSON object, mapping each way it can fail."""
-        try:
-            done = self._run(argv, stdin, self._timeout_s)
-        except subprocess.TimeoutExpired as error:
-            raise LlmTimeout("the Claude CLI timed out", raw_request=raw_request) from error
-        except OSError as error:
-            raise LlmUnavailable(f"cannot run the Claude CLI: {error}") from error
-        if done.returncode != 0:
-            raise LlmUnavailable(f"the Claude CLI exited with {done.returncode}")
-        try:
-            reply = json.loads(done.stdout)
-        except json.JSONDecodeError as error:
-            raise LlmInvalidOutput("the Claude CLI did not print JSON") from error
-        if not isinstance(reply, dict):
-            raise LlmInvalidOutput("the Claude CLI printed JSON that is not an object")
-        if reply.get("is_error"):
-            raise LlmUnavailable("the Claude CLI reported an error", raw_response=reply)
-        return reply
+
+def cli_reply(
+    run: Runner, argv: list[str], stdin: str, timeout_s: float, raw_request: dict[str, object]
+) -> dict[str, Any]:
+    """Run the CLI and return its JSON object, mapping each way it can fail."""
+    try:
+        done = run(argv, stdin, timeout_s)
+    except subprocess.TimeoutExpired as error:
+        raise LlmTimeout("the Claude CLI timed out", raw_request=raw_request) from error
+    except OSError as error:
+        raise LlmUnavailable(f"cannot run the Claude CLI: {error}") from error
+    if done.returncode != 0:
+        raise LlmUnavailable(f"the Claude CLI exited with {done.returncode}")
+    try:
+        reply = json.loads(done.stdout)
+    except json.JSONDecodeError as error:
+        raise LlmInvalidOutput("the Claude CLI did not print JSON") from error
+    if not isinstance(reply, dict):
+        raise LlmInvalidOutput("the Claude CLI printed JSON that is not an object")
+    if reply.get("is_error"):
+        raise LlmUnavailable("the Claude CLI reported an error", raw_response=reply)
+    return reply

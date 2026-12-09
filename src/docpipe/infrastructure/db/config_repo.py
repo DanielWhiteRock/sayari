@@ -105,6 +105,29 @@ class SqlConfigRepository:
             raise LookupError(f"no active prompt named {name!r}")
         return to_prompt(row)
 
+    def prompt_by_version(self, name: str, version: int) -> PromptVersion:
+        query = select(t.prompts).where(t.prompts.c.name == name, t.prompts.c.version == version)
+        row = self._conn.execute(query).first()
+        if row is None:
+            raise LookupError(f"prompt {name!r} has no version {version}")
+        return to_prompt(row)
+
+    def ruleset_status(self, version: int) -> ConfigStatus:
+        patterns = t.entity_ruler_patterns
+        query = select(patterns.c.status).where(patterns.c.ruleset_version == version).limit(1)
+        status = self._conn.execute(query).scalar_one_or_none()
+        if status is None:
+            raise LookupError(f"ruleset version {version} does not exist")
+        return ConfigStatus(status)
+
+    def ladder_status(self, version: int) -> ConfigStatus:
+        tiers = t.escalation_tiers
+        query = select(tiers.c.status).where(tiers.c.ladder_version == version).limit(1)
+        status = self._conn.execute(query).scalar_one_or_none()
+        if status is None:
+            raise LookupError(f"ladder version {version} does not exist")
+        return ConfigStatus(status)
+
     def create_prompt_draft(
         self, name: str, kind: PromptKind, template: str, created_by: str
     ) -> PromptVersion:

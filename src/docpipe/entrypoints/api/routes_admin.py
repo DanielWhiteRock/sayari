@@ -18,11 +18,13 @@ from docpipe.application.config_drafts import (
     GetActiveConfig,
     UpsertGoldenCases,
 )
+from docpipe.application.evaluation.models import EvalReport
 from docpipe.domain.config_models import NewTier, RulesetChanges
 from docpipe.domain.enums import ConfigStatus
 from docpipe.domain.errors import InvalidConfig
 from docpipe.entrypoints.api.deps import Uow
 from docpipe.entrypoints.api.schemas_admin import (
+    EvaluationBody,
     GoldenBody,
     GoldenResult,
     LadderBody,
@@ -32,6 +34,7 @@ from docpipe.entrypoints.api.schemas_admin import (
     RulesetBody,
     RulesetDraft,
 )
+from docpipe.entrypoints.wiring_eval import build_evaluation
 from docpipe.infrastructure.nlp.pattern_validation import validate_patterns
 from docpipe.infrastructure.settings import Settings
 
@@ -87,3 +90,13 @@ def create_ladder(body: LadderBody, uow: Uow) -> LadderDraft:
 @router.post("/golden-set")
 def upsert_golden(body: GoldenBody, uow: Uow) -> GoldenResult:
     return GoldenResult(upserted=UpsertGoldenCases(uow).execute(body.cases))
+
+
+@router.post("/evaluations")
+def evaluate(body: EvaluationBody, request: Request, uow: Uow) -> EvalReport:
+    """Score a version against the golden set; activate it if asked and it passes.
+
+    Runs in the request: with a real model this takes as long as the golden set needs.
+    """
+    settings: Settings = request.app.state.settings
+    return build_evaluation(settings, uow).execute(body.kind, body.version, body.activate)
