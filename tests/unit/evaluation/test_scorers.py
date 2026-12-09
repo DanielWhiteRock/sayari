@@ -18,7 +18,8 @@ HIGH = NlpConfidence.HIGH
 def test_extraction_f1_on_known_counts() -> None:
     case = extraction_case(range(10))
     found = [entity(p) for p in range(8)]
-    found += [entity(8, "ORG"), entity(9).model_copy(update={"char_end": 58, "text": "Juli"})]
+    found += [entity(8).model_copy(update={"char_end": 52, "text": "Indi"})]
+    found += [entity(9).model_copy(update={"char_end": 58, "text": "Juli"})]
     result = extraction_f1([case], [found], threshold=0.8)
     assert result.value == pytest.approx(0.8) and result.passed
     assert (result.details["true_positives"], result.details["false_positives"]) == (8, 2)
@@ -30,8 +31,8 @@ def test_extraction_f1_reports_each_type() -> None:
     cases = [extraction_case([0, 1]), extraction_case([2, 3], "ORG")]
     outputs = [[entity(0), entity(1)], [entity(2, "ORG")]]
     per_type = extraction_f1(cases, outputs, threshold=0.5).details["per_type"]
-    assert per_type["PERSON"] == {"precision": 1.0, "recall": 1.0, "f1": 1.0, "expected": 2}
-    assert per_type["ORG"]["recall"] == 0.5 and per_type["ORG"]["precision"] == 1.0
+    assert per_type["PERSON"] == {"recall": 1.0, "type_agreement": 1.0, "expected": 2}
+    assert per_type["ORG"]["recall"] == 0.5
 
 
 def test_extraction_f1_with_nothing_expected_and_nothing_found_is_perfect() -> None:
@@ -85,3 +86,75 @@ def test_operations_reports_escalation_and_valid_output_rate() -> None:
     assert result.details["resolved_at_tier"] == {"1": 0.75, "2": 0.25}
     assert result.details["valid_output_rate"] == 0.75
     assert result.details["input_tokens"] == 1000 and result.details["mean_latency_ms"] == 225
+
+
+def with_expected(case, **changes):  # type: ignore[no-untyped-def]
+    """The case with its first expected entity changed, or with case-level fields added."""
+    expected = {**case.expected}
+    entity_changes = {k: v for k, v in changes.items() if k in ("alt_types", "optional", "type")}
+    if entity_changes:
+        expected["entities"] = [
+            {**expected["entities"][0], **entity_changes},
+            *expected["entities"][1:],
+        ]
+    if "annotated_types" in changes:
+        expected["annotated_types"] = changes["annotated_types"]
+    return case.model_copy(update={"expected": expected})
+
+
+def test_an_alternative_type_is_accepted() -> None:
+    case = with_expected(extraction_case([0], "FAC"), alt_types=["LOC"])
+    assert extraction_f1([case], [[entity(0, "LOC")]], threshold=0.8).value == 1.0
+    assert extraction_f1([case], [[entity(0, "FAC")]], threshold=0.8).value == 1.0
+    other = extraction_f1([case], [[entity(0, "PERSON")]], threshold=0.8)
+    assert other.value == 1.0 and other.details["type_agreement"] == 0.0
+
+
+def test_an_optional_entity_is_neither_required_nor_an_error() -> None:
+    case = with_expected(extraction_case([0, 1]), optional=True)
+    both = extraction_f1([case], [[entity(0), entity(1)]], threshold=0.8)
+    assert both.value == 1.0 and both.details["true_positives"] == 1
+    assert extraction_f1([case], [[entity(1)]], threshold=0.8).value == 1.0
+    wrong_type = extraction_f1([case], [[entity(0, "ORG"), entity(1)]], threshold=0.8)
+    assert wrong_type.value == 1.0, "a find on an optional span never counts against the system"
+
+
+def test_a_find_overlapping_an_optional_span_is_ignored() -> None:
+    case = with_expected(extraction_case([0, 1]), optional=True)
+    shorter = entity(0).model_copy(update={"char_end": 3, "text": "Alp"})
+    assert extraction_f1([case], [[shorter, entity(1)]], threshold=0.8).value == 1.0
+
+
+def test_a_dataset_that_annotates_only_some_types_ignores_the_rest() -> None:
+    case = with_expected(extraction_case([0, 1], "LOC"), annotated_types=["PERSON", "LOC", "ORG"])
+    found = [entity(0, "GPE"), entity(1, "FAC"), entity(4, "CARDINAL"), entity(5, "COMPANY")]
+    result = extraction_f1([case], [found], threshold=0.8)
+    assert result.details["true_positives"] == 2
+    assert result.details["type_agreement"] == 1.0, "GPE and FAC count as LOC when coarse"
+    assert result.details["false_positives"] == 1, "COMPANY is ORG, annotated, and not expected"
+    high = [entity(0, "GPE", HIGH), entity(4, "CARDINAL", HIGH), entity(5, "ORG", HIGH)]
+    band = high_band_precision([case], [high], threshold=0.98)
+    assert band.details == {"high_tokens": 2, "correct": 1}
+
+
+def test_high_band_ignores_optional_spans() -> None:
+    case = with_expected(extraction_case([0, 1]), optional=True)
+    band = high_band_precision([case], [[entity(0, band=HIGH), entity(1, band=HIGH)]], 0.98)
+    assert band.details == {"high_tokens": 1, "correct": 1}
+
+
+def test_extraction_score_is_about_spans_and_reports_type_agreement_apart() -> None:
+    case = extraction_case(range(4))
+    found = [entity(0), entity(1), entity(2, "ORG"), entity(3, "GPE")]
+    result = extraction_f1([case], [found], threshold=0.8)
+    assert result.value == 1.0, "the span was found; the label is the classifier's to settle"
+    assert result.details["type_agreement"] == 0.5
+    per_type = result.details["per_type"]["PERSON"]
+    assert per_type["recall"] == 1.0 and per_type["type_agreement"] == 0.5
+
+
+def test_a_high_token_with_the_wrong_type_counts_against_the_high_band() -> None:
+    case = extraction_case(range(2))
+    found = [entity(0, band=HIGH), entity(1, "ORG", band=HIGH)]
+    band = high_band_precision([case], [found], threshold=0.98)
+    assert band.details == {"high_tokens": 2, "correct": 1}

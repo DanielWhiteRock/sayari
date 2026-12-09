@@ -59,7 +59,7 @@ def test_command_exits_one_when_the_gate_fails_and_two_on_a_bad_version(
 
 def test_command_can_save_the_baseline(seeded: SqlUnitOfWork, env: Path) -> None:
     assert evaluate.main(["--kind", "ruleset", "--version", "1", "--save-baseline"]) == 0
-    assert json.loads((env / "baseline.json").read_text())["golden_size"] == 52
+    assert json.loads((env / "baseline.json").read_text())["golden_size"] == 56
 
 
 def test_admin_evaluations_endpoint_returns_the_report(

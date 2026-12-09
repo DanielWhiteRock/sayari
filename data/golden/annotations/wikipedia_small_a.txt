@@ -1,0 +1,21 @@
+Eiffel Tower | FAC
+Wikipedia | ORG | PRODUCT,WORK_OF_ART | ?
+Eiffel Tower | FAC
+French | LANGUAGE | NORP
+Tour Eiffel | FAC | PERSON,ORG,WORK_OF_ART | ?
+Champ de Mars | LOC | FAC,GPE
+Paris | GPE
+France | GPE
+Gustave Eiffel | PERSON
+1887 | DATE
+1889 | DATE
+La dame de fer | FAC | WORK_OF_ART,PERSON,ORG | ?
+French | LANGUAGE | NORP
+Iron Lady | FAC | WORK_OF_ART,PERSON | ?
+1889 | DATE
+World's Fair | EVENT
+French Revolution | EVENT
+France | GPE
+France | GPE
+one | CARDINAL | | ?
+4.0 | CARDINAL | | ?

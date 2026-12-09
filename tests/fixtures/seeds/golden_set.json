@@ -1,0 +1,896 @@
+{
+ "cases": [
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "John Smith works at Acme Corp, located at 123 Main St.",
+   "expected": {
+    "entities": [
+     {
+      "text": "John Smith",
+      "type": "PERSON",
+      "char_start": 0,
+      "char_end": 10
+     },
+     {
+      "text": "Acme Corp",
+      "type": "ORG",
+      "char_start": 20,
+      "char_end": 29
+     },
+     {
+      "text": "123 Main St",
+      "type": "ADDRESS",
+      "char_start": 42,
+      "char_end": 53
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Northwind Holdings reported revenue of $4.2 million, up 12% from last year.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Northwind Holdings",
+      "type": "ORG",
+      "char_start": 0,
+      "char_end": 18
+     },
+     {
+      "text": "$4.2 million",
+      "type": "MONEY",
+      "char_start": 39,
+      "char_end": 51
+     },
+     {
+      "text": "12%",
+      "type": "PERCENT",
+      "char_start": 56,
+      "char_end": 59
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "The agreement was signed on 2024-03-15 by Maria Lopez.",
+   "expected": {
+    "entities": [
+     {
+      "text": "2024-03-15",
+      "type": "DATE",
+      "char_start": 28,
+      "char_end": 38
+     },
+     {
+      "text": "Maria Lopez",
+      "type": "PERSON",
+      "char_start": 42,
+      "char_end": 53
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Send the parcel to 45 Oak Avenue before March 3, 2025.",
+   "expected": {
+    "entities": [
+     {
+      "text": "45 Oak Avenue",
+      "type": "ADDRESS",
+      "char_start": 19,
+      "char_end": 32
+     },
+     {
+      "text": "March 3, 2025",
+      "type": "DATE",
+      "char_start": 40,
+      "char_end": 53
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Brightline Technologies hired 250 engineers in Berlin.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Brightline Technologies",
+      "type": "ORG",
+      "char_start": 0,
+      "char_end": 23
+     },
+     {
+      "text": "250",
+      "type": "CARDINAL",
+      "char_start": 30,
+      "char_end": 33
+     },
+     {
+      "text": "Berlin",
+      "type": "GPE",
+      "char_start": 47,
+      "char_end": 53
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Invoice 48213 totals $1,250.00 and is due on 2025-01-31.",
+   "expected": {
+    "entities": [
+     {
+      "text": "48213",
+      "type": "CARDINAL",
+      "char_start": 8,
+      "char_end": 13
+     },
+     {
+      "text": "$1,250.00",
+      "type": "MONEY",
+      "char_start": 21,
+      "char_end": 30
+     },
+     {
+      "text": "2025-01-31",
+      "type": "DATE",
+      "char_start": 45,
+      "char_end": 55
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Harbor Bank raised its rate by 0.5 percent.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Harbor Bank",
+      "type": "ORG",
+      "char_start": 0,
+      "char_end": 11
+     },
+     {
+      "text": "0.5 percent",
+      "type": "PERCENT",
+      "char_start": 31,
+      "char_end": 42
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Dr. Emily Chen joined Vertex Labs on 12 June 2023.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Emily Chen",
+      "type": "PERSON",
+      "char_start": 4,
+      "char_end": 14
+     },
+     {
+      "text": "Vertex Labs",
+      "type": "ORG",
+      "char_start": 22,
+      "char_end": 33
+     },
+     {
+      "text": "12 June 2023",
+      "type": "DATE",
+      "char_start": 37,
+      "char_end": 49
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Our office moved to 900 Market Street in San Francisco.",
+   "expected": {
+    "entities": [
+     {
+      "text": "900 Market Street",
+      "type": "ADDRESS",
+      "char_start": 20,
+      "char_end": 37
+     },
+     {
+      "text": "San Francisco",
+      "type": "GPE",
+      "char_start": 41,
+      "char_end": 54
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Kestrel Systems shipped 18 units worth €36,000.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Kestrel Systems",
+      "type": "ORG",
+      "char_start": 0,
+      "char_end": 15
+     },
+     {
+      "text": "18",
+      "type": "CARDINAL",
+      "char_start": 24,
+      "char_end": 26
+     },
+     {
+      "text": "€36,000",
+      "type": "MONEY",
+      "char_start": 39,
+      "char_end": 46
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Ahmed Khan and Sofia Rossi founded Lumen Partners in Milan.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Ahmed Khan",
+      "type": "PERSON",
+      "char_start": 0,
+      "char_end": 10
+     },
+     {
+      "text": "Sofia Rossi",
+      "type": "PERSON",
+      "char_start": 15,
+      "char_end": 26
+     },
+     {
+      "text": "Lumen Partners",
+      "type": "ORG",
+      "char_start": 35,
+      "char_end": 49
+     },
+     {
+      "text": "Milan",
+      "type": "GPE",
+      "char_start": 53,
+      "char_end": 58
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Margins fell to 7.5% while costs rose by $300 thousand.",
+   "expected": {
+    "entities": [
+     {
+      "text": "7.5%",
+      "type": "PERCENT",
+      "char_start": 16,
+      "char_end": 20
+     },
+     {
+      "text": "$300 thousand",
+      "type": "MONEY",
+      "char_start": 41,
+      "char_end": 54
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "The warehouse at 12 Mill Road stores 4,000 pallets.",
+   "expected": {
+    "entities": [
+     {
+      "text": "12 Mill Road",
+      "type": "ADDRESS",
+      "char_start": 17,
+      "char_end": 29
+     },
+     {
+      "text": "4,000",
+      "type": "CARDINAL",
+      "char_start": 37,
+      "char_end": 42
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Orion Industries will close its plant in Ohio on December 1, 2025.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Orion Industries",
+      "type": "ORG",
+      "char_start": 0,
+      "char_end": 16
+     },
+     {
+      "text": "Ohio",
+      "type": "GPE",
+      "char_start": 41,
+      "char_end": 45
+     },
+     {
+      "text": "December 1, 2025",
+      "type": "DATE",
+      "char_start": 49,
+      "char_end": 65
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Payment of 500 dollars was received from Peter Novak.",
+   "expected": {
+    "entities": [
+     {
+      "text": "500 dollars",
+      "type": "MONEY",
+      "char_start": 11,
+      "char_end": 22
+     },
+     {
+      "text": "Peter Novak",
+      "type": "PERSON",
+      "char_start": 41,
+      "char_end": 52
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Quarry Group owns 60% of Delta Limited.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Quarry Group",
+      "type": "ORG",
+      "char_start": 0,
+      "char_end": 12
+     },
+     {
+      "text": "60%",
+      "type": "PERCENT",
+      "char_start": 18,
+      "char_end": 21
+     },
+     {
+      "text": "Delta Limited",
+      "type": "ORG",
+      "char_start": 25,
+      "char_end": 38
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Contact Laura Bianchi at 77 King Street, London.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Laura Bianchi",
+      "type": "PERSON",
+      "char_start": 8,
+      "char_end": 21
+     },
+     {
+      "text": "77 King Street",
+      "type": "ADDRESS",
+      "char_start": 25,
+      "char_end": 39
+     },
+     {
+      "text": "London",
+      "type": "GPE",
+      "char_start": 41,
+      "char_end": 47
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Silverpine Inc acquired 3 startups for £9 million.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Silverpine Inc",
+      "type": "ORG",
+      "char_start": 0,
+      "char_end": 14
+     },
+     {
+      "text": "3",
+      "type": "CARDINAL",
+      "char_start": 24,
+      "char_end": 25
+     },
+     {
+      "text": "£9 million",
+      "type": "MONEY",
+      "char_start": 39,
+      "char_end": 49
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "The lease at 310 Park Avenue expires on 2026-06-30.",
+   "expected": {
+    "entities": [
+     {
+      "text": "310 Park Avenue",
+      "type": "ADDRESS",
+      "char_start": 13,
+      "char_end": 28
+     },
+     {
+      "text": "2026-06-30",
+      "type": "DATE",
+      "char_start": 40,
+      "char_end": 50
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Tomás García reported that 42 claims were filed in Madrid.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Tomás García",
+      "type": "PERSON",
+      "char_start": 0,
+      "char_end": 12
+     },
+     {
+      "text": "42",
+      "type": "CARDINAL",
+      "char_start": 27,
+      "char_end": 29
+     },
+     {
+      "text": "Madrid",
+      "type": "GPE",
+      "char_start": 51,
+      "char_end": 57
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Cobalt Corporation cut 15 percent of its 1,200 staff.",
+   "expected": {
+    "entities": [
+     {
+      "text": "Cobalt Corporation",
+      "type": "ORG",
+      "char_start": 0,
+      "char_end": 18
+     },
+     {
+      "text": "15 percent",
+      "type": "PERCENT",
+      "char_start": 23,
+      "char_end": 33
+     },
+     {
+      "text": "1,200",
+      "type": "CARDINAL",
+      "char_start": 41,
+      "char_end": 46
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "extraction",
+   "text": "Reference 0091 covers 7 items delivered to 5 Elm Court.",
+   "expected": {
+    "entities": [
+     {
+      "text": "0091",
+      "type": "CARDINAL",
+      "char_start": 10,
+      "char_end": 14
+     },
+     {
+      "text": "7",
+      "type": "CARDINAL",
+      "char_start": 22,
+      "char_end": 23
+     },
+     {
+      "text": "5 Elm Court",
+      "type": "ADDRESS",
+      "char_start": 43,
+      "char_end": 54
+     }
+    ]
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "John Smith works at Acme Corp, located at 123 Main St.",
+   "expected": {
+    "token": "John Smith",
+    "nlp_entity_type": "PERSON",
+    "classification": "PERSON"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "John Smith works at Acme Corp, located at 123 Main St.",
+   "expected": {
+    "token": "Acme Corp",
+    "nlp_entity_type": "ORG",
+    "classification": "COMPANY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "John Smith works at Acme Corp, located at 123 Main St.",
+   "expected": {
+    "token": "123 Main St",
+    "nlp_entity_type": "ADDRESS",
+    "classification": "ADDRESS"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Washington signed the bill before leaving for Mount Vernon.",
+   "expected": {
+    "token": "Washington",
+    "nlp_entity_type": "GPE",
+    "classification": "PERSON"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The delegation flew to Washington for the trade talks.",
+   "expected": {
+    "token": "Washington",
+    "nlp_entity_type": "PERSON",
+    "classification": "GPE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Apple released new quarterly guidance to its shareholders.",
+   "expected": {
+    "token": "Apple",
+    "nlp_entity_type": "ORG",
+    "classification": "COMPANY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Jordan Reed chaired the audit committee meeting.",
+   "expected": {
+    "token": "Jordan Reed",
+    "nlp_entity_type": "GPE",
+    "classification": "PERSON"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Shipments to Jordan resumed after the border reopened.",
+   "expected": {
+    "token": "Jordan",
+    "nlp_entity_type": "PERSON",
+    "classification": "GPE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Invoice 48213 totals $1,250.00 and is due on 2025-01-31.",
+   "expected": {
+    "token": "48213",
+    "nlp_entity_type": "CARDINAL",
+    "classification": "CARDINAL"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Invoice 48213 totals $1,250.00 and is due on 2025-01-31.",
+   "expected": {
+    "token": "$1,250.00",
+    "nlp_entity_type": "MONEY",
+    "classification": "MONEY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Invoice 48213 totals $1,250.00 and is due on 2025-01-31.",
+   "expected": {
+    "token": "2025-01-31",
+    "nlp_entity_type": "DATE",
+    "classification": "DATE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Revenue grew 12% compared with the prior quarter.",
+   "expected": {
+    "token": "12%",
+    "nlp_entity_type": "PERCENT",
+    "classification": "PERCENT"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The company was founded in 1998 by two engineers.",
+   "expected": {
+    "token": "1998",
+    "nlp_entity_type": "CARDINAL",
+    "classification": "DATE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Each container weighs 450 kilograms when full.",
+   "expected": {
+    "token": "450 kilograms",
+    "nlp_entity_type": "CARDINAL",
+    "classification": "QUANTITY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "She finished third in the regional sales ranking.",
+   "expected": {
+    "token": "third",
+    "nlp_entity_type": "ORDINAL",
+    "classification": "ORDINAL"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The board approved a budget of 2 million euros.",
+   "expected": {
+    "token": "2 million euros",
+    "nlp_entity_type": "MONEY",
+    "classification": "MONEY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Call the help desk on 555 0142 during office hours.",
+   "expected": {
+    "token": "555 0142",
+    "nlp_entity_type": "CARDINAL",
+    "classification": "CARDINAL"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The meeting starts at 9:30 am in the main hall.",
+   "expected": {
+    "token": "9:30 am",
+    "nlp_entity_type": "TIME",
+    "classification": "TIME"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Amazon opened a fulfilment centre near Leeds.",
+   "expected": {
+    "token": "Amazon",
+    "nlp_entity_type": "LOC",
+    "classification": "COMPANY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The expedition followed the Amazon for six weeks.",
+   "expected": {
+    "token": "Amazon",
+    "nlp_entity_type": "ORG",
+    "classification": "LOC"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Deliver the samples to 45 Oak Avenue by Friday.",
+   "expected": {
+    "token": "45 Oak Avenue",
+    "nlp_entity_type": "ADDRESS",
+    "classification": "ADDRESS"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The filing cites the Data Protection Act as its basis.",
+   "expected": {
+    "token": "Data Protection Act",
+    "nlp_entity_type": "ORG",
+    "classification": "LAW"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The manual is available in Spanish and Portuguese.",
+   "expected": {
+    "token": "Spanish",
+    "nlp_entity_type": "NORP",
+    "classification": "LANGUAGE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "French regulators opened an inquiry last month.",
+   "expected": {
+    "token": "French",
+    "nlp_entity_type": "LANGUAGE",
+    "classification": "NORP"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Travellers were diverted to Heathrow Airport overnight.",
+   "expected": {
+    "token": "Heathrow Airport",
+    "nlp_entity_type": "ORG",
+    "classification": "FAC"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The Model X sold out within two days of launch.",
+   "expected": {
+    "token": "Model X",
+    "nlp_entity_type": "ORG",
+    "classification": "PRODUCT"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Delegates gathered for the World Economic Forum in January.",
+   "expected": {
+    "token": "World Economic Forum",
+    "nlp_entity_type": "ORG",
+    "classification": "EVENT"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Chase approved the loan after reviewing the collateral.",
+   "expected": {
+    "token": "Chase",
+    "nlp_entity_type": "PERSON",
+    "classification": "COMPANY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Chase Morgan approved the loan after reviewing the collateral.",
+   "expected": {
+    "token": "Chase Morgan",
+    "nlp_entity_type": "ORG",
+    "classification": "PERSON"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The order contains 7 items and ships tomorrow.",
+   "expected": {
+    "token": "7",
+    "nlp_entity_type": "CARDINAL",
+    "classification": "CARDINAL"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Net margin improved to 18.4 percent in the second half.",
+   "expected": {
+    "token": "18.4 percent",
+    "nlp_entity_type": "PERCENT",
+    "classification": "PERCENT"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Harbor Bank raised its rate by 0.5 percent.",
+   "expected": {
+    "token": "Harbor Bank",
+    "nlp_entity_type": "ORG",
+    "classification": "COMPANY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The lease at 310 Park Avenue expires on 2026-06-30.",
+   "expected": {
+    "token": "310 Park Avenue",
+    "nlp_entity_type": "ADDRESS",
+    "classification": "ADDRESS"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Mercury levels in the sample exceeded the legal limit.",
+   "expected": {
+    "token": "Mercury",
+    "nlp_entity_type": "ORG",
+    "classification": "UNKNOWN"
+   }
+  }
+ ]
+}

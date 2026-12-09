@@ -29,8 +29,11 @@ from docpipe.infrastructure.settings import SPACY_DEFAULT_TYPES
 from tests.support.classification import rows
 from tests.support.fakes import FakeClock, RecordingSleeper
 
-SEEDS = Path(__file__).resolve().parents[2] / "seeds"
+SEEDS = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "seeds"
 USAGE = LlmUsage(input_tokens=100, output_tokens=20, latency_ms=5)
+EVERY_WORD = RulerPattern(
+    label="JUNK", pattern=[{"IS_ALPHA": True}], confidence=NlpConfidence.REVIEW
+)
 ZIP = RulerPattern(label="ZIP", pattern=[{"SHAPE": "ddddd"}], confidence=NlpConfidence.REVIEW)
 
 
@@ -134,9 +137,7 @@ def test_ruleset_draft_passing_is_activated_and_report_written(
 def test_ruleset_draft_failing_stays_draft_with_reasons(
     seeded: SqlUnitOfWork, tmp_path: Path
 ) -> None:
-    with seeded.begin() as tx:
-        every_id = [item.id for item in tx.config.active_ruleset().patterns if item.id]
-    version = ruleset_draft(seeded, RulesetChanges(add=[ZIP], remove_ids=every_id))
+    version = ruleset_draft(seeded, RulesetChanges(add=[EVERY_WORD]))
     report = evaluation(seeded, tmp_path, provider="none").execute("ruleset", version, True)
     assert report.passed is False and report.activated is False
     assert any(reason.startswith("extraction_f1") for reason in report.reasons)
@@ -186,7 +187,7 @@ def test_ladder_draft_is_scored_with_its_own_tiers(seeded: SqlUnitOfWork, tmp_pa
         "ladder", str(draft.version), activate=True
     )
     assert report.passed and report.activated
-    assert report.versions["ladder"] == 2 and classifier.calls == 2  # 30 cases, batches of 20
+    assert report.versions["ladder"] == 2 and classifier.calls == 2  # 34 cases, batches of 20
     operations = next(score for score in report.scores if score.name == "operations")
     assert operations.details["resolved_at_tier"] == {"1": 1.0}
 
@@ -199,7 +200,7 @@ def test_gate_fails_if_golden_set_shrank_against_baseline(
     version = ruleset_draft(seeded, RulesetChanges(add=[ZIP]))
     report = evaluation(seeded, tmp_path, provider="none").execute("ruleset", version, True)
     assert report.passed is False and report.activated is False
-    assert report.reasons == ["the golden set shrank: 52 cases, the baseline had 999"]
+    assert report.reasons == ["the golden set shrank: 56 cases, the baseline had 999"]
 
 
 def test_judge_below_agreement_is_reported_but_not_counted(
@@ -210,7 +211,7 @@ def test_judge_below_agreement_is_reported_but_not_counted(
     report = run.execute("prompt", prompt_id, activate=True)
     assert report.judge_agreement == 0.0 and report.judge_counted is False
     assert report.passed and report.activated
-    assert len(report.judge_verdicts) == 30 and report.judge_verdicts[0]["passed"] is False
+    assert len(report.judge_verdicts) == 34 and report.judge_verdicts[0]["passed"] is False
     assert any("not counted" in reason for reason in report.reasons)
     assert "judge_pass_rate" not in [s.name for s in report.scores if s.threshold is not None]
 
@@ -228,7 +229,7 @@ def test_a_trusted_judge_adds_a_gated_pass_rate(seeded: SqlUnitOfWork, tmp_path:
 def test_report_records_fingerprint_and_versions(seeded: SqlUnitOfWork, tmp_path: Path) -> None:
     run = evaluation(seeded, tmp_path, provider="none")
     report = run.execute("ruleset", "1", activate=False)
-    assert report.golden_size == 52 and len(report.golden_fingerprint) == 64
+    assert report.golden_size == 56 and len(report.golden_fingerprint) == 64
     assert (report.kind, report.version, report.provider) == ("ruleset", "1", "none")
     assert report.versions == {"ruleset": 1, "ladder": 1, "prompts": {"classify_v1": 1}}
     assert run.execute("ruleset", "1", activate=False).golden_fingerprint == (
@@ -241,7 +242,7 @@ def test_report_records_fingerprint_and_versions(seeded: SqlUnitOfWork, tmp_path
     with seeded.begin() as tx:
         tx.config.upsert_golden_cases([extra])
     changed = run.execute("ruleset", "1", activate=False)
-    assert changed.golden_size == 53 and changed.golden_fingerprint != report.golden_fingerprint
+    assert changed.golden_size == 57 and changed.golden_fingerprint != report.golden_fingerprint
 
 
 def test_evaluation_calls_are_not_written_to_llm_calls(

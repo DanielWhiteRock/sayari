@@ -1,0 +1,71 @@
+Marie Curie | PERSON
+Wikipedia | ORG | PRODUCT,WORK_OF_ART | ?
+Maria Salomea Skłodowska Curie | PERSON
+Skłodowska | PERSON
+7 November 1867 | DATE
+4 July 1934 | DATE
+Marie Curie | PERSON
+Polish | NORP
+French | NORP
+1903 | DATE
+Nobel Prize in Physics | WORK_OF_ART | EVENT | ?
+Pierre Curie | PERSON
+Henri Becquerel | PERSON
+1911 | DATE
+Nobel Prize in Chemistry | WORK_OF_ART | EVENT | ?
+Curie | PERSON
+first | ORDINAL
+Nobel Prize | WORK_OF_ART | EVENT | ?
+first | ORDINAL
+Nobel Prize | WORK_OF_ART | EVENT | ?
+Nobel Prize | WORK_OF_ART | EVENT | ?
+two | CARDINAL
+Pierre | PERSON
+first | ORDINAL
+Nobel Prize | WORK_OF_ART | EVENT | ?
+Curie | PERSON | NORP | ?
+five | CARDINAL
+Nobel Prizes | WORK_OF_ART | EVENT | ?
+1906 | DATE
+first | ORDINAL
+University of Paris | ORG
+Curie | PERSON
+Warsaw | GPE
+Russian Empire | GPE
+Flying University | ORG
+1891 | DATE
+Curie | PERSON
+Bronisława | PERSON
+Paris | GPE
+1895 | DATE
+Curie | PERSON
+Pierre | PERSON
+Pierre | PERSON
+1906 | DATE
+Paris | GPE
+Curie | PERSON
+first | ORDINAL
+Curie Institute | ORG
+Paris | GPE
+1920 | DATE
+Curie Institute | ORG
+Warsaw | GPE
+1932 | DATE
+First World War | EVENT
+X-ray | PRODUCT | | ?
+French | NORP
+Curie | PERSON
+Polish | NORP
+Polish | LANGUAGE | NORP
+Poland | GPE
+first | ORDINAL
+Pierre | PERSON
+Curie | PERSON
+1934 | DATE
+66 | DATE | CARDINAL
+Sancellemoz | FAC | ORG,GPE,LOC,PERSON
+Passy | GPE
+Haute-Savoie | GPE | LOC
+France | GPE
+First World War | EVENT
+4.0 | CARDINAL | | ?

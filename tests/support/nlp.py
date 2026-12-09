@@ -9,7 +9,7 @@ from docpipe.domain.entities import DocumentPart
 from docpipe.infrastructure.nlp.spacy_extractor import SpacyExtractor
 from docpipe.infrastructure.settings import SPACY_DEFAULT_TYPES
 
-SEEDS = Path(__file__).resolve().parents[2] / "seeds"
+SEEDS = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "seeds"
 
 
 def seed_ruleset() -> Ruleset:

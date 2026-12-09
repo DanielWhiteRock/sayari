@@ -57,7 +57,7 @@ def uow(clean_db: Engine) -> "SqlUnitOfWork":
 
 @pytest.fixture(scope="session")
 def seeds_dir() -> Path:
-    return Path(__file__).resolve().parents[1] / "seeds"
+    return Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "seeds"
 
 
 @pytest.fixture

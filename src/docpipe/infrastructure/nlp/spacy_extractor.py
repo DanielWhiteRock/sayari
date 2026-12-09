@@ -10,6 +10,7 @@ from docpipe.domain.entities import DocumentPart, ExtractedEntity
 from docpipe.domain.enums import NlpConfidence
 from docpipe.infrastructure.nlp.band_merge import RawSpan, merge_spans
 from docpipe.infrastructure.nlp.entities import to_entities
+from docpipe.infrastructure.nlp.span_cleanup import clean_spans
 
 MODEL_NAME = "en_core_web_sm"
 UNUSED_PIPES = ["parser", "lemmatizer", "tagger", "attribute_ruler"]
@@ -56,11 +57,12 @@ class SpacyExtractor:
     def _model_spans(self, text: str) -> list[RawSpan]:
         """Entities from the statistical model, limited to the configured types."""
         doc = load_model()(text)
-        return [
+        spans = [
             RawSpan(start=ent.start_char, end=ent.end_char, label=ent.label_)
             for ent in doc.ents
             if ent.label_ in self._extracted_types and ent.end_char > ent.start_char
         ]
+        return clean_spans(text, spans)
 
     def _ruler_spans(self, text: str) -> list[tuple[RawSpan, NlpConfidence]]:
         """Every rule match, with the band of the pattern that produced it."""

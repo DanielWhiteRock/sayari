@@ -172,3 +172,21 @@ def test_transaction_rolls_back_on_error(seeded: SqlUnitOfWork) -> None:
     with seeded.begin() as tx:
         count = tx.connection.execute(text("select count(*) from prompts where version = 2"))
         assert count.scalar_one() == 0
+
+
+def test_classification_cases_sharing_a_text_are_separate_rows(uow: SqlUnitOfWork) -> None:
+    def case(token: str, label: str) -> GoldenCase:
+        expected = {"token": token, "nlp_entity_type": "ORG", "classification": label}
+        return GoldenCase(
+            dataset="d",
+            target_stage=Stage.CLASSIFICATION,
+            text="Acme hired Ann.",
+            expected=expected,
+        )
+
+    with uow.begin() as tx:
+        tx.config.upsert_golden_cases([case("Acme", "COMPANY"), case("Ann", "PERSON")])
+        tx.config.upsert_golden_cases([case("Ann", "COMPANY")])
+        stored = tx.config.golden_cases("d", Stage.CLASSIFICATION)
+        labels = {item.expected["token"]: item.expected["classification"] for item in stored}
+        assert labels == {"Acme": "COMPANY", "Ann": "COMPANY"}

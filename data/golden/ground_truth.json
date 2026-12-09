@@ -1,0 +1,2670 @@
+{
+ "business_large_b": [
+  {
+   "text": "Oliver Grant",
+   "type": "PERSON"
+  },
+  {
+   "text": "Mateo Garcia",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "Austin",
+   "type": "LOC"
+  },
+  {
+   "text": "Summit Outdoor",
+   "type": "ORG"
+  },
+  {
+   "text": "Delta Mining",
+   "type": "ORG"
+  },
+  {
+   "text": "$250,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Marcus Bell",
+   "type": "PERSON"
+  },
+  {
+   "text": "Cobalt Systems",
+   "type": "ORG"
+  },
+  {
+   "text": "Amsterdam",
+   "type": "LOC"
+  },
+  {
+   "text": "Hannah Fischer",
+   "type": "PERSON"
+  },
+  {
+   "text": "Rahul Mehta",
+   "type": "PERSON"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Atlas Foods",
+   "type": "ORG"
+  },
+  {
+   "text": "Boston",
+   "type": "LOC"
+  },
+  {
+   "text": "Delta Mining",
+   "type": "ORG"
+  },
+  {
+   "text": "Evergreen Paper",
+   "type": "ORG"
+  },
+  {
+   "text": "$640,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Fatima Al-Sayed",
+   "type": "PERSON"
+  },
+  {
+   "text": "Tidal Water Utilities",
+   "type": "ORG"
+  },
+  {
+   "text": "Sydney",
+   "type": "LOC"
+  },
+  {
+   "text": "Sofia Rossi",
+   "type": "PERSON"
+  },
+  {
+   "text": "Lena Vogel",
+   "type": "PERSON"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Bluepeak Capital",
+   "type": "ORG"
+  },
+  {
+   "text": "Toronto",
+   "type": "LOC"
+  },
+  {
+   "text": "Evergreen Paper",
+   "type": "ORG"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.5 billion",
+   "type": "MONEY"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Emma Clarke",
+   "type": "PERSON"
+  },
+  {
+   "text": "Lumen Software",
+   "type": "ORG"
+  },
+  {
+   "text": "Lagos",
+   "type": "LOC"
+  },
+  {
+   "text": "Marcus Bell",
+   "type": "PERSON"
+  },
+  {
+   "text": "Liam O'Connor",
+   "type": "PERSON"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "Dubai",
+   "type": "LOC"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "Harbor Retail Group",
+   "type": "ORG"
+  },
+  {
+   "text": "$18 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Julia Svensson",
+   "type": "PERSON"
+  },
+  {
+   "text": "Crescent Hotels",
+   "type": "ORG"
+  },
+  {
+   "text": "Nairobi",
+   "type": "LOC"
+  },
+  {
+   "text": "Fatima Al-Sayed",
+   "type": "PERSON"
+  },
+  {
+   "text": "Peter Novak",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Quanta Robotics",
+   "type": "ORG"
+  },
+  {
+   "text": "Singapore",
+   "type": "LOC"
+  },
+  {
+   "text": "Harbor Retail Group",
+   "type": "ORG"
+  },
+  {
+   "text": "Sterling Pharma",
+   "type": "ORG"
+  },
+  {
+   "text": "$3.8 billion",
+   "type": "MONEY"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Grace Kim",
+   "type": "PERSON"
+  },
+  {
+   "text": "Redwood Insurance",
+   "type": "ORG"
+  },
+  {
+   "text": "Madrid",
+   "type": "LOC"
+  },
+  {
+   "text": "Emma Clarke",
+   "type": "PERSON"
+  },
+  {
+   "text": "Ingrid Larsen",
+   "type": "PERSON"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "Cape Town",
+   "type": "LOC"
+  },
+  {
+   "text": "Sterling Pharma",
+   "type": "ORG"
+  },
+  {
+   "text": "Nimbus Cloud",
+   "type": "ORG"
+  },
+  {
+   "text": "$27 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Pavel Horak",
+   "type": "PERSON"
+  },
+  {
+   "text": "Pioneer Motors",
+   "type": "ORG"
+  },
+  {
+   "text": "Austin",
+   "type": "LOC"
+  },
+  {
+   "text": "Julia Svensson",
+   "type": "PERSON"
+  },
+  {
+   "text": "Adam Weiss",
+   "type": "PERSON"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Falcon Telecom",
+   "type": "ORG"
+  },
+  {
+   "text": "Paris",
+   "type": "LOC"
+  },
+  {
+   "text": "Nimbus Cloud",
+   "type": "ORG"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "$4.5 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Laura Conti",
+   "type": "PERSON"
+  },
+  {
+   "text": "Summit Outdoor",
+   "type": "ORG"
+  },
+  {
+   "text": "Boston",
+   "type": "LOC"
+  },
+  {
+   "text": "Grace Kim",
+   "type": "PERSON"
+  },
+  {
+   "text": "Hiroshi Tanaka",
+   "type": "PERSON"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Helios Energy",
+   "type": "ORG"
+  },
+  {
+   "text": "Lisbon",
+   "type": "LOC"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "Atlas Foods",
+   "type": "ORG"
+  },
+  {
+   "text": "$72 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Noah Brooks",
+   "type": "PERSON"
+  },
+  {
+   "text": "Delta Mining",
+   "type": "ORG"
+  },
+  {
+   "text": "Toronto",
+   "type": "LOC"
+  },
+  {
+   "text": "Pavel Horak",
+   "type": "PERSON"
+  },
+  {
+   "text": "Claire Dubois",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Apex Education",
+   "type": "ORG"
+  },
+  {
+   "text": "Chicago",
+   "type": "LOC"
+  },
+  {
+   "text": "Atlas Foods",
+   "type": "ORG"
+  },
+  {
+   "text": "Bluepeak Capital",
+   "type": "ORG"
+  },
+  {
+   "text": "$9.1 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "James Whitaker",
+   "type": "PERSON"
+  },
+  {
+   "text": "Evergreen Paper",
+   "type": "ORG"
+  },
+  {
+   "text": "Dubai",
+   "type": "LOC"
+  },
+  {
+   "text": "Laura Conti",
+   "type": "PERSON"
+  },
+  {
+   "text": "Kofi Mensah",
+   "type": "PERSON"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "Sao Paulo",
+   "type": "LOC"
+  },
+  {
+   "text": "Bluepeak Capital",
+   "type": "ORG"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Yusuf Demir",
+   "type": "PERSON"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "Singapore",
+   "type": "LOC"
+  }
+ ],
+ "business_large_a": [
+  {
+   "text": "Maria Lopez",
+   "type": "PERSON"
+  },
+  {
+   "text": "James Whitaker",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "London",
+   "type": "LOC"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "$250,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Liam O'Connor",
+   "type": "PERSON"
+  },
+  {
+   "text": "Quanta Robotics",
+   "type": "ORG"
+  },
+  {
+   "text": "Amsterdam",
+   "type": "LOC"
+  },
+  {
+   "text": "Hiroshi Tanaka",
+   "type": "PERSON"
+  },
+  {
+   "text": "Elena Petrova",
+   "type": "PERSON"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "Chicago",
+   "type": "LOC"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "$640,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Anna Kowalski",
+   "type": "PERSON"
+  },
+  {
+   "text": "Pioneer Motors",
+   "type": "ORG"
+  },
+  {
+   "text": "Mumbai",
+   "type": "LOC"
+  },
+  {
+   "text": "Claire Dubois",
+   "type": "PERSON"
+  },
+  {
+   "text": "Daniel Katz",
+   "type": "PERSON"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Cobalt Systems",
+   "type": "ORG"
+  },
+  {
+   "text": "Madrid",
+   "type": "LOC"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "Nimbus Cloud",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.5 billion",
+   "type": "MONEY"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Omar Haddad",
+   "type": "PERSON"
+  },
+  {
+   "text": "Falcon Telecom",
+   "type": "ORG"
+  },
+  {
+   "text": "Nairobi",
+   "type": "LOC"
+  },
+  {
+   "text": "Liam O'Connor",
+   "type": "PERSON"
+  },
+  {
+   "text": "Sofia Rossi",
+   "type": "PERSON"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "Sydney",
+   "type": "LOC"
+  },
+  {
+   "text": "Nimbus Cloud",
+   "type": "ORG"
+  },
+  {
+   "text": "Sterling Pharma",
+   "type": "ORG"
+  },
+  {
+   "text": "$18 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Nadia Karimi",
+   "type": "PERSON"
+  },
+  {
+   "text": "Crescent Hotels",
+   "type": "ORG"
+  },
+  {
+   "text": "Oslo",
+   "type": "LOC"
+  },
+  {
+   "text": "Anna Kowalski",
+   "type": "PERSON"
+  },
+  {
+   "text": "Marcus Bell",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Redwood Insurance",
+   "type": "ORG"
+  },
+  {
+   "text": "Sao Paulo",
+   "type": "LOC"
+  },
+  {
+   "text": "Sterling Pharma",
+   "type": "ORG"
+  },
+  {
+   "text": "Zenith Media",
+   "type": "ORG"
+  },
+  {
+   "text": "$3.8 billion",
+   "type": "MONEY"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Lucas Meyer",
+   "type": "PERSON"
+  },
+  {
+   "text": "Tidal Water Utilities",
+   "type": "ORG"
+  },
+  {
+   "text": "Vienna",
+   "type": "LOC"
+  },
+  {
+   "text": "Omar Haddad",
+   "type": "PERSON"
+  },
+  {
+   "text": "Isabel Moreno",
+   "type": "PERSON"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Harbor Retail Group",
+   "type": "ORG"
+  },
+  {
+   "text": "Paris",
+   "type": "LOC"
+  },
+  {
+   "text": "Zenith Media",
+   "type": "ORG"
+  },
+  {
+   "text": "Apex Education",
+   "type": "ORG"
+  },
+  {
+   "text": "$27 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Julia Svensson",
+   "type": "PERSON"
+  },
+  {
+   "text": "Helios Energy",
+   "type": "ORG"
+  },
+  {
+   "text": "London",
+   "type": "LOC"
+  },
+  {
+   "text": "Nadia Karimi",
+   "type": "PERSON"
+  },
+  {
+   "text": "Victor Almeida",
+   "type": "PERSON"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Evergreen Paper",
+   "type": "ORG"
+  },
+  {
+   "text": "Austin",
+   "type": "LOC"
+  },
+  {
+   "text": "Apex Education",
+   "type": "ORG"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "$4.5 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Diego Herrera",
+   "type": "PERSON"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "Chicago",
+   "type": "LOC"
+  },
+  {
+   "text": "Lucas Meyer",
+   "type": "PERSON"
+  },
+  {
+   "text": "Aisha Bello",
+   "type": "PERSON"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Delta Mining",
+   "type": "ORG"
+  },
+  {
+   "text": "Dublin",
+   "type": "LOC"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "$72 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Tamar Levi",
+   "type": "PERSON"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "Madrid",
+   "type": "LOC"
+  },
+  {
+   "text": "Julia Svensson",
+   "type": "PERSON"
+  },
+  {
+   "text": "Rahul Mehta",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Summit Outdoor",
+   "type": "ORG"
+  },
+  {
+   "text": "Cape Town",
+   "type": "LOC"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "Cobalt Systems",
+   "type": "ORG"
+  },
+  {
+   "text": "$9.1 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Andre Silva",
+   "type": "PERSON"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "Sydney",
+   "type": "LOC"
+  },
+  {
+   "text": "Diego Herrera",
+   "type": "PERSON"
+  },
+  {
+   "text": "Mei Lin",
+   "type": "PERSON"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Bluepeak Capital",
+   "type": "ORG"
+  },
+  {
+   "text": "Tel Aviv",
+   "type": "LOC"
+  },
+  {
+   "text": "Cobalt Systems",
+   "type": "ORG"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Rebecca Stone",
+   "type": "PERSON"
+  },
+  {
+   "text": "Nimbus Cloud",
+   "type": "ORG"
+  },
+  {
+   "text": "Sao Paulo",
+   "type": "LOC"
+  }
+ ],
+ "business_medium_a": [
+  {
+   "text": "Maria Lopez",
+   "type": "PERSON"
+  },
+  {
+   "text": "James Whitaker",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "London",
+   "type": "LOC"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "$250,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Liam O'Connor",
+   "type": "PERSON"
+  },
+  {
+   "text": "Quanta Robotics",
+   "type": "ORG"
+  },
+  {
+   "text": "Amsterdam",
+   "type": "LOC"
+  },
+  {
+   "text": "Hiroshi Tanaka",
+   "type": "PERSON"
+  },
+  {
+   "text": "Elena Petrova",
+   "type": "PERSON"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "Chicago",
+   "type": "LOC"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "$640,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Anna Kowalski",
+   "type": "PERSON"
+  },
+  {
+   "text": "Pioneer Motors",
+   "type": "ORG"
+  },
+  {
+   "text": "Mumbai",
+   "type": "LOC"
+  },
+  {
+   "text": "Claire Dubois",
+   "type": "PERSON"
+  },
+  {
+   "text": "Daniel Katz",
+   "type": "PERSON"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Cobalt Systems",
+   "type": "ORG"
+  },
+  {
+   "text": "Madrid",
+   "type": "LOC"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "Nimbus Cloud",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.5 billion",
+   "type": "MONEY"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Omar Haddad",
+   "type": "PERSON"
+  },
+  {
+   "text": "Falcon Telecom",
+   "type": "ORG"
+  },
+  {
+   "text": "Nairobi",
+   "type": "LOC"
+  }
+ ],
+ "business_small_a": [
+  {
+   "text": "Maria Lopez",
+   "type": "PERSON"
+  },
+  {
+   "text": "James Whitaker",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "London",
+   "type": "LOC"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "$250,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  }
+ ],
+ "news_large_a": [
+  {
+   "text": "Maria Lopez",
+   "type": "PERSON"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "London",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "Lumen Software",
+   "type": "ORG"
+  },
+  {
+   "text": "Madrid",
+   "type": "LOC"
+  },
+  {
+   "text": "Chen Wei",
+   "type": "PERSON"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Hiroshi Tanaka",
+   "type": "PERSON"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "Chicago",
+   "type": "LOC"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$250,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "Quanta Robotics",
+   "type": "ORG"
+  },
+  {
+   "text": "Sydney",
+   "type": "LOC"
+  },
+  {
+   "text": "Yael Cohen",
+   "type": "PERSON"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Claire Dubois",
+   "type": "PERSON"
+  },
+  {
+   "text": "Cobalt Systems",
+   "type": "ORG"
+  },
+  {
+   "text": "Madrid",
+   "type": "LOC"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$640,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "Pioneer Motors",
+   "type": "ORG"
+  },
+  {
+   "text": "Sao Paulo",
+   "type": "LOC"
+  },
+  {
+   "text": "Thomas Berg",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Liam O'Connor",
+   "type": "PERSON"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "Sydney",
+   "type": "LOC"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$1.5 billion",
+   "type": "MONEY"
+  },
+  {
+   "text": "Nimbus Cloud",
+   "type": "ORG"
+  },
+  {
+   "text": "Falcon Telecom",
+   "type": "ORG"
+  },
+  {
+   "text": "Paris",
+   "type": "LOC"
+  },
+  {
+   "text": "Grace Kim",
+   "type": "PERSON"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Anna Kowalski",
+   "type": "PERSON"
+  },
+  {
+   "text": "Redwood Insurance",
+   "type": "ORG"
+  },
+  {
+   "text": "Sao Paulo",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$18 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Sterling Pharma",
+   "type": "ORG"
+  },
+  {
+   "text": "Crescent Hotels",
+   "type": "ORG"
+  },
+  {
+   "text": "Austin",
+   "type": "LOC"
+  },
+  {
+   "text": "Peter Novak",
+   "type": "PERSON"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Omar Haddad",
+   "type": "PERSON"
+  },
+  {
+   "text": "Harbor Retail Group",
+   "type": "ORG"
+  },
+  {
+   "text": "Paris",
+   "type": "LOC"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$3.8 billion",
+   "type": "MONEY"
+  },
+  {
+   "text": "Zenith Media",
+   "type": "ORG"
+  },
+  {
+   "text": "Tidal Water Utilities",
+   "type": "ORG"
+  },
+  {
+   "text": "Dublin",
+   "type": "LOC"
+  },
+  {
+   "text": "Hannah Fischer",
+   "type": "PERSON"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Nadia Karimi",
+   "type": "PERSON"
+  },
+  {
+   "text": "Evergreen Paper",
+   "type": "ORG"
+  },
+  {
+   "text": "Austin",
+   "type": "LOC"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$27 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Apex Education",
+   "type": "ORG"
+  },
+  {
+   "text": "Helios Energy",
+   "type": "ORG"
+  },
+  {
+   "text": "Cape Town",
+   "type": "LOC"
+  },
+  {
+   "text": "Oliver Grant",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Lucas Meyer",
+   "type": "PERSON"
+  },
+  {
+   "text": "Delta Mining",
+   "type": "ORG"
+  },
+  {
+   "text": "Dublin",
+   "type": "LOC"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$4.5 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "Tel Aviv",
+   "type": "LOC"
+  },
+  {
+   "text": "Laura Conti",
+   "type": "PERSON"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Julia Svensson",
+   "type": "PERSON"
+  },
+  {
+   "text": "Summit Outdoor",
+   "type": "ORG"
+  },
+  {
+   "text": "Cape Town",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$72 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "Toronto",
+   "type": "LOC"
+  },
+  {
+   "text": "Kofi Mensah",
+   "type": "PERSON"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Diego Herrera",
+   "type": "PERSON"
+  },
+  {
+   "text": "Bluepeak Capital",
+   "type": "ORG"
+  },
+  {
+   "text": "Tel Aviv",
+   "type": "LOC"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$9.1 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Cobalt Systems",
+   "type": "ORG"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "Seoul",
+   "type": "LOC"
+  },
+  {
+   "text": "Sara Ahmadi",
+   "type": "PERSON"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Tamar Levi",
+   "type": "PERSON"
+  },
+  {
+   "text": "Atlas Foods",
+   "type": "ORG"
+  },
+  {
+   "text": "Toronto",
+   "type": "LOC"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "Nimbus Cloud",
+   "type": "ORG"
+  },
+  {
+   "text": "Dubai",
+   "type": "LOC"
+  },
+  {
+   "text": "Mateo Garcia",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Andre Silva",
+   "type": "PERSON"
+  },
+  {
+   "text": "Lumen Software",
+   "type": "ORG"
+  },
+  {
+   "text": "Seoul",
+   "type": "LOC"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$250,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "Redwood Insurance",
+   "type": "ORG"
+  },
+  {
+   "text": "Sterling Pharma",
+   "type": "ORG"
+  },
+  {
+   "text": "Boston",
+   "type": "LOC"
+  },
+  {
+   "text": "Lena Vogel",
+   "type": "PERSON"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  }
+ ],
+ "news_medium_a": [
+  {
+   "text": "Maria Lopez",
+   "type": "PERSON"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "London",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "Lumen Software",
+   "type": "ORG"
+  },
+  {
+   "text": "Madrid",
+   "type": "LOC"
+  },
+  {
+   "text": "Chen Wei",
+   "type": "PERSON"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Hiroshi Tanaka",
+   "type": "PERSON"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "Chicago",
+   "type": "LOC"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$250,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "Quanta Robotics",
+   "type": "ORG"
+  },
+  {
+   "text": "Sydney",
+   "type": "LOC"
+  },
+  {
+   "text": "Yael Cohen",
+   "type": "PERSON"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Claire Dubois",
+   "type": "PERSON"
+  },
+  {
+   "text": "Cobalt Systems",
+   "type": "ORG"
+  },
+  {
+   "text": "Madrid",
+   "type": "LOC"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$640,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "Pioneer Motors",
+   "type": "ORG"
+  },
+  {
+   "text": "Sao Paulo",
+   "type": "LOC"
+  },
+  {
+   "text": "Thomas Berg",
+   "type": "PERSON"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Liam O'Connor",
+   "type": "PERSON"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "Sydney",
+   "type": "LOC"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$1.5 billion",
+   "type": "MONEY"
+  }
+ ],
+ "news_small_b": [
+  {
+   "text": "Julia Svensson",
+   "type": "PERSON"
+  },
+  {
+   "text": "Crescent Hotels",
+   "type": "ORG"
+  },
+  {
+   "text": "Denver",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Lumen Software",
+   "type": "ORG"
+  },
+  {
+   "text": "Delta Mining",
+   "type": "ORG"
+  },
+  {
+   "text": "Lagos",
+   "type": "LOC"
+  }
+ ],
+ "news_small_a": [
+  {
+   "text": "Maria Lopez",
+   "type": "PERSON"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "London",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "Lumen Software",
+   "type": "ORG"
+  },
+  {
+   "text": "Madrid",
+   "type": "LOC"
+  }
+ ],
+ "press_large_a": [
+  {
+   "text": "London",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "Atlas Foods",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Toronto",
+   "type": "LOC"
+  },
+  {
+   "text": "Hiroshi Tanaka",
+   "type": "PERSON"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "Marcus Bell",
+   "type": "PERSON"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "September 21, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Chicago",
+   "type": "LOC"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "Lumen Software",
+   "type": "ORG"
+  },
+  {
+   "text": "$250,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "Seoul",
+   "type": "LOC"
+  },
+  {
+   "text": "Claire Dubois",
+   "type": "PERSON"
+  },
+  {
+   "text": "Redwood Insurance",
+   "type": "ORG"
+  },
+  {
+   "text": "Isabel Moreno",
+   "type": "PERSON"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "December 2, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Madrid",
+   "type": "LOC"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Cobalt Systems",
+   "type": "ORG"
+  },
+  {
+   "text": "Quanta Robotics",
+   "type": "ORG"
+  },
+  {
+   "text": "$640,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "Dubai",
+   "type": "LOC"
+  },
+  {
+   "text": "Liam O'Connor",
+   "type": "PERSON"
+  },
+  {
+   "text": "Harbor Retail Group",
+   "type": "ORG"
+  },
+  {
+   "text": "Victor Almeida",
+   "type": "PERSON"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "March 18, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Sydney",
+   "type": "LOC"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "Pioneer Motors",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.5 billion",
+   "type": "MONEY"
+  },
+  {
+   "text": "Boston",
+   "type": "LOC"
+  },
+  {
+   "text": "Anna Kowalski",
+   "type": "PERSON"
+  },
+  {
+   "text": "Evergreen Paper",
+   "type": "ORG"
+  },
+  {
+   "text": "Aisha Bello",
+   "type": "PERSON"
+  },
+  {
+   "text": "Nimbus Cloud",
+   "type": "ORG"
+  },
+  {
+   "text": "June 30, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Sao Paulo",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Redwood Insurance",
+   "type": "ORG"
+  },
+  {
+   "text": "Falcon Telecom",
+   "type": "ORG"
+  },
+  {
+   "text": "$18 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Warsaw",
+   "type": "LOC"
+  },
+  {
+   "text": "Omar Haddad",
+   "type": "PERSON"
+  },
+  {
+   "text": "Delta Mining",
+   "type": "ORG"
+  },
+  {
+   "text": "Rahul Mehta",
+   "type": "PERSON"
+  },
+  {
+   "text": "Sterling Pharma",
+   "type": "ORG"
+  },
+  {
+   "text": "September 21, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Paris",
+   "type": "LOC"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Harbor Retail Group",
+   "type": "ORG"
+  },
+  {
+   "text": "Crescent Hotels",
+   "type": "ORG"
+  },
+  {
+   "text": "$3.8 billion",
+   "type": "MONEY"
+  },
+  {
+   "text": "Lisbon",
+   "type": "LOC"
+  },
+  {
+   "text": "Nadia Karimi",
+   "type": "PERSON"
+  },
+  {
+   "text": "Summit Outdoor",
+   "type": "ORG"
+  },
+  {
+   "text": "Mei Lin",
+   "type": "PERSON"
+  },
+  {
+   "text": "Zenith Media",
+   "type": "ORG"
+  },
+  {
+   "text": "December 2, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Austin",
+   "type": "LOC"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Evergreen Paper",
+   "type": "ORG"
+  },
+  {
+   "text": "Tidal Water Utilities",
+   "type": "ORG"
+  },
+  {
+   "text": "$27 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Denver",
+   "type": "LOC"
+  },
+  {
+   "text": "Lucas Meyer",
+   "type": "PERSON"
+  },
+  {
+   "text": "Bluepeak Capital",
+   "type": "ORG"
+  },
+  {
+   "text": "Noah Brooks",
+   "type": "PERSON"
+  },
+  {
+   "text": "Apex Education",
+   "type": "ORG"
+  },
+  {
+   "text": "March 18, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Dublin",
+   "type": "LOC"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Delta Mining",
+   "type": "ORG"
+  },
+  {
+   "text": "Helios Energy",
+   "type": "ORG"
+  },
+  {
+   "text": "$4.5 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Berlin",
+   "type": "LOC"
+  },
+  {
+   "text": "Julia Svensson",
+   "type": "PERSON"
+  },
+  {
+   "text": "Atlas Foods",
+   "type": "ORG"
+  },
+  {
+   "text": "Ingrid Larsen",
+   "type": "PERSON"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "June 30, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Cape Town",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Summit Outdoor",
+   "type": "ORG"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "$72 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Singapore",
+   "type": "LOC"
+  },
+  {
+   "text": "Diego Herrera",
+   "type": "PERSON"
+  },
+  {
+   "text": "Lumen Software",
+   "type": "ORG"
+  },
+  {
+   "text": "Pavel Horak",
+   "type": "PERSON"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "September 21, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Tel Aviv",
+   "type": "LOC"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Bluepeak Capital",
+   "type": "ORG"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "$9.1 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Lagos",
+   "type": "LOC"
+  },
+  {
+   "text": "Tamar Levi",
+   "type": "PERSON"
+  },
+  {
+   "text": "Quanta Robotics",
+   "type": "ORG"
+  },
+  {
+   "text": "Olga Ivanova",
+   "type": "PERSON"
+  },
+  {
+   "text": "Cobalt Systems",
+   "type": "ORG"
+  },
+  {
+   "text": "December 2, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Toronto",
+   "type": "LOC"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Atlas Foods",
+   "type": "ORG"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Amsterdam",
+   "type": "LOC"
+  },
+  {
+   "text": "Andre Silva",
+   "type": "PERSON"
+  },
+  {
+   "text": "Pioneer Motors",
+   "type": "ORG"
+  },
+  {
+   "text": "Yusuf Demir",
+   "type": "PERSON"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "March 18, 2025",
+   "type": "DATE"
+  }
+ ],
+ "press_medium_b": [
+  {
+   "text": "Berlin",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Austin",
+   "type": "LOC"
+  },
+  {
+   "text": "Sara Ahmadi",
+   "type": "PERSON"
+  },
+  {
+   "text": "Pioneer Motors",
+   "type": "ORG"
+  },
+  {
+   "text": "Peter Novak",
+   "type": "PERSON"
+  },
+  {
+   "text": "Quanta Robotics",
+   "type": "ORG"
+  },
+  {
+   "text": "September 21, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Chicago",
+   "type": "LOC"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "Zenith Media",
+   "type": "ORG"
+  },
+  {
+   "text": "$250,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "Seoul",
+   "type": "LOC"
+  },
+  {
+   "text": "Diego Herrera",
+   "type": "PERSON"
+  },
+  {
+   "text": "Helios Energy",
+   "type": "ORG"
+  },
+  {
+   "text": "Aisha Bello",
+   "type": "PERSON"
+  },
+  {
+   "text": "Nimbus Cloud",
+   "type": "ORG"
+  },
+  {
+   "text": "December 2, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Lisbon",
+   "type": "LOC"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Redwood Insurance",
+   "type": "ORG"
+  },
+  {
+   "text": "Harbor Retail Group",
+   "type": "ORG"
+  },
+  {
+   "text": "$640,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "Cape Town",
+   "type": "LOC"
+  },
+  {
+   "text": "Victor Almeida",
+   "type": "PERSON"
+  },
+  {
+   "text": "Lumen Software",
+   "type": "ORG"
+  },
+  {
+   "text": "Yael Cohen",
+   "type": "PERSON"
+  },
+  {
+   "text": "Atlas Foods",
+   "type": "ORG"
+  },
+  {
+   "text": "March 18, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "London",
+   "type": "LOC"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Pioneer Motors",
+   "type": "ORG"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.5 billion",
+   "type": "MONEY"
+  }
+ ],
+ "press_medium_a": [
+  {
+   "text": "London",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "Atlas Foods",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Toronto",
+   "type": "LOC"
+  },
+  {
+   "text": "Hiroshi Tanaka",
+   "type": "PERSON"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "Marcus Bell",
+   "type": "PERSON"
+  },
+  {
+   "text": "Meridian Health",
+   "type": "ORG"
+  },
+  {
+   "text": "September 21, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Chicago",
+   "type": "LOC"
+  },
+  {
+   "text": "April 22, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Orbit Labs",
+   "type": "ORG"
+  },
+  {
+   "text": "Lumen Software",
+   "type": "ORG"
+  },
+  {
+   "text": "$250,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "Seoul",
+   "type": "LOC"
+  },
+  {
+   "text": "Claire Dubois",
+   "type": "PERSON"
+  },
+  {
+   "text": "Redwood Insurance",
+   "type": "ORG"
+  },
+  {
+   "text": "Isabel Moreno",
+   "type": "PERSON"
+  },
+  {
+   "text": "Verdant Farms",
+   "type": "ORG"
+  },
+  {
+   "text": "December 2, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Madrid",
+   "type": "LOC"
+  },
+  {
+   "text": "July 15, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Cobalt Systems",
+   "type": "ORG"
+  },
+  {
+   "text": "Quanta Robotics",
+   "type": "ORG"
+  },
+  {
+   "text": "$640,000",
+   "type": "MONEY"
+  },
+  {
+   "text": "Dubai",
+   "type": "LOC"
+  },
+  {
+   "text": "Liam O'Connor",
+   "type": "PERSON"
+  },
+  {
+   "text": "Harbor Retail Group",
+   "type": "ORG"
+  },
+  {
+   "text": "Victor Almeida",
+   "type": "PERSON"
+  },
+  {
+   "text": "Skyline Airways",
+   "type": "ORG"
+  },
+  {
+   "text": "March 18, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Sydney",
+   "type": "LOC"
+  },
+  {
+   "text": "October 8, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  },
+  {
+   "text": "Pioneer Motors",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.5 billion",
+   "type": "MONEY"
+  }
+ ],
+ "press_small_a": [
+  {
+   "text": "London",
+   "type": "LOC"
+  },
+  {
+   "text": "January 12, 2025",
+   "type": "DATE"
+  },
+  {
+   "text": "Northwind Logistics",
+   "type": "ORG"
+  },
+  {
+   "text": "Atlas Foods",
+   "type": "ORG"
+  },
+  {
+   "text": "$1.2 million",
+   "type": "MONEY"
+  },
+  {
+   "text": "Toronto",
+   "type": "LOC"
+  },
+  {
+   "text": "Hiroshi Tanaka",
+   "type": "PERSON"
+  },
+  {
+   "text": "Ironbridge Bank",
+   "type": "ORG"
+  }
+ ]
+}

@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "patterns": [
+    {
+      "label": "ADDRESS",
+      "pattern": [
+        {
+          "LIKE_NUM": true
+        },
+        {
+          "IS_TITLE": true,
+          "OP": "+"
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "st",
+              "st.",
+              "street",
+              "ave",
+              "ave.",
+              "avenue",
+              "rd",
+              "rd.",
+              "road",
+              "blvd",
+              "blvd.",
+              "boulevard",
+              "lane",
+              "ln",
+              "drive",
+              "dr",
+              "dr.",
+              "way",
+              "court",
+              "ct",
+              "place",
+              "pl",
+              "square",
+              "sq",
+              "parkway",
+              "terrace"
+            ]
+          }
+        }
+      ],
+      "confidence": "review"
+    },
+    {
+      "label": "ADDRESS",
+      "pattern": [
+        {
+          "LIKE_NUM": true
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "north",
+              "south",
+              "east",
+              "west",
+              "n",
+              "s",
+              "e",
+              "w",
+              "n.",
+              "s.",
+              "e.",
+              "w."
+            ]
+          }
+        },
+        {
+          "IS_TITLE": true,
+          "OP": "+"
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "st",
+              "st.",
+              "street",
+              "ave",
+              "ave.",
+              "avenue",
+              "rd",
+              "rd.",
+              "road",
+              "blvd",
+              "blvd.",
+              "boulevard",
+              "lane",
+              "ln",
+              "drive",
+              "dr",
+              "dr.",
+              "way",
+              "court",
+              "ct",
+              "place",
+              "pl",
+              "square",
+              "sq",
+              "parkway",
+              "terrace"
+            ]
+          }
+        }
+      ],
+      "confidence": "review"
+    },
+    {
+      "label": "ORG",
+      "pattern": [
+        {
+          "IS_TITLE": true,
+          "OP": "+"
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "inc",
+              "inc.",
+              "corp",
+              "corp.",
+              "ltd",
+              "ltd.",
+              "llc",
+              "plc",
+              "gmbh",
+              "corporation",
+              "incorporated",
+              "limited",
+              "holdings",
+              "group",
+              "partners",
+              "bank",
+              "labs",
+              "systems",
+              "technologies",
+              "industries"
+            ]
+          }
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "label": "ORG",
+      "pattern": [
+        {
+          "IS_UPPER": true,
+          "LENGTH": {
+            ">=": 2
+          }
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "inc",
+              "inc.",
+              "corp",
+              "corp.",
+              "ltd",
+              "ltd.",
+              "llc",
+              "plc",
+              "gmbh",
+              "corporation",
+              "incorporated",
+              "limited",
+              "holdings",
+              "group",
+              "partners",
+              "bank",
+              "labs",
+              "systems",
+              "technologies",
+              "industries"
+            ]
+          }
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "label": "MONEY",
+      "pattern": [
+        {
+          "ORTH": {
+            "IN": [
+              "$",
+              "\u20ac",
+              "\u00a3",
+              "\u00a5"
+            ]
+          }
+        },
+        {
+          "LIKE_NUM": true
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "million",
+              "billion",
+              "thousand",
+              "trillion",
+              "m",
+              "bn",
+              "k"
+            ]
+          },
+          "OP": "?"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "label": "MONEY",
+      "pattern": [
+        {
+          "LIKE_NUM": true
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "million",
+              "billion",
+              "thousand",
+              "trillion"
+            ]
+          },
+          "OP": "?"
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "dollars",
+              "euros",
+              "pounds",
+              "usd",
+              "eur",
+              "gbp",
+              "yen"
+            ]
+          }
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "label": "PERCENT",
+      "pattern": [
+        {
+          "LIKE_NUM": true
+        },
+        {
+          "ORTH": "%"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "label": "PERCENT",
+      "pattern": [
+        {
+          "LIKE_NUM": true
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "percent",
+              "pct"
+            ]
+          }
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "label": "DATE",
+      "pattern": [
+        {
+          "SHAPE": "dddd"
+        },
+        {
+          "ORTH": "-"
+        },
+        {
+          "SHAPE": "dd"
+        },
+        {
+          "ORTH": "-"
+        },
+        {
+          "SHAPE": "dd"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "label": "DATE",
+      "pattern": [
+        {
+          "LOWER": {
+            "IN": [
+              "january",
+              "february",
+              "march",
+              "april",
+              "may",
+              "june",
+              "july",
+              "august",
+              "september",
+              "october",
+              "november",
+              "december",
+              "jan",
+              "feb",
+              "mar",
+              "apr",
+              "jun",
+              "jul",
+              "aug",
+              "sep",
+              "sept",
+              "oct",
+              "nov",
+              "dec"
+            ]
+          }
+        },
+        {
+          "IS_DIGIT": true
+        },
+        {
+          "ORTH": ",",
+          "OP": "?"
+        },
+        {
+          "SHAPE": "dddd"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "label": "DATE",
+      "pattern": [
+        {
+          "IS_DIGIT": true
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "january",
+              "february",
+              "march",
+              "april",
+              "may",
+              "june",
+              "july",
+              "august",
+              "september",
+              "october",
+              "november",
+              "december",
+              "jan",
+              "feb",
+              "mar",
+              "apr",
+              "jun",
+              "jul",
+              "aug",
+              "sep",
+              "sept",
+              "oct",
+              "nov",
+              "dec"
+            ]
+          }
+        },
+        {
+          "SHAPE": "dddd"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "label": "CARDINAL",
+      "pattern": [
+        {
+          "LIKE_NUM": true
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "label": "CARDINAL",
+      "pattern": [
+        {
+          "TEXT": {
+            "REGEX": "\\d"
+          }
+        }
+      ],
+      "confidence": "low"
+    }
+  ]
+}

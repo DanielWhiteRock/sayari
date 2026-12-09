@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "patterns": [
     {
       "label": "ADDRESS",
@@ -190,9 +190,9 @@
           "ORTH": {
             "IN": [
               "$",
-              "\u20ac",
-              "\u00a3",
-              "\u00a5"
+              "€",
+              "£",
+              "¥"
             ]
           }
         },
@@ -406,6 +406,162 @@
         }
       ],
       "confidence": "low"
+    },
+    {
+      "label": "ORG",
+      "confidence": "low",
+      "pattern": [
+        {
+          "IS_TITLE": true,
+          "IS_STOP": false,
+          "OP": "+"
+        },
+        {
+          "TEXT": {
+            "IN": [
+              "Bank",
+              "Group",
+              "Holdings",
+              "Logistics",
+              "Software",
+              "Systems",
+              "Labs",
+              "Laboratories",
+              "Motors",
+              "Airways",
+              "Airlines",
+              "Insurance",
+              "Health",
+              "Healthcare",
+              "Foods",
+              "Farms",
+              "Energy",
+              "Capital",
+              "Pharma",
+              "Pharmaceuticals",
+              "Media",
+              "Telecom",
+              "Communications",
+              "Robotics",
+              "Cloud",
+              "Hotels",
+              "Education",
+              "Mining",
+              "Paper",
+              "Utilities",
+              "Technologies",
+              "Technology",
+              "Solutions",
+              "Partners",
+              "Ventures",
+              "Industries",
+              "Enterprises",
+              "Networks",
+              "Financial",
+              "Securities",
+              "Consulting",
+              "Analytics",
+              "Aerospace",
+              "Automotive",
+              "Electronics",
+              "Semiconductors",
+              "Biotech",
+              "Therapeutics",
+              "Retail",
+              "Brands",
+              "Studios",
+              "Entertainment",
+              "Publishing",
+              "Shipping",
+              "Railways",
+              "Petroleum",
+              "Chemicals",
+              "Steel",
+              "Construction",
+              "Properties",
+              "Realty",
+              "Trust",
+              "Fund",
+              "Associates",
+              "University",
+              "Institute",
+              "College",
+              "Foundation",
+              "Association",
+              "Society",
+              "Council",
+              "Committee",
+              "Agency",
+              "Ministry",
+              "Municipality",
+              "Corporation",
+              "Company"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "DATE",
+      "confidence": "high",
+      "pattern": [
+        {
+          "LIKE_NUM": true
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "bc",
+              "bce",
+              "ad",
+              "ce"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "QUANTITY",
+      "confidence": "low",
+      "pattern": [
+        {
+          "LIKE_NUM": true
+        },
+        {
+          "TEXT": {
+            "IN": [
+              "km",
+              "km2",
+              "km²",
+              "kilometres",
+              "kilometers",
+              "miles",
+              "mile",
+              "acres",
+              "hectares",
+              "kg",
+              "kilograms",
+              "tonnes",
+              "tons",
+              "litres",
+              "liters",
+              "metres",
+              "meters",
+              "feet",
+              "mph",
+              "kWh",
+              "MW",
+              "GW",
+              "megawatts",
+              "gigawatts",
+              "barrels",
+              "gallons",
+              "pounds",
+              "ounces"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

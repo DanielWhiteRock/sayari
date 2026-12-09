@@ -7,9 +7,7 @@ from docpipe.domain.config_models import GoldenCase
 from docpipe.domain.entities import ExtractedEntity, LlmUsage
 from docpipe.domain.enums import NlpConfidence
 from docpipe.domain.evaluation import ClassificationOutcome, ScoreResult
-from docpipe.domain.golden import extraction_expectation
-
-Span = tuple[int, int, str]  # start, end, type
+from docpipe.domain.golden import ExpectedEntity, extraction_expectation
 
 
 def ratio(part: int, whole: int, empty: float = 0.0) -> float:
@@ -25,42 +23,73 @@ def f1_of(true_pos: int, false_pos: int, false_neg: int) -> tuple[float, float, 
     return precision, recall, ratio(2 * true_pos, 2 * true_pos + false_pos + false_neg)
 
 
-def expected_spans(case: GoldenCase) -> set[Span]:
-    entities = extraction_expectation(case).entities
-    return {(item.char_start, item.char_end, item.type) for item in entities}
+class CaseMatch:
+    """One case's finds matched against what was expected.
+
+    A find is a hit when it has the exact span of a required entity; whether its
+    NLP label is also an accepted one is recorded apart, because the label is
+    settled later by classification. Finds on or overlapping an optional
+    entity, and finds of a type the case does not annotate, are left out.
+    """
+
+    def __init__(self, case: GoldenCase, found: Sequence[ExtractedEntity]) -> None:
+        expectation = extraction_expectation(case)
+        self._coarse = expectation.coarse
+        by_span = {(item.char_start, item.char_end): item for item in expectation.entities}
+        optional = [item for item in expectation.entities if item.optional]
+        self.hits: list[tuple[ExpectedEntity, ExtractedEntity]] = []
+        self.extra: list[ExtractedEntity] = []
+        for entity in found:
+            target = by_span.get((entity.char_start, entity.char_end))
+            if target is not None:
+                if not target.optional:
+                    self.hits.append((target, entity))
+            elif expectation.in_scope(entity.nlp_entity_type) and not any(
+                overlaps(entity, item) for item in optional
+            ):
+                self.extra.append(entity)
+        hit = {id(target) for target, _ in self.hits}
+        self.missed = [
+            item for item in expectation.entities if not item.optional and id(item) not in hit
+        ]
+
+    def type_agrees(self, target: ExpectedEntity, entity: ExtractedEntity) -> bool:
+        return target.accepts(entity.nlp_entity_type, self._coarse)
 
 
-def found_spans(entities: Sequence[ExtractedEntity]) -> set[Span]:
-    return {(item.char_start, item.char_end, item.nlp_entity_type) for item in entities}
+def overlaps(entity: ExtractedEntity, expected: ExpectedEntity) -> bool:
+    return entity.char_start < expected.char_end and expected.char_start < entity.char_end
 
 
-def paired(
+def matched(
     cases: Sequence[GoldenCase], outputs: Sequence[Sequence[ExtractedEntity]]
-) -> list[tuple[set[Span], Sequence[ExtractedEntity]]]:
+) -> list[CaseMatch]:
     if len(cases) != len(outputs):
         raise ValueError("extraction scoring needs one output per case")
-    return [(expected_spans(case), found) for case, found in zip(cases, outputs, strict=True)]
+    return [CaseMatch(case, found) for case, found in zip(cases, outputs, strict=True)]
 
 
 def extraction_f1(
     cases: Sequence[GoldenCase], outputs: Sequence[Sequence[ExtractedEntity]], threshold: float
 ) -> ScoreResult:
-    """Micro F1 over all cases. An entity counts only with the exact span and type."""
+    """Micro F1 of span detection over all cases: was each entity found with its exact span.
+
+    `type_agreement` in the details says how often the NLP label was already right.
+    """
     hits: Counter[str] = Counter()
+    agreed: Counter[str] = Counter()
     extra: Counter[str] = Counter()
     missed: Counter[str] = Counter()
-    for expected, found_entities in paired(cases, outputs):
-        found = found_spans(found_entities)
-        hits.update(span[2] for span in expected & found)
-        extra.update(span[2] for span in found - expected)
-        missed.update(span[2] for span in expected - found)
+    for match in matched(cases, outputs):
+        hits.update(target.type for target, _ in match.hits)
+        agreed.update(t.type for t, entity in match.hits if match.type_agrees(t, entity))
+        extra.update(entity.nlp_entity_type for entity in match.extra)
+        missed.update(item.type for item in match.missed)
     per_type = {}
     for kind in sorted(set(hits) | set(missed)):
-        precision, recall, f1 = f1_of(hits[kind], extra[kind], missed[kind])
         per_type[kind] = {
-            "precision": precision,
-            "recall": recall,
-            "f1": f1,
+            "recall": ratio(hits[kind], hits[kind] + missed[kind]),
+            "type_agreement": ratio(agreed[kind], hits[kind]),
             "expected": hits[kind] + missed[kind],
         }
     totals = (sum(hits.values()), sum(extra.values()), sum(missed.values()))
@@ -71,6 +100,8 @@ def extraction_f1(
         "true_positives": totals[0],
         "false_positives": totals[1],
         "false_negatives": totals[2],
+        "type_agreement": ratio(sum(agreed.values()), totals[0], empty=1.0),
+        "unexpected_by_type": dict(sorted(extra.items())),
         "per_type": per_type,
     }
     return ScoreResult(
@@ -81,19 +112,25 @@ def extraction_f1(
 def high_band_precision(
     cases: Sequence[GoldenCase], outputs: Sequence[Sequence[ExtractedEntity]], threshold: float
 ) -> ScoreResult:
-    """How often a `high` token is right. These skip the LLM, so nothing corrects them later."""
-    high = correct = 0
-    for expected, found_entities in paired(cases, outputs):
-        confident = [item for item in found_entities if item.nlp_confidence is NlpConfidence.HIGH]
-        high += len(confident)
-        correct += len(found_spans(confident) & expected)
-    value = ratio(correct, high, empty=1.0)
+    """How often a `high` token has the right span and the right label.
+
+    These skip the LLM, so nothing corrects them later.
+    """
+    correct = wrong = 0
+    for match in matched(cases, outputs):
+        for target, entity in match.hits:
+            if entity.nlp_confidence is NlpConfidence.HIGH:
+                right = match.type_agrees(target, entity)
+                correct += right
+                wrong += not right
+        wrong += sum(e.nlp_confidence is NlpConfidence.HIGH for e in match.extra)
+    value = ratio(correct, correct + wrong, empty=1.0)
     return ScoreResult(
         name="high_band_precision",
         value=value,
         threshold=threshold,
         passed=value >= threshold,
-        details={"high_tokens": high, "correct": correct},
+        details={"high_tokens": correct + wrong, "correct": correct},
     )
 
 

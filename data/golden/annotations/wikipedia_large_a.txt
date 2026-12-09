@@ -1,0 +1,274 @@
+Tel Aviv | GPE
+Wikipedia | ORG | PRODUCT,WORK_OF_ART | ?
+Tel Aviv | GPE
+Tel Aviv-Yafo | GPE
+Tel Aviv-Jaffa | GPE
+Gush Dan | LOC | GPE
+Israel | GPE
+Israeli | NORP
+Mediterranean | LOC
+494,900 | CARDINAL
+East Jerusalem | GPE | LOC
+Israel | GPE
+Tel Aviv | GPE
+second | ORDINAL | | ?
+Jerusalem | GPE
+Tel Aviv | GPE
+West Jerusalem | GPE | LOC
+Tel Aviv | GPE
+Tel Aviv-Yafo Municipality | ORG
+Ron Huldai | PERSON
+Israel | GPE
+53rd | ORDINAL
+2022 | DATE
+Global Financial Centres Index | WORK_OF_ART | ORG,EVENT | ?
+Tel Aviv | GPE
+third | ORDINAL | | ?
+fourth | ORDINAL | | ?
+Middle East | LOC
+Tel Aviv | GPE
+4th | ORDINAL
+Tel Aviv | GPE
+2.5 million | CARDINAL
+Tel Aviv | GPE
+Tel Aviv University | ORG
+30,000 | CARDINAL
+1909 | DATE
+Yishuv | NORP | ORG | ?
+Jewish | NORP
+Hebrew | LANGUAGE | NORP
+Ahuzat Bayit | GPE | ORG,LOC,PERSON | ?
+Hebrew | LANGUAGE | NORP
+Jewish | NORP
+Jaffa | GPE
+Yafo | GPE
+Hebrew | LANGUAGE | NORP
+Mutasarrifate of Jerusalem | GPE | ORG,LOC
+Ottoman Empire | GPE
+the following year | DATE | | ?
+Tel Aviv | GPE
+Tel Abib | GPE | LOC,PERSON | ?
+Nahum Sokolow | PERSON
+Hebrew | LANGUAGE | NORP
+Theodor Herzl | PERSON
+1902 | DATE
+Altneuland | WORK_OF_ART
+Old New Land | WORK_OF_ART | | ?
+Jewish | NORP
+Jaffa | GPE
+Tel Aviv | GPE
+Neve Tzedek | GPE | LOC,FAC
+the following decades | DATE | | ?
+Tel Aviv | GPE
+Meir Dizengoff | PERSON
+Tel Aviv | GPE
+Jaffa Municipality | ORG | GPE
+1921 | DATE
+Jaffa | GPE
+1934 | DATE
+Jewish | NORP
+Nazi Germany | GPE
+Tel Aviv | GPE
+Jaffa | GPE
+Arab | NORP
+1948 | DATE
+Israeli Declaration of Independence | LAW | WORK_OF_ART,EVENT
+Jerusalem | GPE
+the following few years | DATE | | ?
+1947–1949 Palestine war | EVENT | | ?
+Tel Aviv | GPE
+Jaffa | GPE
+Jaffa | GPE
+Tel Aviv | GPE
+April 1950 | DATE
+Tel Aviv-Yafo | GPE
+August 1950 | DATE
+Tel Aviv | GPE
+White City | LOC | FAC,GPE
+UNESCO | ORG
+2003 | DATE
+International Style | NORP | WORK_OF_ART,ORG | ?
+Bauhaus | NORP | ORG,WORK_OF_ART | ?
+Old Jaffa | LOC | GPE,FAC
+Eretz Israel Museum | FAC | ORG
+Museum of Art | FAC | ORG
+Yarkon Park | LOC | FAC
+Tel Aviv | WORK_OF_ART | GPE | ?
+Hebrew | LANGUAGE | NORP
+Theodor Herzl | PERSON
+1902 | DATE
+Altneuland | WORK_OF_ART
+Old New Land | WORK_OF_ART | | ?
+German | LANGUAGE | NORP
+Nahum Sokolow | PERSON
+Sokolow | PERSON
+Mesopotamian | NORP
+Babylon | GPE
+Ezekiel | WORK_OF_ART | PERSON
+Tel Abib | GPE | LOC,PERSON | ?
+Tel Aviv | GPE | | ?
+Chebar | LOC
+seven days | DATE
+1910 | DATE
+Herzliya | GPE | PERSON,WORK_OF_ART | ?
+Jewish | NORP
+Aviv | GPE | PERSON,WORK_OF_ART | ?
+Abib | GPE | PERSON,WORK_OF_ART | ?
+Hebrew | LANGUAGE | NORP
+centuries | DATE | | ?
+one | CARDINAL | | ?
+1909 | DATE
+Jaffa | GPE
+Tel Aviv | GPE
+Arab | NORP
+Tel Aviv | GPE
+European | NORP
+Warsaw | GPE
+Odesa | GPE
+European | NORP
+Jaffa | GPE
+Tel Aviv-Yafo | GPE
+Jaffa | GPE
+millennia | DATE | | ?
+7,500 BC | DATE
+1,800 BC | DATE
+Bronze Age | DATE | EVENT
+Tel Aviv | GPE
+Ottoman | NORP
+Jaffa | GPE
+Canaanites | NORP
+Egyptians | NORP
+Philistines | NORP
+Israelites | NORP
+Assyrians | NORP
+Babylonians | NORP
+Persians | NORP
+Phoenicians | NORP
+Ptolemies | NORP
+Seleucids | NORP
+Hasmoneans | NORP
+Romans | NORP
+Byzantines | NORP
+Islamic | NORP
+Crusaders | NORP
+Ayyubids | NORP
+Mamluks | NORP
+Ottoman | NORP
+1515 | DATE
+Egyptian | NORP
+Hebrew Bible | WORK_OF_ART
+Tel Aviv | GPE
+Tell Qasile | LOC | GPE,FAC
+Tel Gerisa | LOC | GPE,FAC
+Abattoir Hill | LOC | GPE,FAC
+Tel Hashash | LOC | GPE,FAC
+Tell Qudadi | LOC | GPE,FAC
+First Aliyah | EVENT
+1880s | DATE
+Jewish | NORP
+Jewish | NORP
+Jaffa | GPE
+Tel Aviv | GPE
+first | ORDINAL
+Neve Tzedek | GPE | LOC,FAC
+1887 | DATE
+Mizrahi Jews | NORP
+Jaffa | GPE
+Aharon Chelouche | PERSON
+Neve Shalom | GPE | LOC,FAC
+1890 | DATE
+Yafa Nof | GPE | LOC,FAC
+1896 | DATE
+Achva | GPE | LOC,FAC
+1899 | DATE
+Ohel Moshe | GPE | LOC,FAC
+1904 | DATE
+Kerem HaTeimanim | GPE | LOC,FAC
+1906 | DATE
+Tel Aviv | GPE
+Jaffa | GPE
+Second Aliyah | EVENT
+1906 | DATE
+Jews | NORP
+Jaffa | GPE
+Akiva Aryeh Weiss | PERSON
+Ahuzat Bayit | ORG | GPE
+One | CARDINAL | | ?
+Hebrew | NORP | LANGUAGE
+first | ORDINAL
+60 | CARDINAL
+Kerem Djebali | LOC | GPE
+Karm al-Jabali | LOC | GPE | ?
+Jaffa | GPE
+Jacobus Kann | PERSON
+Dutch | NORP
+Turkish | NORP
+Jewish | NORP
+Meir Dizengoff | PERSON
+Tel Aviv | GPE
+first | ORDINAL
+Ahuzat Bayit | ORG | GPE
+11 April 1909 | DATE
+66 | CARDINAL
+Jewish | NORP
+Tel Aviv | GPE
+Akiva Aryeh Weiss | PERSON
+Weiss | PERSON
+120 | CARDINAL
+half | CARDINAL | | ?
+half | CARDINAL | | ?
+one | CARDINAL | | ?
+second | ORDINAL
+Abraham Soskin | PERSON
+1881 | DATE
+Russia | GPE
+1906 | DATE
+first | ORDINAL
+Rothschild Boulevard | FAC | LOC
+Dizengoff House | FAC | ORG
+a year | DATE | | ?
+Herzl | FAC | PERSON | ?
+Ahad Ha'am | FAC | PERSON | ?
+Yehuda Halevi | FAC | PERSON | ?
+Lilienblum | FAC | PERSON | ?
+Rothschild | FAC | PERSON | ?
+66 | CARDINAL
+six | CARDINAL
+Herzl Street | FAC | LOC
+Herzliya Hebrew High School | ORG | FAC
+Jaffa | GPE
+1906 | DATE
+28 July 1909 | DATE
+Ahuzat Bayit | GPE | ORG | ?
+Hebrew | LANGUAGE | NORP
+21 May 1910 | DATE
+Tel Aviv | GPE
+Tel Aviv | GPE
+Star of David | WORK_OF_ART | | ?
+2 | CARDINAL
+Jeremiah | WORK_OF_ART | PERSON
+God | PERSON | | ?
+Jer 31:4 | WORK_OF_ART | LAW | ?
+Tel Aviv | GPE
+Hebrew | NORP | LANGUAGE
+1914 | DATE
+Tel Aviv | GPE
+1 km2 | QUANTITY
+247 acres | QUANTITY
+182 | CARDINAL
+1915 | DATE
+Tel Aviv | GPE
+2,679 | CARDINAL
+World War I | EVENT
+1917 | DATE
+Ottoman | NORP
+Jaffa | GPE
+Tel Aviv | GPE
+The New York Times | ORG
+United States | GPE
+Garrels | PERSON
+Alexandria | GPE
+Egypt | GPE
+Jaffa | GPE
+April 1917 | DATE
+4.0 | CARDINAL | | ?

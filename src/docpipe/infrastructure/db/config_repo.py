@@ -36,8 +36,15 @@ def to_prompt(row: Row[tuple[object, ...]]) -> PromptVersion:
 
 
 def golden_id(case: GoldenCase) -> UUID:
-    """Stable id for a golden case without one, so re-seeding does not duplicate it."""
-    return case.id or uuid5(NAMESPACE_URL, f"{case.dataset}|{case.target_stage}|{case.text}")
+    """Stable id for a golden case without one, so re-seeding does not duplicate it.
+
+    One extraction case per text; one classification case per text and token.
+    """
+    if case.id:
+        return case.id
+    token = case.expected.get("token", "") if case.target_stage is Stage.CLASSIFICATION else ""
+    key = f"{case.dataset}|{case.target_stage}|{case.text}"
+    return uuid5(NAMESPACE_URL, f"{key}|{token}" if token else key)
 
 
 class SqlConfigRepository:

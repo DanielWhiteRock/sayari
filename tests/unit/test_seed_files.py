@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-SEEDS = Path(__file__).resolve().parents[2] / "seeds"
+SEEDS = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "seeds"
 
 
 def load(name: str) -> dict[str, object]:

@@ -49,6 +49,19 @@ def read_json(path: Path) -> dict[str, object]:
     return cast(dict[str, object], json.loads(path.read_text(encoding="utf-8")))
 
 
+GOLDEN_FILES = ("golden_set.json", "golden_documents.json")
+
+
+def read_golden(seeds_dir: Path) -> list[object]:
+    """Hand-written cases, plus the cases built from whole documents when that file exists."""
+    cases: list[object] = []
+    for name in GOLDEN_FILES:
+        path = seeds_dir / name
+        if path.exists():
+            cases.extend(cast(list[object], read_json(path)["cases"]))
+    return cases
+
+
 def read_seed_files(seeds_dir: Path) -> SeedFiles:
     """Read and validate every seed file before anything is written."""
     ruleset = read_json(seeds_dir / "entity_ruler_patterns.json")
@@ -60,7 +73,7 @@ def read_seed_files(seeds_dir: Path) -> SeedFiles:
             "patterns": ruleset["patterns"],
             "ladder_version": ladder["version"],
             "tiers": ladder["tiers"],
-            "golden": read_json(seeds_dir / "golden_set.json")["cases"],
+            "golden": read_golden(seeds_dir),
         }
     )
 

@@ -5,10 +5,10 @@ import json
 from collections.abc import Sequence
 from typing import Protocol
 
+from docpipe.application.evaluation.scorers import matched
 from docpipe.domain.config_models import GoldenCase
 from docpipe.domain.entities import ExtractedEntity
 from docpipe.domain.evaluation import ClassificationOutcome, EvalReport, JudgeVerdict
-from docpipe.domain.golden import extraction_expectation
 
 
 class ReportStore(Protocol):
@@ -26,26 +26,25 @@ def golden_fingerprint(cases: Sequence[GoldenCase]) -> str:
 def extraction_failures(
     cases: Sequence[GoldenCase], outputs: Sequence[Sequence[ExtractedEntity]]
 ) -> list[dict[str, object]]:
-    """Every case where what was found differs from what was expected, with both sides."""
+    """Every case with a missed or unexpected entity, with both lists."""
     failures: list[dict[str, object]] = []
-    for case, found in zip(cases, outputs, strict=True):
-        expected = sorted(
-            (item.char_start, item.char_end, item.type, item.text)
-            for item in extraction_expectation(case).entities
+    for case, match in zip(cases, matched(cases, outputs), strict=True):
+        if not match.missed and not match.extra:
+            continue
+        failures.append(
+            {
+                "stage": "extraction",
+                "case_id": str(case.id),
+                "text": case.text,
+                "expected": [
+                    [item.char_start, item.char_end, item.type, item.text] for item in match.missed
+                ],
+                "found": [
+                    [item.char_start, item.char_end, item.nlp_entity_type, item.text]
+                    for item in match.extra
+                ],
+            }
         )
-        got = sorted(
-            (item.char_start, item.char_end, item.nlp_entity_type, item.text) for item in found
-        )
-        if expected != got:
-            failures.append(
-                {
-                    "stage": "extraction",
-                    "case_id": str(case.id),
-                    "text": case.text,
-                    "expected": [list(item) for item in expected],
-                    "found": [list(item) for item in got],
-                }
-            )
     return failures
 
 

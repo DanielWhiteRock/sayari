@@ -1,0 +1,450 @@
+{
+  "id": "60c5bed9-ba77-4e39-8a46-9167e9c34951",
+  "created_at": "2026-12-09T22:25:59.246282Z",
+  "kind": "ruleset",
+  "version": "2",
+  "provider": "stub",
+  "dataset": "default",
+  "versions": {
+    "ruleset": 2,
+    "ladder": 1,
+    "prompts": {
+      "classify_v1": 1
+    }
+  },
+  "golden_size": 479,
+  "golden_fingerprint": "94a8674fd76b704ff374fd2318523f7410ef337df28a54e508c9f5ff172417f1",
+  "scores": [
+    {
+      "name": "extraction_f1",
+      "value": 0.9738019169329073,
+      "threshold": 0.8,
+      "passed": true,
+      "details": {
+        "precision": 0.9806949806949807,
+        "recall": 0.9670050761421319,
+        "true_positives": 762,
+        "false_positives": 15,
+        "false_negatives": 26,
+        "type_agreement": 0.9212598425196851,
+        "unexpected_by_type": {
+          "EVENT": 1,
+          "GPE": 3,
+          "NORP": 2,
+          "ORG": 5,
+          "PERSON": 2,
+          "WORK_OF_ART": 2
+        },
+        "per_type": {
+          "ADDRESS": {
+            "recall": 1.0,
+            "type_agreement": 1.0,
+            "expected": 7
+          },
+          "CARDINAL": {
+            "recall": 0.9090909090909091,
+            "type_agreement": 1.0,
+            "expected": 22
+          },
+          "DATE": {
+            "recall": 0.9925373134328358,
+            "type_agreement": 1.0,
+            "expected": 134
+          },
+          "EVENT": {
+            "recall": 0.8571428571428571,
+            "type_agreement": 0.6666666666666666,
+            "expected": 7
+          },
+          "FAC": {
+            "recall": 1.0,
+            "type_agreement": 0.625,
+            "expected": 8
+          },
+          "GPE": {
+            "recall": 0.9489795918367347,
+            "type_agreement": 0.7634408602150538,
+            "expected": 98
+          },
+          "LANGUAGE": {
+            "recall": 1.0,
+            "type_agreement": 1.0,
+            "expected": 11
+          },
+          "LAW": {
+            "recall": 1.0,
+            "type_agreement": 1.0,
+            "expected": 1
+          },
+          "LOC": {
+            "recall": 0.9787234042553191,
+            "type_agreement": 0.9021739130434783,
+            "expected": 94
+          },
+          "MONEY": {
+            "recall": 1.0,
+            "type_agreement": 1.0,
+            "expected": 48
+          },
+          "NORP": {
+            "recall": 0.8913043478260869,
+            "type_agreement": 0.8536585365853658,
+            "expected": 46
+          },
+          "ORDINAL": {
+            "recall": 1.0,
+            "type_agreement": 1.0,
+            "expected": 13
+          },
+          "ORG": {
+            "recall": 0.9759036144578314,
+            "type_agreement": 0.9876543209876543,
+            "expected": 166
+          },
+          "PERCENT": {
+            "recall": 1.0,
+            "type_agreement": 1.0,
+            "expected": 5
+          },
+          "PERSON": {
+            "recall": 0.9586776859504132,
+            "type_agreement": 0.8879310344827587,
+            "expected": 121
+          },
+          "QUANTITY": {
+            "recall": 1.0,
+            "type_agreement": 1.0,
+            "expected": 2
+          },
+          "WORK_OF_ART": {
+            "recall": 0.8,
+            "type_agreement": 0.25,
+            "expected": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "high_band_precision",
+      "value": 1.0,
+      "threshold": 0.98,
+      "passed": true,
+      "details": {
+        "high_tokens": 145,
+        "correct": 145
+      }
+    }
+  ],
+  "judge_agreement": null,
+  "judge_counted": false,
+  "judge_verdicts": [],
+  "cost": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_ms": 0
+  },
+  "failures": [
+    {
+      "stage": "extraction",
+      "case_id": "0355faac-150b-5764-8b99-e4b587f7a0bc",
+      "text": "Eiffel Tower (Wikipedia excerpt)\n\nThe Eiffel Tower (  EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889.\n\nLocally nicknamed \"La dame de fer\" (French for \"Iron Lady\") for its use of wrought iron, it was constructed as the centrepiece of the 1889 World's Fair, and to crown the centennial anniversary of the French Revolution. Although initially criticised by some of France's leading artists and intellectuals for its design, it has since become a global cultural icon of France and one of the most recognisable structures in the world.\n\nSource: https://en.wikipedia.org/wiki/Eiffel_Tower (CC BY-SA 4.0)\n",
+      "expected": [
+        [
+          403,
+          415,
+          "EVENT",
+          "World's Fair"
+        ]
+      ],
+      "found": [
+        [
+          403,
+          408,
+          "EVENT",
+          "World"
+        ]
+      ]
+    },
+    {
+      "stage": "extraction",
+      "case_id": "247947f7-eacb-54a6-886f-879310b9a01e",
+      "text": "Marie Curie (Wikipedia excerpt)\n\nMaria Salomea Skłodowska Curie  (née Skłodowska; 7 November 1867 – 4 July 1934), better known as Marie Curie, was a Polish and naturalised-French physicist and chemist. She shared the 1903 Nobel Prize in Physics with her husband, Pierre Curie, \"for their joint researches on the  radioactivity phenomena discovered by Professor Henri Becquerel\". She won the 1911 Nobel Prize in Chemistry \"[for] the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element\". \nCurie was the first woman to win a Nobel Prize, the first person to win a Nobel Prize twice and the only person to win a Nobel Prize in two different scientific fields. She and Pierre were the first married couple to win the Nobel Prize, launching the Curie family legacy of five Nobel Prizes. She was, in 1906, the first woman to become a professor at the University of Paris.\nCurie was born in Warsaw, Russian Empire, where she studied at the clandestine Flying University and began her practical scientific training. In 1891, Curie followed her elder sister Bronisława to study in Paris, where she earned her higher degrees and conducted her subsequent scientific work. In 1895, Curie married Pierre, with whom she conducted pioneering research on radioactivity—a term she coined. Pierre died in 1906 in a Paris street accident.\nUnder Curie's direction, the world's first studies were conducted into the treatment of neoplasms by the use of radioactive isotopes. She founded the Curie Institute in Paris in 1920, and the Curie Institute in Warsaw in 1932; both remain major medical research centres. During the First World War, she developed mobile radiography units to provide X-ray services to field hospitals.\nWhile a French citizen, Curie, who used both surnames, never lost her sense of Polish identity. She taught her daughters the Polish language and took them on visits to Poland. She named the first chemical element she and Pierre discovered polonium, after her native country. \nCurie died in 1934, aged 66, at the Sancellemoz sanatorium in Passy, Haute-Savoie, France, of aplastic anaemia likely from exposure to radiation in the course of her scientific research and in the course of her radiological work at field hospitals during the First World War.\n\nSource: https://en.wikipedia.org/wiki/Marie_Curie (CC BY-SA 4.0)\n",
+      "expected": [
+        [
+          1362,
+          1368,
+          "PERSON",
+          "Pierre"
+        ],
+        [
+          2139,
+          2151,
+          "GPE",
+          "Haute-Savoie"
+        ]
+      ],
+      "found": []
+    },
+    {
+      "stage": "extraction",
+      "case_id": "4e7a286c-cf93-5e3f-87e6-5ab73f957601",
+      "text": "FOR IMMEDIATE RELEASE: Strategic partnership announced (medium)\n\nLondon, January 12, 2025 - Northwind Logistics today announced a strategic partnership with Atlas Foods valued at $1.2 million. \"We are proud to expand our presence in Toronto,\" said Hiroshi Tanaka, Chief Executive Officer of Ironbridge Bank. Marcus Bell, Vice President at Meridian Health, will lead the program starting September 21, 2025. Chicago, April 22, 2025 - Orbit Labs today announced a strategic partnership with Lumen Software valued at $250,000.\n\n\"We are proud to expand our presence in Seoul,\" said Claire Dubois, Chief Executive Officer of Redwood Insurance. Isabel Moreno, Vice President at Verdant Farms, will lead the program starting December 2, 2025. Madrid, July 15, 2025 - Cobalt Systems today announced a strategic partnership with Quanta Robotics valued at $640,000. \"We are proud to expand our presence in Dubai,\" said Liam O'Connor, Chief Executive Officer of Harbor Retail Group.\n\nVictor Almeida, Vice President at Skyline Airways, will lead the program starting March 18, 2025. Sydney, October 8, 2025 - Ironbridge Bank today announced a strategic partnership with Pioneer Motors valued at $1.5 billion.\n",
+      "expected": [
+        [
+          639,
+          652,
+          "PERSON",
+          "Isabel Moreno"
+        ]
+      ],
+      "found": [
+        [
+          646,
+          652,
+          "PERSON",
+          "Moreno"
+        ]
+      ]
+    },
+    {
+      "stage": "extraction",
+      "case_id": "8f717512-9228-50e6-a3de-1446c7c2d4b5",
+      "text": "Tel Aviv (Wikipedia excerpt)\n\nTel Aviv, officially Tel Aviv-Yafo, and also known as Tel Aviv-Jaffa, is the most populous city in the Gush Dan metropolitan area of Israel. Located on the Israeli Mediterranean coastline and with a population of 494,900, it is the economic and technological center of the country and a global high-tech hub. If East Jerusalem is considered part of Israel, Tel Aviv is the country's second-most-populous city, after Jerusalem; if not, Tel Aviv is the most populous city, ahead of West Jerusalem.\nTel Aviv is governed by the Tel Aviv-Yafo Municipality, headed by Mayor Ron Huldai, and is home to most of Israel's foreign embassies. It is a beta+ world city and is ranked 53rd in the 2022 Global Financial Centres Index. Tel Aviv has the third- or fourth-largest economy and the largest economy per capita in the Middle East. Tel Aviv is ranked the 4th top global startup ecosystem hub. The city currently has the highest cost of living in the world. Tel Aviv receives over 2.5 million international visitors annually. Tel Aviv is home to Tel Aviv University, the largest university in the country with more than 30,000 students.\nThe city was founded in 1909 by the Yishuv (Jewish residents) and initially given the Hebrew name Ahuzat Bayit (Hebrew: אחוזת בית, lit. 'House Estate' or 'Homestead'), namesake of the Jewish association which established the neighbourhood as a modern housing estate on the outskirts of the ancient port city of Jaffa (Yafo in Hebrew), then part of the Mutasarrifate of Jerusalem within the Ottoman Empire. Its name was changed the following year to Tel Aviv, after the biblical name Tel Abib (lit. \"Tell of Spring\") adopted by Nahum Sokolow as the title for his Hebrew translation of Theodor Herzl's 1902 novel Altneuland (\"Old New Land\"). Other Jewish suburbs of Jaffa had been established before Tel Aviv, the oldest among them being Neve Tzedek. Over the following decades, Tel Aviv started rapidly developing and expanding under the leadership of Meir Dizengoff. Tel Aviv was given township status within the Jaffa Municipality in 1921, and eventually became independent from Jaffa in 1934. Accelerating Jewish immigration, largely from Nazi Germany, caused the growth of Tel Aviv to soon outpace that of Jaffa, which had a majority Arab population at the time. In 1948, the Israeli Declaration of Independence was proclaimed in the city, and government functions were carried out there until they moved to Jerusalem over the following few years. After the 1947–1949 Palestine war, Tel Aviv began the municipal annexation of parts of Jaffa, being fully reunified with Jaffa under the name Tel Aviv in April 1950, before a renaming to Tel Aviv-Yafo in August 1950.\nTel Aviv's White City, designated a UNESCO World Heritage Site in 2003, comprises the world's largest concentration of International Style buildings, including Bauhaus and other related modernist architectural styles. Popular attractions include Old Jaffa, the Eretz Israel Museum, the Museum of Art, Yarkon Park, and the city's promenade and beach.\n\n\n\nTel Aviv is the Hebrew title of Theodor Herzl's 1902 novel Altneuland (\"Old New Land\"), as translated from German by Nahum Sokolow. Sokolow had adopted the name of a Mesopotamian site near the city of Babylon mentioned in Ezekiel: \"Then I came to them of the captivity at Tel Abib [Tel Aviv], that lived by the river Chebar, and to where they lived; and I sat there overwhelmed among them seven days.\" The name was chosen in 1910 from several suggestions, including \"Herzliya\". It was found fitting as it embraced the idea of a renaissance in the ancient Jewish homeland. Aviv (אביב, or Abib) is a Hebrew word that can be translated as \"spring\", symbolizing renewal, and tell (or tel) is an artificial mound created over centuries through the accumulation of successive layers of civilization built one over the other and symbolizing the ancient.\nAlthough founded in 1909 as a small settlement on the sand dunes north of Jaffa, Tel Aviv was envisaged as a future city from the start. Its founders hoped that in contrast to what they perceived as the squalid and unsanitary conditions of neighbouring Arab towns, Tel Aviv was to be a clean and modern city, inspired by the European cities of Warsaw and Odesa. The marketing pamphlets advocating for its establishment stated:\n\nIn this city we will build the streets so they have roads and sidewalks and electric lights. Every house will have water from wells that will flow through pipes as in every modern European city, and also sewerage pipes will be installed for the health of the city and its residents. \n\n\n\n\n\nThe walled city of Jaffa is modern-day Tel Aviv-Yafo's only urban centre that existed in early modern times. Jaffa was an important port city in the region for millennia. Archaeological evidence shows signs of human settlement there starting in roughly 7,500 BC. The city was established around 1,800 BC at the latest. Its natural harbour has been used since the Bronze Age. By the time Tel Aviv was founded as a separate city during Ottoman rule of the region, Jaffa had been ruled by the Canaanites, Egyptians, Philistines, Israelites, Assyrians, Babylonians, Persians, Phoenicians, Ptolemies, Seleucids, Hasmoneans, Romans, Byzantines, the early Islamic caliphates, Crusaders, Ayyubids, and Mamluks before coming under Ottoman rule in 1515. It had been fought over numerous times. The city is mentioned in ancient Egyptian documents, as well as the Hebrew Bible.\nOther ancient sites in Tel Aviv include: Tell Qasile, Tel Gerisa, Abattoir Hill, Tel Hashash, and Tell Qudadi.\nDuring the First Aliyah in the 1880s, when Jewish immigrants began arriving in the region in significant numbers, new Jewish neighborhoods were founded outside Jaffa on the current territory of Tel Aviv. The first was Neve Tzedek, founded in 1887 by Mizrahi Jews due to overcrowding in Jaffa and built on lands owned by Aharon Chelouche. Other neighborhoods were Neve Shalom (1890), Yafa Nof (1896), Achva (1899), Ohel Moshe (1904), Kerem HaTeimanim (1906), and others. Those neighborhoods later joined Tel Aviv, becoming separated from Jaffa.\n\n\n\nThe Second Aliyah led to further expansion. In 1906, a group of Jews, among them residents of Jaffa, followed the initiative of Akiva Aryeh Weiss and banded together to form the Ahuzat Bayit (lit. 'homestead') society. One of the society's goals was to form a \"Hebrew urban centre in a healthy environment, planned according to the rules of aesthetics and modern hygiene\". The urban planning for the new city was influenced by the garden city movement. The first 60 plots were purchased in Kerem Djebali (Karm al-Jabali) near Jaffa by Jacobus Kann, a Dutch citizen, who registered them in his name to circumvent the Turkish prohibition on Jewish land acquisition. Meir Dizengoff, later Tel Aviv's first mayor, also joined the Ahuzat Bayit society.\nOn 11 April 1909, 66 Jewish families gathered on a desolate sand dune to parcel out the land by lottery using seashells. This gathering is considered the official date of the establishment of Tel Aviv. The lottery was organised by Akiva Aryeh Weiss, president of the building society. Weiss collected 120 sea shells on the beach, half of them white and half of them grey. The members' names were written on the white shells and the plot numbers on the grey shells. A boy drew names from one box of shells and a girl drew plot numbers from the second box. A photographer, Abraham Soskin (b. 1881 in Russia, made aliyah 1906), documented the event. The first water well was later dug at this site, located on what is today Rothschild Boulevard, across from Dizengoff House. Within a year, Herzl, Ahad Ha'am, Yehuda Halevi, Lilienblum, and Rothschild streets were built; a water system was installed; and 66 houses (including some on six subdivided plots) were completed. At the end of Herzl Street, a plot was allocated for a new building for the Herzliya Hebrew High School, founded in Jaffa in 1906. The cornerstone for the building was laid on 28 July 1909. The town was originally named Ahuzat Bayit (\"Homestead\" in Hebrew). On 21 May 1910, the name Tel Aviv was adopted. The flag and city arms of Tel Aviv (see above) contain under the red Star of David 2 words from the biblical book of Jeremiah: \"I (God) will build You up again and you will be rebuilt.\" (Jer 31:4) Tel Aviv was planned as an independent Hebrew city with wide streets and boulevards, running water for each house, and street lights.\nBy 1914, Tel Aviv had grown to more than 1 km2 (247 acres) and had 182 houses. In 1915 a census of Tel Aviv was conducted, recording a population 2,679. However, growth halted during World War I. In 1917, the Ottoman authorities expelled the residents of Jaffa and Tel Aviv as a wartime measure. A report published in The New York Times by United States Consul Garrels in Alexandria, Egypt described the Jaffa deportation of early April 1917.\n\nSource: https://en.wikipedia.org/wiki/Tel_Aviv (CC BY-SA 4.0)\n",
+      "expected": [
+        [
+          554,
+          580,
+          "ORG",
+          "Tel Aviv-Yafo Municipality"
+        ],
+        [
+          1510,
+          1536,
+          "GPE",
+          "Mutasarrifate of Jerusalem"
+        ],
+        [
+          2199,
+          2211,
+          "GPE",
+          "Nazi Germany"
+        ],
+        [
+          2762,
+          2768,
+          "ORG",
+          "UNESCO"
+        ],
+        [
+          3027,
+          3038,
+          "LOC",
+          "Yarkon Park"
+        ],
+        [
+          3211,
+          3218,
+          "PERSON",
+          "Sokolow"
+        ],
+        [
+          3301,
+          3308,
+          "WORK_OF_ART",
+          "Ezekiel"
+        ],
+        [
+          4281,
+          4286,
+          "GPE",
+          "Odesa"
+        ],
+        [
+          5006,
+          5016,
+          "DATE",
+          "Bronze Age"
+        ],
+        [
+          5169,
+          5179,
+          "NORP",
+          "Israelites"
+        ],
+        [
+          5228,
+          5237,
+          "NORP",
+          "Ptolemies"
+        ],
+        [
+          5323,
+          5331,
+          "NORP",
+          "Ayyubids"
+        ],
+        [
+          5550,
+          5561,
+          "LOC",
+          "Tell Qasile"
+        ],
+        [
+          5870,
+          5882,
+          "NORP",
+          "Mizrahi Jews"
+        ],
+        [
+          6428,
+          6434,
+          "NORP",
+          "Hebrew"
+        ],
+        [
+          8272,
+          8273,
+          "CARDINAL",
+          "2"
+        ],
+        [
+          8860,
+          8873,
+          "GPE",
+          "United States"
+        ],
+        [
+          8881,
+          8888,
+          "PERSON",
+          "Garrels"
+        ]
+      ],
+      "found": [
+        [
+          563,
+          580,
+          "ORG",
+          "Yafo Municipality"
+        ],
+        [
+          669,
+          674,
+          "GPE",
+          "beta+"
+        ],
+        [
+          1295,
+          1308,
+          "ORG",
+          "House Estate'"
+        ],
+        [
+          1527,
+          1536,
+          "GPE",
+          "Jerusalem"
+        ],
+        [
+          2199,
+          2203,
+          "NORP",
+          "Nazi"
+        ],
+        [
+          2204,
+          2211,
+          "GPE",
+          "Germany"
+        ],
+        [
+          2762,
+          2788,
+          "ORG",
+          "UNESCO World Heritage Site"
+        ],
+        [
+          5878,
+          5882,
+          "NORP",
+          "Jews"
+        ],
+        [
+          6428,
+          6447,
+          "WORK_OF_ART",
+          "Hebrew urban centre"
+        ],
+        [
+          8119,
+          8128,
+          "WORK_OF_ART",
+          "Homestead"
+        ],
+        [
+          8860,
+          8888,
+          "ORG",
+          "United States Consul Garrels"
+        ]
+      ]
+    },
+    {
+      "stage": "extraction",
+      "case_id": "b671040a-cd85-59f0-9e98-9b9402749873",
+      "text": "Invoice 48213 totals $1,250.00 and is due on 2025-01-31.",
+      "expected": [
+        [
+          8,
+          13,
+          "CARDINAL",
+          "48213"
+        ]
+      ],
+      "found": [
+        [
+          0,
+          13,
+          "ORG",
+          "Invoice 48213"
+        ]
+      ]
+    },
+    {
+      "stage": "extraction",
+      "case_id": "dd7226c7-ba77-54ef-8d18-250beb7bf505",
+      "text": "FOR IMMEDIATE RELEASE: Strategic partnership announced (large)\n\nLondon, January 12, 2025 - Northwind Logistics today announced a strategic partnership with Atlas Foods valued at $1.2 million. \"We are proud to expand our presence in Toronto,\" said Hiroshi Tanaka, Chief Executive Officer of Ironbridge Bank. Marcus Bell, Vice President at Meridian Health, will lead the program starting September 21, 2025. Chicago, April 22, 2025 - Orbit Labs today announced a strategic partnership with Lumen Software valued at $250,000.\n\n\"We are proud to expand our presence in Seoul,\" said Claire Dubois, Chief Executive Officer of Redwood Insurance. Isabel Moreno, Vice President at Verdant Farms, will lead the program starting December 2, 2025. Madrid, July 15, 2025 - Cobalt Systems today announced a strategic partnership with Quanta Robotics valued at $640,000. \"We are proud to expand our presence in Dubai,\" said Liam O'Connor, Chief Executive Officer of Harbor Retail Group.\n\nVictor Almeida, Vice President at Skyline Airways, will lead the program starting March 18, 2025. Sydney, October 8, 2025 - Ironbridge Bank today announced a strategic partnership with Pioneer Motors valued at $1.5 billion. \"We are proud to expand our presence in Boston,\" said Anna Kowalski, Chief Executive Officer of Evergreen Paper. Aisha Bello, Vice President at Nimbus Cloud, will lead the program starting June 30, 2025.\n\nSao Paulo, January 12, 2025 - Redwood Insurance today announced a strategic partnership with Falcon Telecom valued at $18 million. \"We are proud to expand our presence in Warsaw,\" said Omar Haddad, Chief Executive Officer of Delta Mining. Rahul Mehta, Vice President at Sterling Pharma, will lead the program starting September 21, 2025. Paris, April 22, 2025 - Harbor Retail Group today announced a strategic partnership with Crescent Hotels valued at $3.8 billion.\n\n\"We are proud to expand our presence in Lisbon,\" said Nadia Karimi, Chief Executive Officer of Summit Outdoor. Mei Lin, Vice President at Zenith Media, will lead the program starting December 2, 2025. Austin, July 15, 2025 - Evergreen Paper today announced a strategic partnership with Tidal Water Utilities valued at $27 million. \"We are proud to expand our presence in Denver,\" said Lucas Meyer, Chief Executive Officer of Bluepeak Capital.\n\nNoah Brooks, Vice President at Apex Education, will lead the program starting March 18, 2025. Dublin, October 8, 2025 - Delta Mining today announced a strategic partnership with Helios Energy valued at $4.5 million. \"We are proud to expand our presence in Berlin,\" said Julia Svensson, Chief Executive Officer of Atlas Foods. Ingrid Larsen, Vice President at Northwind Logistics, will lead the program starting June 30, 2025.\n\nCape Town, January 12, 2025 - Summit Outdoor today announced a strategic partnership with Meridian Health valued at $72 million. \"We are proud to expand our presence in Singapore,\" said Diego Herrera, Chief Executive Officer of Lumen Software. Pavel Horak, Vice President at Orbit Labs, will lead the program starting September 21, 2025. Tel Aviv, April 22, 2025 - Bluepeak Capital today announced a strategic partnership with Verdant Farms valued at $9.1 million.\n\n\"We are proud to expand our presence in Lagos,\" said Tamar Levi, Chief Executive Officer of Quanta Robotics. Olga Ivanova, Vice President at Cobalt Systems, will lead the program starting December 2, 2025. Toronto, July 15, 2025 - Atlas Foods today announced a strategic partnership with Skyline Airways valued at $1.2 million. \"We are proud to expand our presence in Amsterdam,\" said Andre Silva, Chief Executive Officer of Pioneer Motors.\n\nYusuf Demir, Vice President at Ironbridge Bank, will lead the program starting March 18, 2025.\n",
+      "expected": [
+        [
+          638,
+          651,
+          "PERSON",
+          "Isabel Moreno"
+        ],
+        [
+          1964,
+          1978,
+          "ORG",
+          "Summit Outdoor"
+        ],
+        [
+          2770,
+          2784,
+          "ORG",
+          "Summit Outdoor"
+        ]
+      ],
+      "found": [
+        [
+          645,
+          651,
+          "PERSON",
+          "Moreno"
+        ]
+      ]
+    }
+  ],
+  "passed": true,
+  "reasons": [],
+  "activated": false
+}
