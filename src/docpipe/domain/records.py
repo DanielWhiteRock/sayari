@@ -121,8 +121,14 @@ class TokenFilter(Frozen):
     offset: int = Field(default=0, ge=0)
 
 
+class TokenView(TokenRecord):
+    """A token as a client sees it: with the document it belongs to."""
+
+    document_id: str
+
+
 class TokenPage(Frozen):
     total: int
     limit: int
     offset: int
-    items: list[TokenRecord]
+    items: list[TokenView]

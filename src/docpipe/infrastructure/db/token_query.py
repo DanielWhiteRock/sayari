@@ -2,7 +2,7 @@
 
 from sqlalchemy import ColumnElement, Connection, Row, func, select
 
-from docpipe.domain.records import TokenFilter, TokenPage, TokenRecord
+from docpipe.domain.records import TokenFilter, TokenPage, TokenRecord, TokenView
 from docpipe.infrastructure.db import tables as t
 
 
@@ -29,12 +29,12 @@ def query_tokens(conn: Connection, flt: TokenFilter) -> TokenPage:
     where = conditions(flt)
     total = conn.execute(select(func.count()).select_from(current).where(*where)).scalar_one()
     page = (
-        select(t.tokens)
+        select(t.tokens, t.documents.c.id.label("document_id"))
         .select_from(current)
         .where(*where)
         .order_by(t.tokens.c.run_id, t.tokens.c.char_start)
         .limit(flt.limit)
         .offset(flt.offset)
     )
-    items = [to_token(row) for row in conn.execute(page)]
+    items = [TokenView.model_validate(row._asdict()) for row in conn.execute(page)]
     return TokenPage(total=total, limit=flt.limit, offset=flt.offset, items=items)

@@ -15,6 +15,10 @@ class DocumentNotFound(DomainError):
     pass
 
 
+class TokenNotFound(DomainError):
+    pass
+
+
 class LlmError(DomainError):
     """Base class for classifier failures.
 

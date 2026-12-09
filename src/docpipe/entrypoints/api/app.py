@@ -1,0 +1,31 @@
+"""The HTTP application.
+
+uvicorn --factory docpipe.entrypoints.api.app:create_app_from_env --port 8080
+"""
+
+from fastapi import FastAPI
+
+from docpipe.entrypoints.api import routes_documents, routes_tokens
+from docpipe.entrypoints.api.body_limit import BodyLimitMiddleware
+from docpipe.entrypoints.api.errors import install_error_handlers
+from docpipe.infrastructure.db.engine import create_engine_from
+from docpipe.infrastructure.db.uow import SqlUnitOfWork
+from docpipe.infrastructure.logging import configure_logging
+from docpipe.infrastructure.settings import Settings
+
+
+def create_app(settings: Settings) -> FastAPI:
+    """Build the app. No connection is opened until the first request needs one."""
+    app = FastAPI(title="Document processing pipeline", version="0.1.0")
+    app.state.settings = settings
+    app.state.uow = SqlUnitOfWork(create_engine_from(settings))
+    app.add_middleware(BodyLimitMiddleware, max_bytes=settings.max_body_bytes)
+    install_error_handlers(app)
+    app.include_router(routes_documents.router)
+    app.include_router(routes_tokens.router)
+    return app
+
+
+def create_app_from_env() -> FastAPI:
+    configure_logging()
+    return create_app(Settings())
