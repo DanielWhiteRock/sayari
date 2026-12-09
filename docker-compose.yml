@@ -1,0 +1,77 @@
+# docker compose up --build
+#
+# Settings come from .env (copy .env.example). Every value has a default, so the
+# stack also starts without one; set ANTHROPIC_API_KEY for real classification,
+# or LLM_PROVIDER=stub to run without a key.
+
+x-app: &app
+  build: .
+  image: docpipe:local
+  restart: unless-stopped
+  environment: &app-env
+    DATABASE_URL: postgresql+psycopg://docpipe:${POSTGRES_PASSWORD:-docpipe}@postgres:5432/docpipe
+    LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ADMIN_API_TOKEN: ${ADMIN_API_TOKEN:-change-me}
+    MAX_BODY_BYTES: ${MAX_BODY_BYTES:-10485760}
+    PART_MAX_CHARS: ${PART_MAX_CHARS:-100000}
+    CONTEXT_MAX_CHARS: ${CONTEXT_MAX_CHARS:-500}
+    EXTRACTION_CONCURRENCY: ${EXTRACTION_CONCURRENCY:-2}
+    CLASSIFICATION_CONCURRENCY: ${CLASSIFICATION_CONCURRENCY:-3}
+    LEASE_SECONDS: ${LEASE_SECONDS:-15}
+    HEARTBEAT_SECONDS: ${HEARTBEAT_SECONDS:-5}
+    POLL_SECONDS: ${POLL_SECONDS:-1}
+    JOB_MAX_ATTEMPTS: ${JOB_MAX_ATTEMPTS:-5}
+    LLM_RETRY_BUDGET: ${LLM_RETRY_BUDGET:-3}
+    STUB_DELAY_MS: ${STUB_DELAY_MS:-0}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: docpipe
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-docpipe}
+      POSTGRES_DB: docpipe
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docpipe -d docpipe"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Creates the schema and loads the JSON seeds, then exits.
+  migrate-seed:
+    <<: *app
+    restart: "no"
+    command: ["python", "-m", "docpipe.entrypoints.seed"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    ports:
+      - "8080:8080"
+    depends_on:
+      migrate-seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Watches the queue and runs one worker process per stage of each document.
+  orchestrator:
+    <<: *app
+    command: ["python", "-m", "docpipe.entrypoints.orchestrator"]
+    depends_on:
+      migrate-seed:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
