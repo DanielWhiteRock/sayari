@@ -15,6 +15,7 @@ from docpipe.domain.enums import NlpConfidence
 # Golden entities are written with spaCy's names; the pipeline's label for ORG is COMPANY.
 AS_GOLDEN = {"COMPANY": "ORG"}
 NO_LABEL = "UNKNOWN"
+REJECTED = "NOT_ENTITY"  # the classifier decided the candidate is not an entity
 
 
 class FinalToken(Frozen):
@@ -37,6 +38,7 @@ class DocumentScore(Frozen):
     unexpected: int
     missed: int
     needs_review: int
+    rejected: int = 0  # candidates the classifier decided are not entities
     errors: list[dict[str, object]]
 
     @property
@@ -69,7 +71,8 @@ def _as_entity(token: FinalToken) -> ExtractedEntity:
 
 def score_document(name: str, case: GoldenCase, tokens: Sequence[FinalToken]) -> DocumentScore:
     """Compare one document's final tokens with its golden extraction case."""
-    match = CaseMatch(case, [_as_entity(token) for token in tokens])
+    kept = [token for token in tokens if token.classification != REJECTED]
+    match = CaseMatch(case, [_as_entity(token) for token in kept])
     errors: list[dict[str, object]] = []
     right = 0
     for target, entity in match.hits:
@@ -101,6 +104,7 @@ def score_document(name: str, case: GoldenCase, tokens: Sequence[FinalToken]) ->
         unexpected=len(match.extra),
         missed=len(match.missed),
         needs_review=sum(token.status == "needs_review" for token in tokens),
+        rejected=len(tokens) - len(kept),
         errors=errors,
     )
 
@@ -114,5 +118,6 @@ def total(scores: Sequence[DocumentScore]) -> DocumentScore:
         unexpected=sum(item.unexpected for item in scores),
         missed=sum(item.missed for item in scores),
         needs_review=sum(item.needs_review for item in scores),
+        rejected=sum(item.rejected for item in scores),
         errors=[],
     )

@@ -10,7 +10,9 @@ from docpipe.domain.entities import DocumentPart, ExtractedEntity
 from docpipe.domain.enums import NlpConfidence
 from docpipe.infrastructure.nlp.band_merge import RawSpan, merge_spans
 from docpipe.infrastructure.nlp.entities import to_entities
-from docpipe.infrastructure.nlp.span_cleanup import clean_spans
+from docpipe.infrastructure.nlp.name_propagation import propagate_names
+from docpipe.infrastructure.nlp.proper_nouns import CANDIDATE_LABEL, add_proper_nouns
+from docpipe.infrastructure.nlp.span_cleanup import clean_spans, without_role_title
 
 MODEL_NAME = "en_core_web_sm"
 UNUSED_PIPES = ["parser", "lemmatizer", "tagger", "attribute_ruler"]
@@ -52,7 +54,9 @@ class SpacyExtractor:
 
     def extract(self, part: DocumentPart) -> list[ExtractedEntity]:
         merged = merge_spans(self._model_spans(part.text), self._ruler_spans(part.text))
-        return to_entities(part, merged)
+        if CANDIDATE_LABEL in self._extracted_types:
+            merged = add_proper_nouns(part.text, merged)
+        return to_entities(part, propagate_names(part.text, merged))
 
     def _model_spans(self, text: str) -> list[RawSpan]:
         """Entities from the statistical model, limited to the configured types."""
@@ -71,7 +75,9 @@ class SpacyExtractor:
         doc = self._ruler(text)  # keep the Doc alive while its span group is read
         return [
             (
-                RawSpan(start=span.start_char, end=end, label=span.label_),
+                without_role_title(
+                    text, RawSpan(start=span.start_char, end=end, label=span.label_)
+                ),
                 self._bands[int(span.id_)],
             )
             for span in doc.spans[SPANS_KEY]

@@ -16,8 +16,17 @@ ARTICLE = re.compile(r"^(?:the|a|an)\s+", re.IGNORECASE)
 POSSESSIVE = re.compile(r"['’]s$")  # noqa: RUF001
 APPROXIMATOR = re.compile(
     r"^(?:more than|less than|fewer than|at least|at most|up to|as many as|as much as|"
-    r"over|under|about|around|roughly|nearly|almost|approximately|some|early|late|mid)\s+",
+    r"over|under|about|around|roughly|nearly|almost|approximately|some|early|late|mid|"
+    r"age|aged|ages)\s+",
     re.IGNORECASE,
+)
+# Courtesy and role titles are not part of a person's name ("Mr. Fogg" is Fogg). Styles a
+# person is always named with stay ("Lord Byron", "Pope Leo XIV").
+ROLE_TITLE = re.compile(
+    r"^(?:Mr|Mrs|Ms|Miss|Dr|Prof|Professor|President|Senator|Sen|Governor|Gov|Judge|Justice|"
+    r"Captain|Capt|Colonel|Col|General|Gen|Admiral|Minister|Chancellor|Mayor|Chairman|Coach|"
+    r"Sergeant|Sgt|Lieutenant|Lt|Major|Reverend|Rev|Secretary|Representative|Rep|Director|"
+    r"Officer|Detective|Inspector)\.?\s+(?=[A-Z])"
 )
 ABBREVIATIONS = frozenset(
     {
@@ -36,7 +45,18 @@ CALENDAR_WORDS = (
     "jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|"
     "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
 )
-NAMES_A_DATE = re.compile(rf"\d|\b(?:{NUMBER_WORDS}|{CALENDAR_WORDS})\b", re.IGNORECASE)
+RELATIVE = (
+    r"(?:last|next|this|previous|following|past|coming)\b.*\b(?:year|month|week|decade|century|"
+    r"quarter|summer|winter|spring|autumn|fall|season|weekend|day)s?"
+)
+NAMES_A_DATE = re.compile(rf"\d|\b(?:{NUMBER_WORDS}|{CALENDAR_WORDS}|{RELATIVE})\b", re.IGNORECASE)
+NAMED = frozenset({"PERSON", "ORG", "GPE", "LOC", "FAC", "NORP", "EVENT", "PRODUCT", "LAW"})
+# Lower-case words that belong to a name ("de Gaulle", "van der Waals", "Bank of England").
+PARTICLES = frozenset(
+    {"de", "del", "della", "der", "den", "di", "da", "du", "la", "le", "van", "von", "bin",
+     "ibn", "al", "el", "ter", "ten", "dos", "das", "y", "of", "the", "and", "for"}
+)  # fmt: skip
+SPACED_DASH = re.compile(r"\s+[\u2014\u2013]\s+")
 
 
 def _starts_sentence(text: str, position: int) -> bool:
@@ -67,6 +87,18 @@ def _without_final_period(text: str, start: int, end: int) -> int:
     return end - 1
 
 
+def without_role_title(text: str, span: RawSpan) -> RawSpan:
+    """A person's span without a leading courtesy or role title."""
+    if span.label != "PERSON":
+        return span
+    found = ROLE_TITLE.match(text[span.start : span.end])
+    return (
+        span
+        if not found
+        else RawSpan(start=span.start + found.end(), end=span.end, label=span.label)
+    )
+
+
 def _trim(text: str, span: RawSpan) -> RawSpan:
     """Drop a leading article or approximator, a trailing possessive and a final period."""
     start, end = span.start, span.end
@@ -84,7 +116,9 @@ def _trim(text: str, span: RawSpan) -> RawSpan:
     possessive = POSSESSIVE.search(text[start:end])
     if possessive:
         end -= len(possessive.group())
-    return RawSpan(start=start, end=end, label=span.label)
+    if end <= start:
+        return span
+    return without_role_title(text, RawSpan(start=start, end=end, label=span.label))
 
 
 def _split_year_range(text: str, span: RawSpan) -> list[RawSpan]:
@@ -99,6 +133,50 @@ def _split_year_range(text: str, span: RawSpan) -> list[RawSpan]:
     ]
 
 
+def _split_at_open_parenthesis(text: str, span: RawSpan) -> list[RawSpan]:
+    """A span holding half of a pair of parentheses is two things ("Tagus (Tejo")."""
+    value = text[span.start : span.end]
+    if value.count("(") == value.count(")"):
+        return [span]
+    cut = span.start + max(value.find("("), value.find(")"))
+    found = []
+    for low, high in ((span.start, cut), (cut + 1, span.end)):
+        value = text[low:high]
+        if value.strip():
+            low += len(value) - len(value.lstrip())
+            found.append(RawSpan(start=low, end=low + len(value.strip()), label=span.label))
+    return found
+
+
+def _without_lead_noun(text: str, span: RawSpan) -> RawSpan:
+    """A name without ordinary lower-case words before it ("river Tagus", "poet Lord Byron")."""
+    if span.label not in NAMED:
+        return span
+    start = span.start
+    while True:
+        words = text[start : span.end].split(None, 1)
+        first = words[0] if words else ""
+        rest = words[1] if len(words) > 1 else ""
+        ordinary = first.isalpha() and first.islower() and first not in PARTICLES
+        if not (ordinary and any(char.isupper() for char in rest)):
+            break
+        start = span.end - len(rest)
+    return span if start == span.start else RawSpan(start=start, end=span.end, label=span.label)
+
+
+def _split_at_spaced_dash(text: str, span: RawSpan) -> list[RawSpan]:
+    """A dash with spaces around it separates two things ("Contract \u2014 Sports Illustrated")."""
+    pieces = []
+    start = span.start
+    for dash in SPACED_DASH.finditer(text, span.start, span.end):
+        if dash.start() > start:
+            pieces.append(RawSpan(start=start, end=dash.start(), label=span.label))
+        start = dash.end()
+    if span.end > start:
+        pieces.append(RawSpan(start=start, end=span.end, label=span.label))
+    return pieces
+
+
 def _is_real(text: str, span: RawSpan) -> bool:
     value = text[span.start : span.end]
     if not value.strip() or value.lower() in {"the", "a", "an"}:
@@ -110,8 +188,14 @@ def clean_spans(text: str, spans: Sequence[RawSpan]) -> list[RawSpan]:
     """Trim, split and filter the spans. Order is kept."""
     cleaned: list[RawSpan] = []
     for span in spans:
-        trimmed = _trim(text, span)
-        if trimmed.end <= trimmed.start:
-            continue
-        cleaned.extend(part for part in _split_year_range(text, trimmed) if _is_real(text, part))
+        pieces = [
+            part
+            for dashed in _split_at_spaced_dash(text, span)
+            for part in _split_at_open_parenthesis(text, dashed)
+        ]
+        for piece in pieces:
+            trimmed = _without_lead_noun(text, _trim(text, piece))
+            if trimmed.end > trimmed.start:
+                parts = _split_year_range(text, trimmed)
+                cleaned.extend(part for part in parts if _is_real(text, part))
     return cleaned

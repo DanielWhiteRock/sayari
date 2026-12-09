@@ -59,6 +59,7 @@ class Category(StrEnum):
     ORDINAL = "ORDINAL"
     CARDINAL = "CARDINAL"
     UNKNOWN = "UNKNOWN"
+    NOT_ENTITY = "NOT_ENTITY"  # the classifier decided the candidate is not an entity
 
 
 class ContextScope(StrEnum):

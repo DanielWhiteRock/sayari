@@ -23,8 +23,10 @@ def values(enum: type) -> set[str]:
     return {member.value for member in enum}  # type: ignore[attr-defined]
 
 
-def test_category_has_exactly_twenty_values() -> None:
-    assert len(Category) == 20
+def test_category_has_twenty_labels_and_the_not_entity_decision() -> None:
+    assert len(Category) == 21
+    labels = values(Category) - {"NOT_ENTITY"}
+    assert len(labels) == 20 and "UNKNOWN" in labels
 
 
 def test_category_covers_every_spacy_label_except_org() -> None:

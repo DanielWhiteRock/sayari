@@ -157,8 +157,10 @@ function renderChips() {
   );
 }
 
+// A candidate the classifier rejected is shown only when its own filter is chosen.
 const matches = (token) =>
-  (!state.label || token.classification === state.label) && (!state.tokenStatus || token.status === state.tokenStatus);
+  (state.label ? token.classification === state.label : token.classification !== "NOT_ENTITY") &&
+  (!state.tokenStatus || token.status === state.tokenStatus);
 
 function renderView() {
   const query = new URLSearchParams();

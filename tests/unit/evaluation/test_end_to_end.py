@@ -57,3 +57,11 @@ def test_totals_add_documents_up() -> None:
     assert (summed.expected, summed.found_spans, summed.right_labels) == (4, 3, 2)
     assert summed.document == "TOTAL" and summed.strict_f1 == pytest.approx(4 / 7)
     assert total([]).strict_f1 == 1.0
+
+
+def test_a_candidate_the_model_rejected_is_not_a_found_entity() -> None:
+    case = extraction_case(range(2), "ORG")
+    tokens = [token(0, "COMPANY"), token(1, "NOT_ENTITY"), token(5, "NOT_ENTITY")]
+    score = score_document("doc", case, tokens)
+    assert (score.found_spans, score.unexpected, score.missed) == (1, 0, 1)
+    assert score.rejected == 2

@@ -11,6 +11,7 @@ SPACY_DEFAULT_TYPES = frozenset(
         "PERSON", "NORP", "FAC", "ORG", "GPE", "LOC", "PRODUCT", "EVENT", "WORK_OF_ART",
         "LAW", "LANGUAGE", "DATE", "TIME", "PERCENT", "MONEY", "QUANTITY", "ORDINAL",
         "CARDINAL",
+        "MISC",  # capitalised words the model missed, offered to the LLM as candidates
     }
 )  # fmt: skip
 

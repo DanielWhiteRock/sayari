@@ -49,8 +49,9 @@ def test_anything_else_is_unknown(label: str) -> None:
 
 
 def test_every_spacy_default_label_maps_to_a_real_category() -> None:
-    mapped = {tier0_category(label) for label in SPACY_DEFAULT_TYPES}
+    mapped = {tier0_category(label) for label in SPACY_DEFAULT_TYPES - {"MISC"}}
     assert Category.UNKNOWN not in mapped and len(mapped) == 18
+    assert tier0_category("MISC") is Category.UNKNOWN, "a candidate is never labelled by rule"
 
 
 @pytest.mark.parametrize(
@@ -87,3 +88,11 @@ def test_tier_beyond_the_ladder_needs_review() -> None:
 def test_single_tier_ladder_never_escalates() -> None:
     only_rules = Ladder(version=1, tiers=[tier(0, 1.0)])
     assert decide_token_outcome(None, 0, only_rules) is TokenOutcome.NEEDS_REVIEW
+
+
+def test_a_confident_not_entity_answer_is_a_decision_not_a_review_case() -> None:
+    ladder = Ladder(version=1, tiers=[tier(0, 1.0), tier(1, 0.8)])
+    rejected = TokenClassification(
+        token_id=uuid4(), classification=Category.NOT_ENTITY, confidence=0.95, reasoning="a role"
+    )
+    assert decide_token_outcome(rejected, 1, ladder) is TokenOutcome.CLASSIFIED

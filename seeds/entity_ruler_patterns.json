@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 4,
   "patterns": [
     {
       "label": "ADDRESS",
@@ -559,6 +559,173 @@
               "pounds",
               "ounces"
             ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "PERSON",
+      "confidence": "low",
+      "pattern": [
+        {
+          "TEXT": {
+            "IN": [
+              "Mr",
+              "Mrs",
+              "Ms",
+              "Miss",
+              "Dr",
+              "Prof",
+              "Mr.",
+              "Mrs.",
+              "Ms.",
+              "Dr.",
+              "Prof.",
+              "Professor",
+              "President",
+              "Senator",
+              "Governor",
+              "Judge",
+              "Justice",
+              "Captain",
+              "Colonel",
+              "General",
+              "Admiral",
+              "Minister",
+              "Chancellor",
+              "Mayor",
+              "Lord",
+              "Lady",
+              "Sir",
+              "Dame",
+              "Rev.",
+              "Reverend",
+              "Sen.",
+              "Gov.",
+              "Capt.",
+              "Col.",
+              "Gen.",
+              "Lt.",
+              "Sgt."
+            ]
+          }
+        },
+        {
+          "IS_TITLE": true,
+          "OP": "+"
+        }
+      ]
+    },
+    {
+      "label": "ORDINAL",
+      "confidence": "low",
+      "pattern": [
+        {
+          "TEXT": {
+            "REGEX": "^\\d+(st|nd|rd|th)$"
+          }
+        }
+      ]
+    },
+    {
+      "label": "DATE",
+      "confidence": "high",
+      "pattern": [
+        {
+          "TEXT": {
+            "IN": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ]
+          }
+        },
+        {
+          "TEXT": ","
+        },
+        {
+          "TEXT": {
+            "IN": [
+              "January",
+              "February",
+              "March",
+              "April",
+              "May",
+              "June",
+              "July",
+              "August",
+              "September",
+              "October",
+              "November",
+              "December"
+            ]
+          }
+        },
+        {
+          "TEXT": {
+            "REGEX": "^\\d{1,2}$"
+          }
+        },
+        {
+          "TEXT": ","
+        },
+        {
+          "TEXT": {
+            "REGEX": "^\\d{4}$"
+          }
+        }
+      ]
+    },
+    {
+      "label": "DATE",
+      "confidence": "high",
+      "pattern": [
+        {
+          "TEXT": {
+            "IN": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ]
+          }
+        },
+        {
+          "TEXT": ","
+        },
+        {
+          "TEXT": {
+            "REGEX": "^\\d{1,2}$"
+          }
+        },
+        {
+          "TEXT": {
+            "IN": [
+              "January",
+              "February",
+              "March",
+              "April",
+              "May",
+              "June",
+              "July",
+              "August",
+              "September",
+              "October",
+              "November",
+              "December"
+            ]
+          }
+        },
+        {
+          "TEXT": {
+            "REGEX": "^\\d{4}$"
           }
         }
       ]

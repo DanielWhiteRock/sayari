@@ -26,9 +26,9 @@ def test_documented_defaults() -> None:
     assert cfg.llm_provider == "anthropic"
 
 
-def test_extracted_types_default_to_all_eighteen_spacy_labels() -> None:
+def test_extracted_types_default_to_the_spacy_labels_and_the_candidate_type() -> None:
     assert settings().extracted_types == SPACY_DEFAULT_TYPES
-    assert len(SPACY_DEFAULT_TYPES) == 18 and "ORG" in SPACY_DEFAULT_TYPES
+    assert len(SPACY_DEFAULT_TYPES - {"MISC"}) == 18 and {"ORG", "MISC"} <= SPACY_DEFAULT_TYPES
 
 
 def test_values_are_read_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
