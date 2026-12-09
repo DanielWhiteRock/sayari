@@ -69,6 +69,7 @@ def test_thresholds_file_has_the_starting_values() -> None:
         "classification_accuracy": 0.85,
         "high_band_precision": 0.98,
         "judge_min_agreement": 0.80,
+        "judge_min_pass_rate": 0.80,
     }
 
 
