@@ -1,5 +1,7 @@
 """Exceptions the application handles by type, independent of any provider."""
 
+from docpipe.domain.entities import LlmUsage
+
 
 class DomainError(Exception):
     """Base class for errors raised by the domain and application layers."""
@@ -14,7 +16,23 @@ class DocumentNotFound(DomainError):
 
 
 class LlmError(DomainError):
-    """Base class for classifier failures."""
+    """Base class for classifier failures.
+
+    Carries whatever was exchanged before the failure, so the trace can show it.
+    """
+
+    def __init__(
+        self,
+        message: str = "LLM call failed",
+        *,
+        raw_request: dict[str, object] | None = None,
+        raw_response: dict[str, object] | None = None,
+        usage: LlmUsage | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.raw_request = raw_request
+        self.raw_response = raw_response
+        self.usage = usage
 
 
 class LlmTimeout(LlmError):
@@ -22,8 +40,14 @@ class LlmTimeout(LlmError):
 
 
 class LlmRateLimited(LlmError):
-    def __init__(self, message: str = "rate limited", retry_after: float | None = None) -> None:
-        super().__init__(message)
+    def __init__(
+        self,
+        message: str = "rate limited",
+        retry_after: float | None = None,
+        *,
+        raw_request: dict[str, object] | None = None,
+    ) -> None:
+        super().__init__(message, raw_request=raw_request)
         self.retry_after = retry_after
 
 
