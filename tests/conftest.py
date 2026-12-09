@@ -1,0 +1,43 @@
+"""Shared fixtures. The Postgres container starts only when a test asks for it."""
+
+import os
+from collections.abc import Iterator
+
+# Docker Desktop on macOS cannot mount its socket into the Ryuk reaper container.
+# The container is stopped by the fixture's context manager instead.
+os.environ.setdefault("TESTCONTAINERS_RYUK_DISABLED", "true")
+
+import pytest
+from sqlalchemy import Connection, Engine, create_engine, text
+from testcontainers.postgres import PostgresContainer
+
+from docpipe.infrastructure.db.migrate import upgrade
+from docpipe.infrastructure.db.tables import metadata
+
+
+@pytest.fixture(scope="session")
+def database_url() -> Iterator[str]:
+    with PostgresContainer("postgres:16-alpine", driver="psycopg") as postgres:
+        yield postgres.get_connection_url()
+
+
+@pytest.fixture(scope="session")
+def engine(database_url: str) -> Iterator[Engine]:
+    upgrade(database_url)
+    instance = create_engine(database_url)
+    yield instance
+    instance.dispose()
+
+
+@pytest.fixture
+def clean_db(engine: Engine) -> Engine:
+    names = ", ".join(table.name for table in metadata.sorted_tables)
+    with engine.begin() as connection:
+        connection.execute(text(f"TRUNCATE {names} CASCADE"))
+    return engine
+
+
+@pytest.fixture
+def conn(clean_db: Engine) -> Iterator[Connection]:
+    with clean_db.connect() as connection:
+        yield connection

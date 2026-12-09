@@ -1,0 +1,50 @@
+"""Environment-based configuration."""
+
+from pathlib import Path
+from typing import Annotated, Literal
+
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+SPACY_DEFAULT_TYPES = frozenset(
+    {
+        "PERSON", "NORP", "FAC", "ORG", "GPE", "LOC", "PRODUCT", "EVENT", "WORK_OF_ART",
+        "LAW", "LANGUAGE", "DATE", "TIME", "PERCENT", "MONEY", "QUANTITY", "ORDINAL",
+        "CARDINAL",
+    }
+)  # fmt: skip
+
+Positive = Annotated[int, Field(gt=0)]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", frozen=True)
+
+    database_url: str
+    llm_provider: Literal["anthropic", "claude_cli", "stub"] = "anthropic"
+    anthropic_api_key: SecretStr | None = None
+    admin_api_token: SecretStr | None = None
+    judge_model: str = "claude-opus-5-5"
+
+    max_body_bytes: Positive = 10_485_760
+    part_max_chars: Positive = 100_000
+    context_max_chars: Positive = 500
+    extraction_concurrency: Positive = 2
+    classification_concurrency: Positive = 3
+    lease_seconds: Positive = 15
+    heartbeat_seconds: Positive = 5
+    poll_seconds: float = Field(default=1.0, gt=0)
+    job_max_attempts: Positive = 5
+    llm_retry_budget: Positive = 3
+    stub_delay_ms: int = Field(default=0, ge=0)
+    extracted_types: Annotated[frozenset[str], NoDecode] = SPACY_DEFAULT_TYPES
+
+    seeds_dir: Path = Path("seeds")
+    eval_reports_dir: Path = Path("eval_reports")
+
+    @field_validator("extracted_types", mode="before")
+    @classmethod
+    def split_comma_list(cls, value: object) -> object:
+        if isinstance(value, str):
+            return frozenset(item.strip() for item in value.split(",") if item.strip())
+        return value
