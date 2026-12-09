@@ -30,6 +30,7 @@ class Thresholds(Frozen):
     high_band_precision: float = Field(ge=0, le=1)
     judge_min_agreement: float = Field(ge=0, le=1)
     judge_min_pass_rate: float = Field(ge=0, le=1)
+    judge_max_cases: int = Field(default=60, ge=1)  # one LLM call per judged case
 
 
 class ClassificationOutcome(Frozen):

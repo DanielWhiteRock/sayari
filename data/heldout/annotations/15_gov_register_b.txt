@@ -1,0 +1,14 @@
+Nuclear Regulatory Commission | ORG
+2024-01-02 | DATE
+U.S. Nuclear Regulatory Commission | ORG
+NRC | ORG
+two | CARDINAL
+Millstone Power Station | FAC
+3 | CARDINAL | FAC | ?
+Watts Bar Nuclear Plant | FAC
+1 | CARDINAL | FAC | ?
+2 | CARDINAL | FAC | ?
+NRC | ORG
+10 CFR part 2 | LAW
+December 22, 2023 | DATE
+Nuclear Regulatory Commission | ORG

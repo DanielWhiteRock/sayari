@@ -1,0 +1,45 @@
+Apollo 11 | EVENT | PRODUCT
+July 16–24, 1969 | DATE
+American | NORP
+first | ORDINAL | | ?
+Moon | LOC
+fifth | ORDINAL
+NASA | ORG
+Apollo program | EVENT | ORG,PRODUCT
+Neil Armstrong | PERSON
+Michael Collins | PERSON
+Edwin "Buzz" Aldrin | PERSON
+second | ORDINAL
+Saturn V | PRODUCT
+Kennedy Space Center | FAC | ORG
+Florida | GPE
+July 16 | DATE
+13:32 UTC | TIME
+Apollo | PRODUCT | EVENT
+three | CARDINAL
+CM | PRODUCT | | ?
+three | CARDINAL
+Earth | LOC
+SM | PRODUCT | | ?
+Lunar Module | PRODUCT | | ?
+LM | PRODUCT | | ?
+LM | PRODUCT | | ?
+two | CARDINAL
+Moon | LOC
+two | CARDINAL
+three-day | DATE
+Armstrong | PERSON
+Aldrin | PERSON
+LM | PRODUCT | | ?
+Eagle | PRODUCT
+Sea of Tranquility | LOC
+Mare Tranquillitatis | LOC
+July 20 | DATE
+20:17 UTC | TIME
+Collins | PERSON
+CM | PRODUCT | | ?
+Columbia | PRODUCT
+Armstrong | PERSON
+first | ORDINAL
+Moon | LOC
+six hours | TIME

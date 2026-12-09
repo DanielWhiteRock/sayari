@@ -1,0 +1,28 @@
+Monday, March 9, 2026 | DATE
+past Friday | DATE
+Paul Smith | PERSON
+Supreme Court of Queensland | ORG
+City of Moreton Bay Council | ORG
+Brisbane | GPE
+Australia | GPE
+last year | DATE
+Council | ORG | | ?
+Smith | PERSON
+Council | ORG | | ?
+Council | ORG | | ?
+eight | CARDINAL
+Eddie Hyland Park | FAC | LOC
+April | DATE
+May last year | DATE
+eight | CARDINAL
+eleven | CARDINAL
+Council | ORG | | ?
+Council | ORG | | ?
+Friday | DATE
+Council | ORG | | ?
+eight | CARDINAL
+Council | ORG | | ?
+Supreme Court | ORG
+Council | ORG | | ?
+Queensland | GPE | ORG
+Council | ORG | | ?

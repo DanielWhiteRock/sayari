@@ -1,0 +1,40 @@
+Nelson Rolihlahla Mandela | PERSON
+18 July 1918 | DATE
+5 December 2013 | DATE
+South African | NORP
+first | ORDINAL
+South Africa | GPE
+1994 | DATE
+1999 | DATE
+African | NORP
+socialist | NORP | | ?
+African National Congress | ORG
+ANC | ORG
+1991 | DATE
+1997 | DATE
+Xhosa | NORP
+Mandela | PERSON
+Mvezo | GPE
+Thembu | NORP
+University of Fort Hare | ORG
+University of the Witwatersrand | ORG
+Johannesburg | GPE
+African | NORP
+ANC | ORG
+1943 | DATE
+Youth League | ORG
+1944 | DATE
+National Party | ORG
+ANC | ORG
+Mandela | PERSON
+ANC | ORG
+Transvaal | GPE | LOC
+1952 | DATE
+Defiance Campaign | EVENT
+1955 | DATE
+Congress of the People | EVENT
+1956 | DATE
+Treason Trial | EVENT
+Marxism | NORP | | ?
+South African Communist Party | ORG
+SACP | ORG

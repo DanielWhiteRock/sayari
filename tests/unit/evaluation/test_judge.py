@@ -4,7 +4,12 @@ from uuid import uuid4
 
 import pytest
 
-from docpipe.application.evaluation.judge import LlmJudge, StubJudge, judge_agreement
+from docpipe.application.evaluation.judge import (
+    LlmJudge,
+    StubJudge,
+    judge_agreement,
+    judge_sample,
+)
 from docpipe.domain.config_models import PromptVersion
 from docpipe.domain.entities import LlmUsage, TokenClassification, TokenToClassify
 from docpipe.domain.enums import Category, ConfigStatus, PromptKind
@@ -82,3 +87,14 @@ def test_stub_judge_passes_anything_but_unknown() -> None:
     assert StubJudge().judge(token, result).verdict.passed
     unknown = result.model_copy(update={"classification": Category.UNKNOWN})
     assert StubJudge().judge(token, unknown).verdict.passed is False
+
+
+def test_judge_sample_is_capped_stable_and_skips_unanswered_cases() -> None:
+    answered = [outcome("COMPANY", "COMPANY") for _ in range(10)]
+    unanswered = outcome("COMPANY", None)
+    everything = [*answered, unanswered]
+    picked = judge_sample(everything, limit=4)
+    assert len(picked) == 4 and all(item.result is not None for item in picked)
+    assert picked == judge_sample(list(reversed(everything)), limit=4), "same cases every run"
+    assert [item.case.id for item in picked] == sorted(item.case.id for item in answered)[:4]
+    assert len(judge_sample(everything, limit=50)) == 10

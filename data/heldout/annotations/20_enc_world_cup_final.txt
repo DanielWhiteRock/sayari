@@ -1,0 +1,70 @@
+2022 FIFA World Cup | EVENT
+22nd | ORDINAL
+FIFA | ORG
+Lusail Stadium | FAC
+Lusail | GPE
+Qatar | GPE
+18 December 2022 | DATE
+Qatari National Day | EVENT | DATE
+Argentina | GPE | ORG
+France | GPE | ORG
+1.5 billion | CARDINAL
+one | CARDINAL | | ?
+Qatar | GPE
+31 | CARDINAL
+six | CARDINAL
+FIFA | ORG
+32 | CARDINAL
+16 | CARDINAL
+Argentina | GPE | ORG
+first | ORDINAL
+Group C | EVENT | ORG | ?
+first | ORDINAL | | ?
+Saudi Arabia | GPE | ORG
+2 | CARDINAL
+1 | CARDINAL
+Mexico | GPE | ORG
+Poland | GPE | ORG
+2 | CARDINAL
+0 | CARDINAL
+Australia | GPE | ORG
+2 | CARDINAL
+1 | CARDINAL
+16 | CARDINAL
+Netherlands | GPE | ORG
+2 | CARDINAL
+2 | CARDINAL
+Croatia | GPE | ORG
+3 | CARDINAL
+0 | CARDINAL
+France | GPE | ORG
+first | ORDINAL
+Group D | EVENT | ORG | ?
+two | CARDINAL
+one | CARDINAL
+4 | CARDINAL
+1 | CARDINAL
+Australia | GPE | ORG
+2 | CARDINAL
+1 | CARDINAL
+Denmark | GPE | ORG
+1 | CARDINAL
+0 | CARDINAL
+Tunisia | GPE | ORG
+Poland | GPE | ORG
+3 | CARDINAL
+1 | CARDINAL
+16 | CARDINAL
+England | GPE | ORG
+2 | CARDINAL
+1 | CARDINAL
+Morocco | GPE | ORG
+2 | CARDINAL
+0 | CARDINAL
+88,966 | CARDINAL
+Szymon Marciniak | PERSON
+Argentina | GPE | ORG
+1 | CARDINAL
+0 | CARDINAL
+Lionel Messi | PERSON
+23rd | ORDINAL | TIME

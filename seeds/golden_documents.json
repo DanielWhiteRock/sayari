@@ -2173,16 +2173,6 @@
    "target_stage": "classification",
    "text": "Analysts at Cobalt Systems said the move follows a deal signed with Skyline Airways and could create jobs in Seoul. \"This is a turning point,\" said Sara Ahmadi, a spokesperson, according to a statement released on October 8, 2025. Tamar Levi, chief executive of Atlas Foods, told reporters in Toronto on July 15, 2025 that the company would invest $1.2 million in new operations. Analysts at Ironbridge Bank said the move follows a deal signed with Nimbus Cloud and could create jobs in Dubai.",
    "expected": {
-    "token": "Nimbus Cloud",
-    "nlp_entity_type": "PERSON",
-    "classification": "COMPANY"
-   }
-  },
-  {
-   "dataset": "default",
-   "target_stage": "classification",
-   "text": "Analysts at Cobalt Systems said the move follows a deal signed with Skyline Airways and could create jobs in Seoul. \"This is a turning point,\" said Sara Ahmadi, a spokesperson, according to a statement released on October 8, 2025. Tamar Levi, chief executive of Atlas Foods, told reporters in Toronto on July 15, 2025 that the company would invest $1.2 million in new operations. Analysts at Ironbridge Bank said the move follows a deal signed with Nimbus Cloud and could create jobs in Dubai.",
-   "expected": {
     "token": "Dubai",
     "nlp_entity_type": "GPE",
     "classification": "GPE"
@@ -3017,6 +3007,16 @@
    "target_stage": "classification",
    "text": "Julia Svensson, chief executive of Crescent Hotels, told reporters in Denver on January 12, 2025 that the company would invest $1.2 million in new operations. Analysts at Lumen Software said the move follows a deal signed with Delta Mining and could create jobs in Lagos.",
    "expected": {
+    "token": "Lumen Software",
+    "nlp_entity_type": "ORG",
+    "classification": "COMPANY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Julia Svensson, chief executive of Crescent Hotels, told reporters in Denver on January 12, 2025 that the company would invest $1.2 million in new operations. Analysts at Lumen Software said the move follows a deal signed with Delta Mining and could create jobs in Lagos.",
+   "expected": {
     "token": "Delta Mining",
     "nlp_entity_type": "ORG",
     "classification": "COMPANY"
@@ -3799,6 +3799,16 @@
    "target_stage": "classification",
    "text": "London, January 12, 2025 - Northwind Logistics today announced a strategic partnership with Atlas Foods valued at $1.2 million. \"We are proud to expand our presence in Toronto,\" said Hiroshi Tanaka, Chief Executive Officer of Ironbridge Bank. Marcus Bell, Vice President at Meridian Health, will lead the program starting September 21, 2025. Chicago, April 22, 2025 - Orbit Labs today announced a strategic partnership with Lumen Software valued at $250,000.",
    "expected": {
+    "token": "Northwind Logistics",
+    "nlp_entity_type": "ORG",
+    "classification": "COMPANY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "London, January 12, 2025 - Northwind Logistics today announced a strategic partnership with Atlas Foods valued at $1.2 million. \"We are proud to expand our presence in Toronto,\" said Hiroshi Tanaka, Chief Executive Officer of Ironbridge Bank. Marcus Bell, Vice President at Meridian Health, will lead the program starting September 21, 2025. Chicago, April 22, 2025 - Orbit Labs today announced a strategic partnership with Lumen Software valued at $250,000.",
+   "expected": {
     "token": "Atlas Foods",
     "nlp_entity_type": "ORG",
     "classification": "COMPANY"
@@ -4259,6 +4269,16 @@
    "target_stage": "classification",
    "text": "Sao Paulo, January 12, 2025 - Redwood Insurance today announced a strategic partnership with Falcon Telecom valued at $18 million. \"We are proud to expand our presence in Warsaw,\" said Omar Haddad, Chief Executive Officer of Delta Mining. Rahul Mehta, Vice President at Sterling Pharma, will lead the program starting September 21, 2025. Paris, April 22, 2025 - Harbor Retail Group today announced a strategic partnership with Crescent Hotels valued at $3.8 billion.",
    "expected": {
+    "token": "Sterling Pharma",
+    "nlp_entity_type": "ORG",
+    "classification": "COMPANY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Sao Paulo, January 12, 2025 - Redwood Insurance today announced a strategic partnership with Falcon Telecom valued at $18 million. \"We are proud to expand our presence in Warsaw,\" said Omar Haddad, Chief Executive Officer of Delta Mining. Rahul Mehta, Vice President at Sterling Pharma, will lead the program starting September 21, 2025. Paris, April 22, 2025 - Harbor Retail Group today announced a strategic partnership with Crescent Hotels valued at $3.8 billion.",
+   "expected": {
     "token": "Paris",
     "nlp_entity_type": "GPE",
     "classification": "GPE"
@@ -4459,29 +4479,9 @@
    "target_stage": "classification",
    "text": "Noah Brooks, Vice President at Apex Education, will lead the program starting March 18, 2025. Dublin, October 8, 2025 - Delta Mining today announced a strategic partnership with Helios Energy valued at $4.5 million. \"We are proud to expand our presence in Berlin,\" said Julia Svensson, Chief Executive Officer of Atlas Foods. Ingrid Larsen, Vice President at Northwind Logistics, will lead the program starting June 30, 2025.",
    "expected": {
-    "token": "Atlas Foods",
-    "nlp_entity_type": "WORK_OF_ART",
-    "classification": "COMPANY"
-   }
-  },
-  {
-   "dataset": "default",
-   "target_stage": "classification",
-   "text": "Noah Brooks, Vice President at Apex Education, will lead the program starting March 18, 2025. Dublin, October 8, 2025 - Delta Mining today announced a strategic partnership with Helios Energy valued at $4.5 million. \"We are proud to expand our presence in Berlin,\" said Julia Svensson, Chief Executive Officer of Atlas Foods. Ingrid Larsen, Vice President at Northwind Logistics, will lead the program starting June 30, 2025.",
-   "expected": {
     "token": "Ingrid Larsen",
     "nlp_entity_type": "PERSON",
     "classification": "PERSON"
-   }
-  },
-  {
-   "dataset": "default",
-   "target_stage": "classification",
-   "text": "Noah Brooks, Vice President at Apex Education, will lead the program starting March 18, 2025. Dublin, October 8, 2025 - Delta Mining today announced a strategic partnership with Helios Energy valued at $4.5 million. \"We are proud to expand our presence in Berlin,\" said Julia Svensson, Chief Executive Officer of Atlas Foods. Ingrid Larsen, Vice President at Northwind Logistics, will lead the program starting June 30, 2025.",
-   "expected": {
-    "token": "Northwind Logistics",
-    "nlp_entity_type": "ORG",
-    "classification": "COMPANY"
    }
   },
   {
@@ -4876,6 +4876,16 @@
     "token": "January 12, 2025",
     "nlp_entity_type": "DATE",
     "classification": "DATE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "London, January 12, 2025 - Northwind Logistics today announced a strategic partnership with Atlas Foods valued at $1.2 million. \"We are proud to expand our presence in Toronto,\" said Hiroshi Tanaka, Chief Executive Officer of Ironbridge Bank. Marcus Bell, Vice President at Meridian Health, will lead the program starting September 21, 2025. Chicago, April 22, 2025 - Orbit Labs today announced a strategic partnership with Lumen Software valued at $250,000.",
+   "expected": {
+    "token": "Northwind Logistics",
+    "nlp_entity_type": "ORG",
+    "classification": "COMPANY"
    }
   },
   {
@@ -5587,6 +5597,16 @@
    "target_stage": "classification",
    "text": "Berlin, January 12, 2025 - Orbit Labs today announced a strategic partnership with Meridian Health valued at $1.2 million. \"We are proud to expand our presence in Austin,\" said Sara Ahmadi, Chief Executive Officer of Pioneer Motors. Peter Novak, Vice President at Quanta Robotics, will lead the program starting September 21, 2025. Chicago, April 22, 2025 - Verdant Farms today announced a strategic partnership with Zenith Media valued at $250,000.",
    "expected": {
+    "token": "Verdant Farms",
+    "nlp_entity_type": "ORG",
+    "classification": "COMPANY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Berlin, January 12, 2025 - Orbit Labs today announced a strategic partnership with Meridian Health valued at $1.2 million. \"We are proud to expand our presence in Austin,\" said Sara Ahmadi, Chief Executive Officer of Pioneer Motors. Peter Novak, Vice President at Quanta Robotics, will lead the program starting September 21, 2025. Chicago, April 22, 2025 - Verdant Farms today announced a strategic partnership with Zenith Media valued at $250,000.",
+   "expected": {
     "token": "Zenith Media",
     "nlp_entity_type": "ORG",
     "classification": "COMPANY"
@@ -5687,6 +5707,16 @@
    "target_stage": "classification",
    "text": "\"We are proud to expand our presence in Seoul,\" said Diego Herrera, Chief Executive Officer of Helios Energy. Aisha Bello, Vice President at Nimbus Cloud, will lead the program starting December 2, 2025. Lisbon, July 15, 2025 - Redwood Insurance today announced a strategic partnership with Harbor Retail Group valued at $640,000. \"We are proud to expand our presence in Cape Town,\" said Victor Almeida, Chief Executive Officer of Lumen Software.",
    "expected": {
+    "token": "Redwood Insurance",
+    "nlp_entity_type": "ORG",
+    "classification": "COMPANY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "\"We are proud to expand our presence in Seoul,\" said Diego Herrera, Chief Executive Officer of Helios Energy. Aisha Bello, Vice President at Nimbus Cloud, will lead the program starting December 2, 2025. Lisbon, July 15, 2025 - Redwood Insurance today announced a strategic partnership with Harbor Retail Group valued at $640,000. \"We are proud to expand our presence in Cape Town,\" said Victor Almeida, Chief Executive Officer of Lumen Software.",
+   "expected": {
     "token": "Harbor Retail Group",
     "nlp_entity_type": "ORG",
     "classification": "COMPANY"
@@ -5720,6 +5750,16 @@
     "token": "Victor Almeida",
     "nlp_entity_type": "PERSON",
     "classification": "PERSON"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "\"We are proud to expand our presence in Seoul,\" said Diego Herrera, Chief Executive Officer of Helios Energy. Aisha Bello, Vice President at Nimbus Cloud, will lead the program starting December 2, 2025. Lisbon, July 15, 2025 - Redwood Insurance today announced a strategic partnership with Harbor Retail Group valued at $640,000. \"We are proud to expand our presence in Cape Town,\" said Victor Almeida, Chief Executive Officer of Lumen Software.",
+   "expected": {
+    "token": "Lumen Software",
+    "nlp_entity_type": "ORG",
+    "classification": "COMPANY"
    }
   },
   {
@@ -5874,6 +5914,16 @@
     "token": "January 12, 2025",
     "nlp_entity_type": "DATE",
     "classification": "DATE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "London, January 12, 2025 - Northwind Logistics today announced a strategic partnership with Atlas Foods valued at $1.2 million. \"We are proud to expand our presence in Toronto,\" said Hiroshi Tanaka, Chief Executive Officer of Ironbridge Bank.",
+   "expected": {
+    "token": "Northwind Logistics",
+    "nlp_entity_type": "ORG",
+    "classification": "COMPANY"
    }
   },
   {
@@ -7921,16 +7971,6 @@
    "target_stage": "classification",
    "text": "Tel Aviv is governed by the Tel Aviv-Yafo Municipality, headed by Mayor Ron Huldai, and is home to most of Israel's foreign embassies. It is a beta+ world city and is ranked 53rd in the 2022 Global Financial Centres Index. Tel Aviv has the third- or fourth-largest economy and the largest economy per capita in the Middle East. Tel Aviv is ranked the 4th top global startup ecosystem hub. The city currently has the highest cost of living in the world. Tel Aviv receives over 2.5 million international visitors annually. Tel Aviv is home to Tel Aviv University, the largest university in the country with more than 30,000 students.",
    "expected": {
-    "token": "Tel Aviv-Yafo Municipality",
-    "nlp_entity_type": "GPE",
-    "classification": "COMPANY"
-   }
-  },
-  {
-   "dataset": "default",
-   "target_stage": "classification",
-   "text": "Tel Aviv is governed by the Tel Aviv-Yafo Municipality, headed by Mayor Ron Huldai, and is home to most of Israel's foreign embassies. It is a beta+ world city and is ranked 53rd in the 2022 Global Financial Centres Index. Tel Aviv has the third- or fourth-largest economy and the largest economy per capita in the Middle East. Tel Aviv is ranked the 4th top global startup ecosystem hub. The city currently has the highest cost of living in the world. Tel Aviv receives over 2.5 million international visitors annually. Tel Aviv is home to Tel Aviv University, the largest university in the country with more than 30,000 students.",
-   "expected": {
     "token": "Ron Huldai",
     "nlp_entity_type": "PERSON",
     "classification": "PERSON"
@@ -8264,6 +8304,26 @@
     "token": "Warsaw",
     "nlp_entity_type": "GPE",
     "classification": "GPE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The walled city of Jaffa is modern-day Tel Aviv-Yafo's only urban centre that existed in early modern times. Jaffa was an important port city in the region for millennia. Archaeological evidence shows signs of human settlement there starting in roughly 7,500 BC. The city was established around 1,800 BC at the latest. Its natural harbour has been used since the Bronze Age. By the time Tel Aviv was founded as a separate city during Ottoman rule of the region, Jaffa had been ruled by the Canaanites, Egyptians, Philistines, Israelites, Assyrians, Babylonians, Persians, Phoenicians, Ptolemies, Seleucids, Hasmoneans, Romans, Byzantines, the early Islamic caliphates, Crusaders, Ayyubids, and Mamluks before coming under Ottoman rule in 1515. It had been fought over numerous times. The city is mentioned in ancient Egyptian documents, as well as the Hebrew Bible.",
+   "expected": {
+    "token": "7,500 BC",
+    "nlp_entity_type": "DATE",
+    "classification": "DATE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The walled city of Jaffa is modern-day Tel Aviv-Yafo's only urban centre that existed in early modern times. Jaffa was an important port city in the region for millennia. Archaeological evidence shows signs of human settlement there starting in roughly 7,500 BC. The city was established around 1,800 BC at the latest. Its natural harbour has been used since the Bronze Age. By the time Tel Aviv was founded as a separate city during Ottoman rule of the region, Jaffa had been ruled by the Canaanites, Egyptians, Philistines, Israelites, Assyrians, Babylonians, Persians, Phoenicians, Ptolemies, Seleucids, Hasmoneans, Romans, Byzantines, the early Islamic caliphates, Crusaders, Ayyubids, and Mamluks before coming under Ottoman rule in 1515. It had been fought over numerous times. The city is mentioned in ancient Egyptian documents, as well as the Hebrew Bible.",
+   "expected": {
+    "token": "1,800 BC",
+    "nlp_entity_type": "DATE",
+    "classification": "DATE"
    }
   },
   {
@@ -8734,6 +8794,16 @@
     "token": "1914",
     "nlp_entity_type": "DATE",
     "classification": "DATE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "By 1914, Tel Aviv had grown to more than 1 km2 (247 acres) and had 182 houses. In 1915 a census of Tel Aviv was conducted, recording a population 2,679. However, growth halted during World War I. In 1917, the Ottoman authorities expelled the residents of Jaffa and Tel Aviv as a wartime measure. A report published in The New York Times by United States Consul Garrels in Alexandria, Egypt described the Jaffa deportation of early April 1917.",
+   "expected": {
+    "token": "1 km2",
+    "nlp_entity_type": "QUANTITY",
+    "classification": "QUANTITY"
    }
   },
   {

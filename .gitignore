@@ -13,3 +13,4 @@ eval_reports/*
 !eval_reports/baseline.json
 conversation.txt
 .DS_Store
+.playwright-mcp/

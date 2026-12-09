@@ -1,0 +1,22 @@
+Kyōto | GPE
+京都 | GPE
+Japan | GPE
+a millennium | DATE | | ?
+Agency for Cultural Affairs | ORG
+2023 | DATE
+Kyoto | GPE
+first | ORDINAL | | ?
+Kyoto | GPE
+Kyoto | GPE
+Official Travel Guide | WORK_OF_ART | | ?
+Japanese | NORP
+Kyoto | GPE
+a thousand years | DATE | QUANTITY,CARDINAL
+Kansai | LOC
+Western Honshu | LOC
+Kyoto | GPE
+Japan | GPE
+794 | DATE
+Meiji Restoration | EVENT
+1868 | DATE
+Tokyo | GPE

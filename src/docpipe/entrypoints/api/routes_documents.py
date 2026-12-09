@@ -2,9 +2,15 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Path
+from fastapi import APIRouter, Path, Query
 from sqlalchemy import text
 
+from docpipe.application.documents import (
+    DocumentList,
+    DocumentText,
+    GetDocumentText,
+    ListDocuments,
+)
 from docpipe.application.status import DocumentStatus, GetStatus
 from docpipe.application.submission import SubmitDocument
 from docpipe.entrypoints.api.deps import Uow
@@ -32,6 +38,22 @@ def process(body: ProcessRequest, uow: Uow) -> ProcessResponse:
 @router.get("/documents/{document_id}/status")
 def status(document_id: DocumentIdPath, uow: Uow) -> DocumentStatus:
     return GetStatus(uow).execute(document_id)
+
+
+@router.get("/documents")
+def documents(
+    uow: Uow,
+    limit: Annotated[int, Query(ge=1, le=500)] = 50,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> DocumentList:
+    """Every document with the progress of its current run. The text is not included."""
+    return ListDocuments(uow).execute(limit, offset)
+
+
+@router.get("/documents/{document_id}/text")
+def document_text(document_id: DocumentIdPath, uow: Uow) -> DocumentText:
+    """The text of the current run, which token offsets refer to."""
+    return GetDocumentText(uow).execute(document_id)
 
 
 @router.get("/health")

@@ -75,6 +75,18 @@ class StubJudge:
         )
 
 
+def judge_sample(
+    outcomes: Sequence[ClassificationOutcome], limit: int
+) -> list[ClassificationOutcome]:
+    """The answered cases a judge looks at: at most `limit`, the same ones on every run.
+
+    A judge call costs one LLM request per case, so a large golden set is sampled. Case ids
+    are hashes, so taking the lowest ids is an arbitrary but repeatable choice.
+    """
+    answered = [item for item in outcomes if item.result is not None]
+    return sorted(answered, key=lambda item: str(item.case.id))[:limit]
+
+
 def judge_agreement(
     judged: Sequence[tuple[ClassificationOutcome, JudgeVerdict]],
 ) -> float | None:

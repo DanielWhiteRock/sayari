@@ -1,0 +1,7 @@
+Some years ago | DATE | | ?
+November | DATE
+Cato | PERSON
+Manhattoes | NORP | GPE,LOC
+Indian | NORP | LOC
+battery | FAC | LOC | ?
+few hours | TIME | | ?

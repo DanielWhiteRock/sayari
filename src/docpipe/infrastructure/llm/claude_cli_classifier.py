@@ -41,6 +41,11 @@ def answer_json(reply: dict[str, Any]) -> str:
     return json.dumps(structured) if structured is not None else str(reply.get("result") or "")
 
 
+# The model reads untrusted document text: it gets no tools, no MCP servers and no skills.
+# This also removes about 35,000 input tokens of tool descriptions from every call.
+NO_TOOLS = ("--tools", "", "--strict-mcp-config", "--disable-slash-commands")
+
+
 class ClaudeCliClassifier:
     def __init__(self, run: Runner, timeout_s: float = 120) -> None:
         self._run = run
@@ -51,7 +56,7 @@ class ClaudeCliClassifier:
         prompt = render_prompt(request.prompt_template, request.tokens)
         argv = [
             "claude", "-p", "--output-format", "json", "--model", request.model,
-            "--json-schema", self._schema, "--system-prompt", prompt.system,
+            "--json-schema", self._schema, "--system-prompt", prompt.system, *NO_TOOLS,
         ]  # fmt: skip
         raw_request: dict[str, object] = {"argv": argv, "stdin": prompt.user}
         reply = cli_reply(self._run, argv, prompt.user, self._timeout_s, raw_request)

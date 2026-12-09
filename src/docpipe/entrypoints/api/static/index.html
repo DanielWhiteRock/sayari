@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document pipeline</title>
+  <link rel="stylesheet" href="/ui/app.css">
+  <script src="/ui/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Document pipeline</h1>
+    <span class="sub">extract every token, classify each one, trace every decision</span>
+    <span id="health" class="pill">checking…</span>
+  </header>
+  <main class="layout">
+    <aside class="side">
+      <form id="new-form" class="card">
+        <h2>Process a document</h2>
+        <label>Document id <input id="new-id" required pattern="[A-Za-z0-9._\-]{1,128}" placeholder="doc-123"></label>
+        <label>Text <textarea id="new-text" required rows="6" placeholder="Paste text, or choose a .txt file"></textarea></label>
+        <div class="row">
+          <input id="new-file" type="file" accept=".txt,text/plain">
+        </div>
+        <div class="row">
+          <label class="check"><input id="new-force" type="checkbox"> force a full rerun</label>
+          <button type="submit" class="primary">POST /process</button>
+        </div>
+        <p id="new-error" class="error" hidden></p>
+      </form>
+      <section class="card grow">
+        <h2>Documents <span id="doc-count" class="muted"></span></h2>
+        <ul id="doc-list" class="docs"></ul>
+      </section>
+    </aside>
+    <section class="main">
+      <div id="empty" class="card empty">Choose a document on the left, or process a new one.</div>
+      <div id="doc" hidden>
+        <div class="card">
+          <div class="row spread">
+            <h2 id="doc-title"></h2>
+            <div class="row">
+              <span id="doc-status" class="pill"></span>
+              <button id="rerun" type="button">Rerun (force)</button>
+            </div>
+          </div>
+          <div class="bar"><div id="bar-fill"></div></div>
+          <div id="doc-facts" class="facts"></div>
+        </div>
+        <div class="card">
+          <div class="row spread">
+            <div id="chips" class="chips"></div>
+            <div class="row">
+              <select id="status-filter" aria-label="Token status">
+                <option value="">any status</option>
+                <option>classified</option><option>needs_review</option>
+                <option>pending</option><option>failed</option>
+              </select>
+              <div class="tabs">
+                <button id="tab-text" type="button" class="on">Text</button>
+                <button id="tab-table" type="button">Table</button>
+              </div>
+            </div>
+          </div>
+          <code id="request" class="request"></code>
+          <div id="text-view" class="text"></div>
+          <div id="table-view" hidden>
+            <table>
+              <thead><tr><th>Token</th><th>Classification</th><th>Confidence</th><th>NLP type</th>
+                <th>Band</th><th>Tier</th><th>Status</th><th>Page</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside id="detail" class="detail card" hidden>
+      <div class="row spread"><h2 id="tok-text"></h2><button id="close" type="button">Close</button></div>
+      <dl id="tok-facts" class="kv"></dl>
+      <p id="tok-reason" class="reason"></p>
+      <h3>LLM trace <span class="muted">GET /tokens/{id}/trace</span></h3>
+      <div id="trace"></div>
+    </aside>
+  </main>
+</body>
+</html>

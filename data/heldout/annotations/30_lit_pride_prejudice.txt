@@ -1,0 +1,18 @@
+Bennet | PERSON
+Bingley | PERSON
+second | ORDINAL
+Bingley | PERSON
+Lizzy | PERSON
+Bingley | PERSON
+Elizabeth | PERSON
+Long | PERSON
+Long | PERSON
+two | CARDINAL
+Bennet | PERSON
+Bennet | PERSON
+one | CARDINAL | | ?
+Kitty | PERSON
+Kitty | PERSON
+Kitty | PERSON
+Lizzy | PERSON
+To-morrow fortnight | DATE

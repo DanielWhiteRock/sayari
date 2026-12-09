@@ -1,0 +1,44 @@
+Toyota Motor Corporation | ORG
+Japanese | LANGUAGE
+トヨタ自動車株式会社 | ORG
+Hepburn | PERSON | PRODUCT | ?
+Toyota Jidōsha kabushiki gaisha | ORG
+IPA | ORG | | ?
+English | LANGUAGE
+Toyota | ORG
+Japanese | NORP
+Toyota City | GPE
+Aichi | GPE
+Japan | GPE
+1937 | DATE
+Kiichiro Toyoda | PERSON
+Toyota | ORG
+10 million | CARDINAL
+Toyota Industries | ORG
+Sakichi Toyoda | PERSON
+Kiichiro | PERSON
+Toyota Group | ORG
+one | CARDINAL | | ?
+Toyota Industries | ORG
+first | ORDINAL
+Type A | PRODUCT
+1934 | DATE
+first | ORDINAL
+1936 | DATE
+Toyota AA | PRODUCT
+1960s | DATE
+Toyota | ORG
+Japanese | NORP
+Toyota Corolla | PRODUCT
+Toyota | ORG
+one | CARDINAL | | ?
+Japan | GPE
+ninth | ORDINAL
+December 2020 | DATE
+Toyota | ORG
+first | ORDINAL
+10 million | CARDINAL
+2012 | DATE
+200 millionth | ORDINAL
+September 2023 | DATE
+300 million | CARDINAL

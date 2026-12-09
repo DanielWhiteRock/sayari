@@ -1,0 +1,24 @@
+Great Recession | EVENT
+western world | LOC | | ?
+late 2007 | DATE
+mid-2009 | DATE
+2008 financial crisis | EVENT
+International Monetary Fund | ORG
+IMF | ORG
+Great Depression | EVENT
+1930s | DATE
+Great Recession | EVENT
+United States | GPE
+2005 | DATE
+2012 | DATE
+2007 | DATE
+2008 | DATE
+September 2008 | DATE
+2007 | DATE
+2008 | DATE
+subprime mortgage crisis | EVENT | | ?
+Great Recession | EVENT
+U.S. | GPE
+December 2007 | DATE
+June 2009 | DATE
+19 months | DATE

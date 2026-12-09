@@ -1,0 +1,38 @@
+Language Models are Few-Shot Learners | WORK_OF_ART
+Tom B. Brown | PERSON
+Benjamin Mann | PERSON
+Nick Ryder | PERSON
+Melanie Subbiah | PERSON
+Jared Kaplan | PERSON
+Prafulla Dhariwal | PERSON
+Arvind Neelakantan | PERSON
+Pranav Shyam | PERSON
+Girish Sastry | PERSON
+Amanda Askell | PERSON
+Sandhini Agarwal | PERSON
+Ariel Herbert-Voss | PERSON
+Gretchen Krueger | PERSON
+Tom Henighan | PERSON
+Rewon Child | PERSON
+Aditya Ramesh | PERSON
+Daniel M. Ziegler | PERSON
+Jeffrey Wu | PERSON
+Clemens Winter | PERSON
+Christopher Hesse | PERSON
+Mark Chen | PERSON
+Eric Sigler | PERSON
+Mateusz Litwin | PERSON
+Scott Gray | PERSON
+Benjamin Chess | PERSON
+Jack Clark | PERSON
+Christopher Berner | PERSON
+Sam McCandlish | PERSON
+Alec Radford | PERSON
+Ilya Sutskever | PERSON
+Dario Amodei | PERSON
+2020-05-28 | DATE
+thousands | CARDINAL | | ?
+tens of thousands | CARDINAL | | ?
+GPT-3 | PRODUCT
+175 billion | CARDINAL
+10x | CARDINAL

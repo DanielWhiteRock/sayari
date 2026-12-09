@@ -1,0 +1,17 @@
+Python | LANGUAGE | PRODUCT
+Python | LANGUAGE | PRODUCT
+C | LANGUAGE | PRODUCT
+C | LANGUAGE | PRODUCT
+Python | LANGUAGE | PRODUCT
+257 | CARDINAL | | ?
+Docstring Conventions | WORK_OF_ART
+Guido | PERSON
+Python Style Guide | WORK_OF_ART
+Barry | PERSON
+2 | CARDINAL | | ?
+A Foolish Consistency is the Hobgoblin of Little Minds | WORK_OF_ART | | ?
+One | CARDINAL | | ?
+Guido | PERSON
+Python | LANGUAGE | PRODUCT
+20 | CARDINAL | | ?
+one | CARDINAL | | ?

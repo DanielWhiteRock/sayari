@@ -1,0 +1,35 @@
+Nairobi | GPE
+Kenya | GPE
+4.8 million | CARDINAL
+2024 | DATE
+one | CARDINAL | | ?
+Africa | LOC
+Nairobi | GPE
+Nairobi River | LOC
+1,795 m | QUANTITY
+5,889 ft | QUANTITY
+one | CARDINAL | | ?
+Kenya | GPE
+few days | DATE | | ?
+Nairobi | GPE
+Maasai | LANGUAGE | NORP
+Enkare Nyorobi | LOC
+Nairobi | GPE
+1899 | DATE
+Uganda Railway | FAC | ORG
+1905 | DATE
+Kenya | GPE
+British East Africa Protectorate | GPE
+Mombasa | GPE
+Machakos | GPE
+early 1900s | DATE
+second | ORDINAL
+Kenya | GPE
+Mombasa | GPE
+Nairobi | GPE
+British | NORP
+British | NORP
+British | NORP
+Nairobi | GPE
+Kenyan | NORP
+Kenya | GPE

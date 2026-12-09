@@ -1,0 +1,34 @@
+Monday, March 16, 2026 | DATE
+Monday | DATE
+two | CARDINAL
+21 | CARDINAL
+Henoko Bay | LOC
+Nago | GPE
+U.S. | GPE
+Okinawa Prefecture | GPE
+Japan | GPE
+one | CARDINAL | | ?
+two | CARDINAL
+Japanese Coast Guard | ORG
+JCG | ORG
+18 | CARDINAL
+Kyoto | GPE
+Heiwa Maru | PRODUCT
+Fukutsu | PRODUCT
+ten | CARDINAL
+eight | CARDINAL
+JCG | ORG
+2 | CARDINAL
+U.S. | GPE
+Japan | GPE
+CBS News | ORG
+AFP | ORG
+March 16, 2026 | DATE
+Mari Yamaguchi | PERSON
+2 | CARDINAL
+2 | CARDINAL
+US | GPE
+Japan | GPE
+ABC News | ORG
+AP | ORG
+March 16, 2026 | DATE

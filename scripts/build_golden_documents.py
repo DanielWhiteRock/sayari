@@ -32,11 +32,16 @@ COARSE_TYPES = ["PERSON", "ORG", "LOC", "DATE", "MONEY"]
 TO_CATEGORY = {"ORG": "COMPANY", "LOC": "GPE"}
 
 
-def annotations_for(name: str, ground_truth: dict[str, list[dict[str, str]]]) -> list[Annotation]:
-    own = GOLDEN / "annotations" / f"{name}.txt"
+def annotations_for(
+    name: str,
+    ground_truth: dict[str, list[dict[str, str]]],
+    annotations_dir: Path = GOLDEN / "annotations",
+) -> tuple[list[Annotation], bool]:
+    """The expected entities of a document, and whether they use the coarse five types."""
+    own = annotations_dir / f"{name}.txt"
     if own.exists():
-        return parse_annotation_file(own.read_text(encoding="utf-8"))
-    return [Annotation(item["text"], item["type"]) for item in ground_truth[name]]
+        return parse_annotation_file(own.read_text(encoding="utf-8")), False
+    return [Annotation(item["text"], item["type"]) for item in ground_truth[name]], True
 
 
 def extraction_case(text: str, located: list[Located], coarse: bool) -> dict[str, object]:
@@ -101,13 +106,13 @@ def main() -> None:
     cases: list[dict[str, object]] = []
     for path in sorted((GOLDEN / "documents").glob("*.txt")):
         text = path.read_text(encoding="utf-8")
-        located = locate(text, annotations_for(path.stem, ground_truth))
+        annotations, coarse = annotations_for(path.stem, ground_truth)
+        located = locate(text, annotations)
         part = DocumentPart(text=text, base_offset=0, first_page=1, first_sentence=1)
         nlp_types = {
             (item.char_start, item.char_end): item.nlp_entity_type
             for item in extractor.extract(part)
         }
-        coarse = not (GOLDEN / "annotations" / f"{path.stem}.txt").exists()
         document_cases = [
             extraction_case(text, located, coarse),
             *classification_cases(text, located, nlp_types),

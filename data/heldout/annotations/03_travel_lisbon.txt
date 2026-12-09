@@ -1,0 +1,30 @@
+Lisbon | GPE
+Portuguese | LANGUAGE
+Lisboa | GPE
+Portugal | GPE
+seven | CARDINAL
+Tagus | LOC
+Tejo | LOC
+Atlantic Ocean | LOC
+545,000 | CARDINAL
+3.0 million | CARDINAL
+Lisbon Region | LOC | GPE
+2024 | DATE
+Lisbon | GPE
+Portugal | GPE
+Greater Lisbon | LOC | GPE
+UNESCO | ORG
+Sintra | GPE | LOC
+Estoril | GPE | LOC
+Cascais | GPE | LOC
+Almada | GPE | LOC
+Cristo Rei | FAC | WORK_OF_ART
+Lisbon | GPE
+Lisbon | GPE
+seven | CARDINAL
+Lisbon | GPE
+one | CARDINAL | | ?
+Lisbon | GPE
+Alfama | LOC | GPE
+Bairro Alto | LOC | GPE
+Bairro Alto | LOC | GPE

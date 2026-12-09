@@ -1,0 +1,44 @@
+Augusta Ada King | PERSON
+Lovelace | GPE | LOC,PERSON | ?
+Byron | PERSON
+10 December 1815 | DATE
+27 November 1852 | DATE
+Ada Lovelace | PERSON
+English | NORP
+Charles Babbage | PERSON
+analytical engine | PRODUCT | | ?
+first | ORDINAL
+Lovelace | PERSON
+first | ORDINAL
+Lovelace | PERSON
+Lord Byron | PERSON
+Anne Isabella Milbanke | PERSON
+Lord Byron | PERSON
+a month | DATE | | ?
+Ada | PERSON
+eight | CARDINAL | DATE
+Lovelace | PERSON
+William King | PERSON
+1835 | DATE
+King | PERSON
+Ockham | GPE | LOC,PERSON | ?
+1st | ORDINAL
+Lovelace | GPE | LOC,PERSON | ?
+1838 | DATE
+Lovelace | PERSON | GPE | ?
+Ada | PERSON
+Lovelaces | PERSON | NORP | ?
+Ada | PERSON
+Lovelace | GPE | LOC,PERSON | ?
+Lovelace | PERSON
+Andrew Crosse | PERSON
+Charles Babbage | PERSON
+David Brewster | PERSON
+Charles Wheatstone | PERSON
+Michael Faraday | PERSON
+Charles Dickens | PERSON
+Lovelace | PERSON
+18 | CARDINAL | DATE
+Lovelace | PERSON
+British | NORP
+Charles Babbage | PERSON

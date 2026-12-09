@@ -6,7 +6,7 @@ from uuid import uuid4
 from docpipe.application.evaluation import report as reporting
 from docpipe.application.evaluation.candidate import Candidate, activate, load_candidate
 from docpipe.application.evaluation.gate import GateDecision, GateInput, decide
-from docpipe.application.evaluation.judge import Judge, judge_agreement
+from docpipe.application.evaluation.judge import Judge, judge_agreement, judge_sample
 from docpipe.application.evaluation.runner import (
     NO_USAGE,
     LadderRunner,
@@ -153,13 +153,13 @@ class EvaluateAndActivate:
     def _judge(
         self, candidate: Candidate, outcomes: list[ClassificationOutcome]
     ) -> tuple[Judged, LlmUsage]:
-        """A verdict for every answer a model gave. A failed judge call is skipped."""
+        """A verdict for a sample of the answers a model gave. A failed judge call is skipped."""
         if candidate.judge_prompt is None:
             return [], NO_USAGE
         judge = self._judge_for(candidate.judge_prompt)
         judged: Judged = []
         cost = NO_USAGE
-        for outcome in outcomes:
+        for outcome in judge_sample(outcomes, self._thresholds.judge_max_cases):
             if outcome.result is None:
                 continue
             try:

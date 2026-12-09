@@ -12,6 +12,7 @@ from docpipe.domain.errors import LlmInvalidOutput, LlmRefused
 from docpipe.domain.ports import StructuredAnswer
 from docpipe.infrastructure.llm.anthropic_classifier import answer_text, raise_mapped
 from docpipe.infrastructure.llm.claude_cli_classifier import (
+    NO_TOOLS,
     Runner,
     answer_json,
     cli_reply,
@@ -77,7 +78,7 @@ class ClaudeCliStructuredLlm:
     ) -> StructuredAnswer:
         argv = [
             "claude", "-p", "--output-format", "json", "--model", model,
-            "--json-schema", json.dumps(schema), "--system-prompt", system,
+            "--json-schema", json.dumps(schema), "--system-prompt", system, *NO_TOOLS,
         ]  # fmt: skip
         reply = cli_reply(self._run, argv, user, self._timeout_s, {"argv": argv, "stdin": user})
         usage = cli_usage(reply)

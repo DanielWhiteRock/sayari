@@ -1,0 +1,30 @@
+Phileas Fogg | PERSON
+1872 | DATE
+No. 7, Saville Row, Burlington Gardens | ADDRESS | FAC
+Sheridan | PERSON
+1814 | DATE
+one | CARDINAL | | ?
+Reform Club | ORG | FAC
+Byron | PERSON
+Byronic | NORP | PERSON | ?
+Byron | PERSON
+a thousand years | DATE | QUANTITY,CARDINAL
+Englishman | NORP
+Phileas Fogg | PERSON
+Londoner | NORP
+Change | ORG | FAC | ?
+Bank | ORG | FAC | ?
+City | LOC | GPE | ?
+London | GPE
+Inns of Court | ORG | FAC
+Temple | ORG | FAC
+Lincoln’s Inn | ORG | FAC
+Gray’s Inn | ORG | FAC
+Court of Chancery | ORG
+Exchequer | ORG
+Queen’s Bench | ORG
+Ecclesiastical Courts | ORG
+Royal Institution | ORG
+London Institution | ORG
+Artisan’s Association | ORG
+Institution of Arts and Sciences | ORG

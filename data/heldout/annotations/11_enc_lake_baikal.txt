@@ -1,0 +1,42 @@
+Lake Baikal | LOC
+Siberia | LOC
+Russia | GPE
+Irkutsk Oblast | GPE
+Republic of Buryatia | GPE
+31,722 km2 | QUANTITY
+12,248 sq mi | QUANTITY
+Belgium | GPE
+Lake Baikal | LOC
+seventh | ORDINAL
+second | ORDINAL
+Eurasia | LOC
+Caspian Sea | LOC
+1,642 metres | QUANTITY
+5,387 feet | QUANTITY
+Lake Baikal | LOC
+23,615.39 km3 | QUANTITY
+5,670 cu mi | QUANTITY
+22 | PERCENT | CARDINAL
+23% | PERCENT
+North American | NORP | LOC
+Great Lakes | LOC
+25 | CARDINAL | DATE,QUANTITY
+30 million years | DATE | QUANTITY
+19% | PERCENT
+Lake Baikal | LOC
+thousands | CARDINAL | | ?
+Buryat | NORP
+Buryatia | GPE
+winter | DATE | | ?
+−19 °C | QUANTITY
+−2 °F | QUANTITY
+summer | DATE | | ?
+14 °C | QUANTITY
+57 °F | QUANTITY
+Lake Baikal | LOC
+Transbaikalia | LOC
+Transbaikal | LOC
+Baikalia | LOC
+UNESCO | ORG
+Baikal | LOC
+1996 | DATE

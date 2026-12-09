@@ -1,0 +1,28 @@
+Attention Is All You Need | WORK_OF_ART
+Ashish Vaswani | PERSON
+Noam Shazeer | PERSON
+Niki Parmar | PERSON
+Jakob Uszkoreit | PERSON
+Llion Jones | PERSON
+Aidan N. Gomez | PERSON
+Lukasz Kaiser | PERSON
+Illia Polosukhin | PERSON
+2017-06-12 | DATE
+Transformer | PRODUCT
+two | CARDINAL
+28.4 | CARDINAL | QUANTITY
+BLEU | PRODUCT | ORG | ?
+WMT 2014 | EVENT | ORG
+English | LANGUAGE
+German | LANGUAGE
+2 | CARDINAL | QUANTITY
+BLEU | PRODUCT | ORG | ?
+WMT 2014 | EVENT | ORG
+English | LANGUAGE
+French | LANGUAGE
+BLEU | PRODUCT | ORG | ?
+41.8 | CARDINAL
+3.5 days | DATE | QUANTITY
+eight | CARDINAL
+Transformer | PRODUCT
+English | LANGUAGE

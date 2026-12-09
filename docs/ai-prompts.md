@@ -86,3 +86,12 @@ approved before any code was written (see `docs/superpowers/specs/`).
 
 **15.** (sent while Task 17, evaluation, was being built; 13 document files and one `ground_truth` file attached)
 > here is the golden sets, please analyse them  extract + classify all tokens yourself seed the golden set ( each should have expected tokens) then run the system evals to see it catches everything, then run them from /process api you built, check all route , make a nice ui, and claude cmd see all is as expected, then your /goal is to finish the interview requirements and tests with 30 different documents from the web, that are not the golden set, see we are not in overfitting. before each test , analyse the previous, learn and improve. we want to make any error once and grow our platform from it
+
+### Work done under prompt 15 (notes)
+
+- Held-out test set: 30 web documents (`data/heldout/sources.json`, fetched by
+  `scripts/fetch_heldout.py`), annotated blind by two separate annotator agents that were
+  given only `data/golden/ANNOTATION_GUIDELINES.md` and the documents, and were told not to
+  read the source code, the seeds, or any system output.
+- Each held-out document is run once before anything is learned from it; that first-pass
+  score is appended to `data/heldout/first_pass.jsonl` and never overwritten.

@@ -3,7 +3,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import Connection, Row, insert, select, update
+from sqlalchemy import Connection, Row, func, insert, select, update
 
 from docpipe.domain.enums import RunStatus
 from docpipe.domain.records import NewRun, RunRecord
@@ -38,6 +38,19 @@ class SqlRunRepository:
         query = select(t.runs.c.source_text).where(t.runs.c.id == run_id)
         text: str = self._conn.execute(query).scalar_one()
         return text
+
+    def current(self, limit: int, offset: int) -> tuple[list[RunRecord], int]:
+        """The current run of every document, newest first, and how many there are."""
+        current = t.runs.join(t.documents, t.documents.c.current_run_id == t.runs.c.id)
+        total: int = self._conn.execute(select(func.count()).select_from(current)).scalar_one()
+        query = (
+            select(*RECORD_COLUMNS)
+            .select_from(current)
+            .order_by(t.runs.c.created_at.desc(), t.runs.c.document_id)
+            .limit(limit)
+            .offset(offset)
+        )
+        return [to_run(row) for row in self._conn.execute(query)], total
 
     def set_status(self, run_id: UUID, status: RunStatus, now: datetime) -> None:
         """Set the status; completed_at follows it (set when finished, cleared when reopened)."""

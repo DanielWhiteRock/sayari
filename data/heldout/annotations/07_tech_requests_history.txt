@@ -1,0 +1,23 @@
+2.32.0 | CARDINAL | PRODUCT | ?
+2024-05-20 | DATE
+first | ORDINAL
+Session | PRODUCT | | ?
+github.com | ORG | | ?
+GHSA-9wx4-h78v-vm56 | PRODUCT | CARDINAL | ?
+SSLContext | PRODUCT | | ?
+first | ORDINAL
+Windows | PRODUCT
+Python | PRODUCT | LANGUAGE
+OpenSSL | PRODUCT
+3.x | CARDINAL | PRODUCT | ?
+6667 | CARDINAL | | ?
+Requests | PRODUCT
+chardet | PRODUCT
+charset_normalizer | PRODUCT
+pip | PRODUCT
+utf-8 | PRODUCT | | ?
+6702 | CARDINAL | | ?
+6589 | CARDINAL | | ?
+JSONDecodeError | PRODUCT | | ?
+6629 | CARDINAL | | ?
+urllib3 | PRODUCT

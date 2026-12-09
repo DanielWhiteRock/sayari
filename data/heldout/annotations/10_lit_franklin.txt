@@ -1,0 +1,26 @@
+Josiah | PERSON
+three | CARDINAL
+New England | LOC | GPE
+1682 | DATE
+four | CARDINAL
+second | ORDINAL
+ten | CARDINAL
+seventeen | CARDINAL
+thirteen | CARDINAL
+one | CARDINAL | | ?
+two | CARDINAL
+Boston | GPE
+New England | LOC | GPE
+10 | CARDINAL | | ?
+second | ORDINAL
+Abiah Folger | PERSON
+Peter Folger | PERSON
+one | CARDINAL | | ?
+first | ORDINAL
+New England | LOC | GPE
+Cotton Mather | PERSON
+11 | CARDINAL | | ?
+Magnalia Christi Americana | WORK_OF_ART
+Englishman | NORP
+one | CARDINAL | | ?
+1675 | DATE

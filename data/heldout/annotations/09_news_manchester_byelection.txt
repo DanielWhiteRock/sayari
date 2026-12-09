@@ -1,0 +1,37 @@
+Monday, March 2, 2026 | DATE
+Green Party of England and Wales | ORG
+Hannah Spencer | PERSON
+Thursday | DATE
+Gorton and Denton | GPE | LOC
+Manchester | GPE
+Labour | ORG | NORP
+Andrew Gwynne | PERSON
+first | ORDINAL
+Green Party | ORG
+first | ORDINAL
+Green Party | ORG
+North of England | LOC
+Spencer | PERSON
+fifth | ORDINAL
+Green Party | ORG
+41% | PERCENT
+12% | PERCENT
+second | ORDINAL
+Matt Goodwin | PERSON
+Reform UK | ORG
+29% | PERCENT
+Labour | ORG | NORP
+Labour | ORG | NORP
+25% | PERCENT
+25% | PERCENT
+50% | PERCENT
+2024 general election | EVENT | DATE
+sixth | ORDINAL
+Britain | GPE | LOC
+Labour Party | ORG
+1931 | DATE
+Greater Manchester | GPE | LOC
+Andy Burnham | PERSON
+National Executive Committee | ORG
+Labour | ORG
+Keir Starmer | PERSON

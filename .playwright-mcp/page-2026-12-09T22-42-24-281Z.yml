@@ -1,0 +1,27 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - heading "Document pipeline" [level=1] [ref=e3]
+    - generic [ref=e4]: extract every token, classify each one, trace every decision
+    - generic [ref=e5]: API and database ok
+  - main [ref=e6]:
+    - complementary [ref=e7]:
+      - generic [ref=e8]:
+        - heading "Process a document" [level=2] [ref=e9]
+        - generic [ref=e10]:
+          - text: Document id
+          - textbox "Document id" [ref=e11]:
+            - /placeholder: doc-123
+        - generic [ref=e12]:
+          - text: Text
+          - textbox "Text" [ref=e13]:
+            - /placeholder: Paste text, or choose a .txt file
+        - button "Choose File" [ref=e15]
+        - generic [ref=e16]:
+          - generic [ref=e17]:
+            - checkbox "force a full rerun" [ref=e18]
+            - text: force a full rerun
+          - button "POST /process" [ref=e19] [cursor=pointer]
+      - generic [ref=e20]:
+        - heading "Documents" [level=2] [ref=e21]
+        - list
+    - generic [ref=e22]: Choose a document on the left, or process a new one.

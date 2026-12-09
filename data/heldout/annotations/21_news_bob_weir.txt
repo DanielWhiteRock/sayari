@@ -1,0 +1,36 @@
+Thursday, January 15, 2026 | DATE
+Saturday | DATE
+American | NORP
+Bob Weir | PERSON
+Grateful Dead | ORG
+78 | CARDINAL | DATE
+Instagram | ORG | PRODUCT
+Weir | PERSON
+Weir | PERSON
+American | NORP
+Grateful Dead | ORG
+decades | DATE | | ?
+Sugar Magnolia | WORK_OF_ART
+Grateful Dead | ORG
+Grateful Dead | ORG
+months | DATE | | ?
+Weir | PERSON
+Robert Hall Parber | PERSON
+October 16, 1947 | DATE
+San Francisco | GPE
+California | GPE
+San Francisco Bay Area | LOC
+Colorado | GPE
+Grateful Dead | ORG
+John Perry Barlow | PERSON
+Weir | PERSON
+13 | CARDINAL | DATE
+first | ORDINAL | | ?
+Jerry Garcia | PERSON
+December 31, 1965 | DATE
+Garcia | PERSON
+Weir | PERSON
+Mother McCree's Uptown Jug Champions | ORG
+Grateful Dead | ORG
+Weir | PERSON
+decades | DATE | | ?

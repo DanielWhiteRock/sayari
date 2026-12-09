@@ -59,6 +59,7 @@ def test_cli_passes_schema_and_prompt_without_a_shell() -> None:
     assert isinstance(argv, list) and argv[:2] == ["claude", "-p"] and seen["stdin"] == "USER"
     assert argv[argv.index("--system-prompt") + 1] == "SYS; rm -rf"
     assert json.loads(argv[argv.index("--json-schema") + 1]) == SCHEMA
+    assert argv[-4:] == ["--tools", "", "--strict-mcp-config", "--disable-slash-commands"]
 
 
 def test_cli_failures_are_typed() -> None:

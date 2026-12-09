@@ -47,7 +47,10 @@ def test_cli_builds_argv_without_shell_and_sends_prompt_on_stdin() -> None:
     argv, stdin, timeout = run.calls[0]
     assert argv[:6] == ["claude", "-p", "--output-format", "json", "--model", "claude-haiku-5-5"]
     assert argv[6] == "--json-schema" and json.loads(argv[7])["type"] == "object"
-    assert argv[8:] == ["--system-prompt", REQUEST.prompt_template]
+    assert argv[8:10] == ["--system-prompt", REQUEST.prompt_template]
+    assert argv[10:] == ["--tools", "", "--strict-mcp-config", "--disable-slash-commands"], (
+        "the model reads untrusted document text, so it gets no tools, MCP servers or skills"
+    )
     assert "Acme Corp" in stdin and all("Acme Corp" not in item for item in argv)
     assert timeout == 33
 

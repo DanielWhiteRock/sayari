@@ -1,0 +1,59 @@
+Monday, March 2, 2026 | DATE
+Major League Baseball | ORG
+Max Scherzer | PERSON
+Toronto Blue Jays | ORG
+February 26, 2026 | DATE
+USA Today | ORG | WORK_OF_ART
+Bob Nightengale | PERSON
+US$3 million | MONEY
+US$10 million | MONEY
+Scherzer | PERSON
+five | CARDINAL
+five | CARDINAL
+5.19 | CARDINAL
+seventeen | CARDINAL
+85 | CARDINAL | QUANTITY
+last year | DATE
+Blue Jays | ORG
+Scherzer | PERSON
+eight | CARDINAL
+All-star | EVENT | | ?
+eight-year-old | DATE | CARDINAL,QUANTITY
+Brooke | PERSON
+December 15 | DATE
+Blue Jays | ORG
+Scherzer | PERSON
+Blue Jays | ORG
+2025 | DATE
+one-year | DATE | CARDINAL,QUANTITY
+Scherzer | PERSON
+Erica May-Scherzer | PERSON
+Brooke | PERSON
+Instagram | ORG | PRODUCT
+Max Scherzer | PERSON
+8-year-old | DATE | CARDINAL,QUANTITY
+Blue Jays | ORG
+Toronto | GPE | ORG
+AP News | ORG
+February 27, 2026 | DATE
+Associated Press | ORG
+Scherzer | PERSON
+8-year-old | DATE | CARDINAL,QUANTITY
+Blue Jays | ORG
+Toronto | GPE | ORG
+News Tribune | ORG
+February 27, 2026 | DATE
+Jayesh Pagar | PERSON
+Blue Jays | ORG
+Max Scherzer | PERSON
+Sports Illustrated | ORG | WORK_OF_ART
+February 26, 2026 | DATE
+Keegan Matheson | PERSON
+Scherzer | PERSON
+Blue Jays | ORG
+MLB.com | ORG
+February 26, 2026 | DATE
+Max Scherzer | PERSON
+Blue Jays | ORG
+CBC News | ORG
+February 25, 2026 | DATE
