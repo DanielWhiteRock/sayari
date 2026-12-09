@@ -18,10 +18,10 @@ from docpipe.application.config_drafts import (
     GetActiveConfig,
     UpsertGoldenCases,
 )
-from docpipe.application.evaluation.models import EvalReport
 from docpipe.domain.config_models import NewTier, RulesetChanges
 from docpipe.domain.enums import ConfigStatus
 from docpipe.domain.errors import InvalidConfig
+from docpipe.domain.evaluation import EvalReport
 from docpipe.entrypoints.api.deps import Uow
 from docpipe.entrypoints.api.schemas_admin import (
     EvaluationBody,

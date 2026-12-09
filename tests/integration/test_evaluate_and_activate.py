@@ -9,7 +9,6 @@ import pytest
 from docpipe.application.context import OffsetContextBuilder
 from docpipe.application.evaluation.evaluate import EvaluateAndActivate
 from docpipe.application.evaluation.judge import Judge, StubJudge
-from docpipe.application.evaluation.models import EvalReport, Judgement, JudgeVerdict
 from docpipe.domain.config_models import GoldenCase, NewTier, RulerPattern, RulesetChanges
 from docpipe.domain.entities import (
     ClassificationRequest,
@@ -20,6 +19,7 @@ from docpipe.domain.entities import (
 )
 from docpipe.domain.enums import Category, NlpConfidence, PromptKind, Stage
 from docpipe.domain.errors import InvalidConfig, LlmUnavailable
+from docpipe.domain.evaluation import EvalReport, Judgement, JudgeVerdict
 from docpipe.domain.ports import Classifier
 from docpipe.infrastructure.db.uow import SqlUnitOfWork
 from docpipe.infrastructure.eval.files import FileReportStore, load_thresholds

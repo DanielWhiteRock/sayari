@@ -3,10 +3,10 @@
 from collections import Counter
 from collections.abc import Sequence
 
-from docpipe.application.evaluation.models import ClassificationOutcome, ScoreResult
 from docpipe.domain.config_models import GoldenCase
 from docpipe.domain.entities import ExtractedEntity, LlmUsage
 from docpipe.domain.enums import NlpConfidence
+from docpipe.domain.evaluation import ClassificationOutcome, ScoreResult
 from docpipe.domain.golden import extraction_expectation
 
 Span = tuple[int, int, str]  # start, end, type

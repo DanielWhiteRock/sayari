@@ -2,8 +2,8 @@
 
 from collections.abc import Sequence
 
-from docpipe.application.evaluation.models import Kind, ScoreResult
 from docpipe.domain.base import Frozen
+from docpipe.domain.evaluation import Kind, ScoreResult
 
 STUB_PROVIDER = "stub"
 NEEDS_REAL_MODEL = (

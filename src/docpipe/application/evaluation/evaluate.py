@@ -7,14 +7,6 @@ from docpipe.application.evaluation import report as reporting
 from docpipe.application.evaluation.candidate import Candidate, activate, load_candidate
 from docpipe.application.evaluation.gate import GateDecision, GateInput, decide
 from docpipe.application.evaluation.judge import Judge, judge_agreement
-from docpipe.application.evaluation.models import (
-    ClassificationOutcome,
-    EvalReport,
-    JudgeVerdict,
-    Kind,
-    ScoreResult,
-    Thresholds,
-)
 from docpipe.application.evaluation.runner import (
     NO_USAGE,
     LadderRunner,
@@ -33,6 +25,14 @@ from docpipe.domain.config_models import GoldenCase, PromptVersion, Ruleset
 from docpipe.domain.entities import LlmUsage
 from docpipe.domain.enums import ConfigStatus, Stage
 from docpipe.domain.errors import LlmError
+from docpipe.domain.evaluation import (
+    ClassificationOutcome,
+    EvalReport,
+    JudgeVerdict,
+    Kind,
+    ScoreResult,
+    Thresholds,
+)
 from docpipe.domain.ports import Classifier, Clock, ContextBuilder, Extractor
 from docpipe.domain.repositories import UnitOfWork
 

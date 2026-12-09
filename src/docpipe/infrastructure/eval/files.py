@@ -4,7 +4,7 @@ import os
 import re
 from pathlib import Path
 
-from docpipe.application.evaluation.models import EvalReport, Thresholds
+from docpipe.domain.evaluation import EvalReport, Thresholds
 
 BASELINE = "baseline.json"
 

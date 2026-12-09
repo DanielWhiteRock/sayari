@@ -5,9 +5,9 @@ import json
 from collections.abc import Sequence
 from typing import Protocol
 
-from docpipe.application.evaluation.models import ClassificationOutcome, EvalReport, JudgeVerdict
 from docpipe.domain.config_models import GoldenCase
 from docpipe.domain.entities import ExtractedEntity
+from docpipe.domain.evaluation import ClassificationOutcome, EvalReport, JudgeVerdict
 from docpipe.domain.golden import extraction_expectation
 
 

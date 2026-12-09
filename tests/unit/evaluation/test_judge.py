@@ -5,11 +5,11 @@ from uuid import uuid4
 import pytest
 
 from docpipe.application.evaluation.judge import LlmJudge, StubJudge, judge_agreement
-from docpipe.application.evaluation.models import JudgeVerdict
 from docpipe.domain.config_models import PromptVersion
 from docpipe.domain.entities import LlmUsage, TokenClassification, TokenToClassify
 from docpipe.domain.enums import Category, ConfigStatus, PromptKind
 from docpipe.domain.errors import LlmInvalidOutput
+from docpipe.domain.evaluation import JudgeVerdict
 from docpipe.domain.ports import StructuredAnswer
 from tests.support.evaluation import outcome
 

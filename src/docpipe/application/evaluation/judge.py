@@ -6,11 +6,11 @@ from typing import Protocol
 
 from pydantic import ValidationError
 
-from docpipe.application.evaluation.models import ClassificationOutcome, Judgement, JudgeVerdict
 from docpipe.domain.config_models import PromptVersion
 from docpipe.domain.entities import LlmUsage, TokenClassification, TokenToClassify
 from docpipe.domain.enums import Category
 from docpipe.domain.errors import LlmInvalidOutput
+from docpipe.domain.evaluation import ClassificationOutcome, Judgement, JudgeVerdict
 from docpipe.domain.ports import StructuredLlm
 
 OPEN, CLOSE = "<document_data>", "</document_data>"

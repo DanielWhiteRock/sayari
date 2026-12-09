@@ -2,11 +2,11 @@
 
 from uuid import UUID
 
-from docpipe.application.evaluation.models import Kind
 from docpipe.domain.base import Frozen
 from docpipe.domain.config_models import Ladder, NewTier, PromptVersion, Ruleset
 from docpipe.domain.enums import ConfigStatus, PromptKind
 from docpipe.domain.errors import InvalidConfig
+from docpipe.domain.evaluation import Kind
 from docpipe.domain.repositories import Transaction
 
 JUDGE_PROMPT_NAME = "judge_v1"

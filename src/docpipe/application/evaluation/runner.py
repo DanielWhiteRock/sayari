@@ -4,7 +4,6 @@ from collections.abc import Mapping, Sequence
 from itertools import batched
 from uuid import uuid4
 
-from docpipe.application.evaluation.models import ClassificationOutcome
 from docpipe.application.tiers import TokenOutcome, decide_token_outcome
 from docpipe.domain.base import Frozen
 from docpipe.domain.config_models import GoldenCase, Ladder, Tier
@@ -18,6 +17,7 @@ from docpipe.domain.entities import (
 )
 from docpipe.domain.enums import Category
 from docpipe.domain.errors import LlmError
+from docpipe.domain.evaluation import ClassificationOutcome
 from docpipe.domain.golden import ClassificationExpectation, classification_expectation
 from docpipe.domain.ports import Classifier, ContextBuilder, Extractor
 

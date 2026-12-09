@@ -2,10 +2,10 @@
 
 from uuid import UUID, uuid4
 
-from docpipe.application.evaluation.models import ClassificationOutcome, ScoreResult
 from docpipe.domain.config_models import GoldenCase
 from docpipe.domain.entities import ExtractedEntity, TokenClassification, TokenToClassify
 from docpipe.domain.enums import Category, NlpConfidence, Stage
+from docpipe.domain.evaluation import ClassificationOutcome, ScoreResult
 
 WORDS = ["Alpha", "Bravo", "Carol", "Delta", "Echoe", "Fredy", "Golfo", "Hotel", "India", "Julia"]
 TEXT = " ".join(WORDS)
