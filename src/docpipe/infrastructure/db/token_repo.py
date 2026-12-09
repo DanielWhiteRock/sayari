@@ -1,18 +1,22 @@
 """Tokens: the extracted entities and their classification."""
 
 from collections.abc import Sequence
+from datetime import datetime
 from itertools import batched
 from uuid import UUID
 
 from sqlalchemy import Connection, delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
-from docpipe.domain.entities import ExtractedEntity
-from docpipe.domain.enums import TokenStatus
+from docpipe.domain.entities import ExtractedEntity, TokenClassification
+from docpipe.domain.enums import Category, TokenStatus
+from docpipe.domain.records import TokenFilter, TokenPage, TokenRecord
 from docpipe.domain.tiers import start_tier
 from docpipe.infrastructure.db import tables as t
+from docpipe.infrastructure.db.token_query import query_tokens, to_token
 
 INSERT_BATCH = 500
+PENDING = TokenStatus.PENDING.value
 
 
 def new_token_row(run_id: UUID, entity: ExtractedEntity) -> dict[str, object]:
@@ -26,7 +30,7 @@ def new_token_row(run_id: UUID, entity: ExtractedEntity) -> dict[str, object]:
         "page_number": entity.page_number,
         "sentence_number": entity.sentence_number,
         "nlp_confidence": entity.nlp_confidence.value,
-        "status": TokenStatus.PENDING.value,
+        "status": PENDING,
         "tier": start_tier(entity.nlp_confidence),
     }
 
@@ -53,7 +57,7 @@ class SqlTokenRepository:
         result = self._conn.execute(
             update(t.tokens)
             .where(t.tokens.c.run_id == run_id, t.tokens.c.status == TokenStatus.FAILED.value)
-            .values(status=TokenStatus.PENDING.value)
+            .values(status=PENDING)
         )
         return result.rowcount
 
@@ -62,3 +66,81 @@ class SqlTokenRepository:
         run_jobs = select(t.jobs.c.id).where(t.jobs.c.run_id == run_id)
         self._conn.execute(delete(t.tokens).where(t.tokens.c.run_id == run_id))
         self._conn.execute(delete(t.llm_calls).where(t.llm_calls.c.job_id.in_(run_jobs)))
+
+    def pending_tiers(self, run_id: UUID) -> list[int]:
+        query = (
+            select(t.tokens.c.tier)
+            .where(t.tokens.c.run_id == run_id, t.tokens.c.status == PENDING)
+            .distinct()
+            .order_by(t.tokens.c.tier)
+        )
+        return list(self._conn.execute(query).scalars())
+
+    def next_pending(self, run_id: UUID, tier: int, limit: int) -> list[TokenRecord]:
+        query = (
+            select(t.tokens)
+            .where(
+                t.tokens.c.run_id == run_id, t.tokens.c.tier == tier, t.tokens.c.status == PENDING
+            )
+            .order_by(t.tokens.c.char_start)
+            .limit(limit)
+        )
+        return [to_token(row) for row in self._conn.execute(query)]
+
+    def classify(
+        self,
+        token_id: UUID,
+        result: TokenClassification,
+        tier: int,
+        llm_call_id: UUID | None,
+        now: datetime,
+    ) -> bool:
+        return self._finish_pending(
+            token_id,
+            status=TokenStatus.CLASSIFIED.value,
+            classification=result.classification.value,
+            confidence=result.confidence,
+            reasoning=result.reasoning,
+            tier=tier,
+            llm_call_id=llm_call_id,
+            classified_at=now,
+        )
+
+    def escalate(self, token_id: UUID, next_tier: int) -> bool:
+        return self._finish_pending(token_id, tier=next_tier)
+
+    def needs_review(self, token_id: UUID, llm_call_id: UUID | None, now: datetime) -> bool:
+        """No tier was confident enough: UNKNOWN, flagged for a person."""
+        return self._finish_pending(
+            token_id,
+            status=TokenStatus.NEEDS_REVIEW.value,
+            classification=Category.UNKNOWN.value,
+            llm_call_id=llm_call_id,
+            classified_at=now,
+        )
+
+    def fail(self, token_ids: Sequence[UUID]) -> int:
+        if not token_ids:
+            return 0
+        result = self._conn.execute(
+            update(t.tokens)
+            .where(t.tokens.c.id.in_(token_ids), t.tokens.c.status == PENDING)
+            .values(status=TokenStatus.FAILED.value)
+        )
+        return result.rowcount
+
+    def get(self, token_id: UUID) -> TokenRecord | None:
+        row = self._conn.execute(select(t.tokens).where(t.tokens.c.id == token_id)).first()
+        return to_token(row) if row else None
+
+    def query(self, flt: TokenFilter) -> TokenPage:
+        return query_tokens(self._conn, flt)
+
+    def _finish_pending(self, token_id: UUID, **values: object) -> bool:
+        """Change a token only while it is pending, so a repeated write is a no-op."""
+        result = self._conn.execute(
+            update(t.tokens)
+            .where(t.tokens.c.id == token_id, t.tokens.c.status == PENDING)
+            .values(**values)
+        )
+        return result.rowcount == 1
