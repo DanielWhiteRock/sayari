@@ -5,7 +5,13 @@ uvicorn --factory docpipe.entrypoints.api.app:create_app_from_env --port 8080
 
 from fastapi import FastAPI
 
-from docpipe.entrypoints.api import routes_admin, routes_documents, routes_tokens, routes_ui
+from docpipe.entrypoints.api import (
+    routes_admin,
+    routes_documents,
+    routes_ops,
+    routes_tokens,
+    routes_ui,
+)
 from docpipe.entrypoints.api.body_limit import BodyLimitMiddleware
 from docpipe.entrypoints.api.errors import install_error_handlers
 from docpipe.infrastructure.db.engine import create_engine_from
@@ -24,6 +30,7 @@ def create_app(settings: Settings) -> FastAPI:
     app.include_router(routes_documents.router)
     app.include_router(routes_tokens.router)
     app.include_router(routes_admin.router)
+    app.include_router(routes_ops.router)
     app.include_router(routes_ui.router)
     return app
 
