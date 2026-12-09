@@ -282,9 +282,19 @@
       "label": "DATE",
       "pattern": [
         {
-          "TEXT": {
-            "REGEX": "^\\d{4}-\\d{2}-\\d{2}$"
-          }
+          "SHAPE": "dddd"
+        },
+        {
+          "ORTH": "-"
+        },
+        {
+          "SHAPE": "dd"
+        },
+        {
+          "ORTH": "-"
+        },
+        {
+          "SHAPE": "dd"
         }
       ],
       "confidence": "high"

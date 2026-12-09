@@ -1,14 +1,12 @@
 """Split a document into parts on natural boundaries, never losing a character."""
 
 import re
-from bisect import bisect_right
 
 from docpipe.domain.entities import DocumentPart
+from docpipe.domain.positions import PAGE_BREAK, PositionIndex
 
-PAGE_BREAK = "\f"
 PARAGRAPH_BREAK = re.compile(r"\n\s*\n")
 SENTENCE_BREAK = re.compile(r"[.!?]\s+")
-SENTENCE_END = re.compile(r"[.!?](?=\s|\Z)")
 
 
 def last_match_end(pattern: re.Pattern[str], window: str) -> int | None:
@@ -40,8 +38,7 @@ class BoundarySplitter:
         self._max_chars = max_chars
 
     def split(self, text: str) -> list[DocumentPart]:
-        page_breaks = [match.start() for match in re.finditer(PAGE_BREAK, text)]
-        sentence_ends = [match.end() for match in SENTENCE_END.finditer(text)]
+        index = PositionIndex(text)
         parts: list[DocumentPart] = []
         position = 0
         while position < len(text):
@@ -50,8 +47,8 @@ class BoundarySplitter:
                 DocumentPart(
                     text=text[position : position + length],
                     base_offset=position,
-                    first_page=1 + bisect_right(page_breaks, position - 1),
-                    first_sentence=1 + bisect_right(sentence_ends, position),
+                    first_page=1 + index.pages_before(position),
+                    first_sentence=1 + index.sentences_before(position),
                 )
             )
             position += length

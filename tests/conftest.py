@@ -11,7 +11,7 @@ os.environ.setdefault("TESTCONTAINERS_RYUK_DISABLED", "true")
 
 import pytest
 from sqlalchemy import Connection, Engine, create_engine, text
-from testcontainers.postgres import PostgresContainer
+from testcontainers.community.postgres import PostgresContainer
 
 from docpipe.infrastructure.db.migrate import upgrade
 from docpipe.infrastructure.db.tables import metadata
