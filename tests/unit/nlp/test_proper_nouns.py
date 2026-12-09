@@ -4,6 +4,8 @@ from docpipe.domain.enums import NlpConfidence
 from docpipe.infrastructure.nlp.band_merge import Banded, RawSpan
 from docpipe.infrastructure.nlp.proper_nouns import CANDIDATE_LABEL, add_proper_nouns
 
+LOW, HIGH = NlpConfidence.LOW, NlpConfidence.HIGH
+
 
 def found(text: str, *already: str) -> list[str]:
     """Texts of the candidates added to a document where `already` were found before."""
@@ -70,3 +72,57 @@ def test_only_a_short_line_is_a_heading() -> None:
         "Sports Illustrated, and it was later confirmed on MLB.com, February 26, 2026\n"
     )
     assert found(text) == ["News Tribune", "Jayesh Pagar", "Sports Illustrated", "MLB.com"]
+
+
+def test_a_name_found_in_part_is_extended_to_the_whole_run() -> None:
+    text = "The paper by Ashish Vaswani and Niki Parmar cites the Toronto Blue Jays case."
+    partial: list[Banded] = [
+        (RawSpan(start=text.index("Ashish"), end=text.index("Ashish") + 6, label="NORP"), LOW),
+        (RawSpan(start=text.index("Parmar"), end=text.index("Parmar") + 6, label="PERSON"), LOW),
+        (RawSpan(start=text.index("Toronto"), end=text.index("Toronto") + 7, label="GPE"), HIGH),
+    ]
+    result = add_proper_nouns(text, partial)
+    assert [(text[s.start : s.end], s.label, band) for s, band in result] == [
+        ("Ashish Vaswani", "NORP", LOW),
+        ("Niki Parmar", "PERSON", LOW),
+        ("Toronto", "GPE", HIGH),
+        ("Blue Jays", "MISC", LOW),
+    ], "a rule-certain span is never changed; what is left beside it is its own candidate"
+
+
+def test_extension_takes_no_title_and_no_word_that_only_opens_the_sentence() -> None:
+    text = "Contact Laura Bianchi now. He met Professor Henri Becquerel there."
+    partial: list[Banded] = [
+        (RawSpan(start=text.index("Laura"), end=text.index("Laura") + 13, label="PERSON"), LOW),
+        (RawSpan(start=text.index("Henri"), end=text.index("Henri") + 5, label="PERSON"), LOW),
+    ]
+    result = add_proper_nouns(text, partial)
+    assert [text[s.start : s.end] for s, _ in result] == ["Laura Bianchi", "Henri Becquerel"]
+
+
+def test_a_back_quoted_identifier_is_a_candidate() -> None:
+    text = "It uses `chardet` or `charset_normalizer`, lets `pip` run, and sets `verify=False`."
+    assert found(text) == ["chardet", "charset_normalizer", "pip"]
+    assert found(text, "chardet") == ["charset_normalizer", "pip"]
+
+
+def test_neighbouring_uncertain_names_in_one_run_are_one_name() -> None:
+    text = "They built the Toyota Corolla and visited Paris, France and the French Riviera."
+    pieces: list[Banded] = [
+        (RawSpan(start=text.index("Toyota"), end=text.index("Toyota") + 6, label="ORG"), LOW),
+        (RawSpan(start=text.index("Corolla"), end=text.index("Corolla") + 7, label="PRODUCT"), LOW),
+        (RawSpan(start=text.index("Paris"), end=text.index("Paris") + 5, label="GPE"), LOW),
+        (RawSpan(start=text.index("France"), end=text.index("France") + 6, label="GPE"), LOW),
+        (RawSpan(start=text.index("French"), end=text.index("French") + 6, label="NORP"), LOW),
+        (RawSpan(start=text.index("Riviera"), end=text.index("Riviera") + 7, label="LOC"), LOW),
+    ]
+    result = add_proper_nouns(text, pieces)
+    assert [(text[s.start : s.end], s.label) for s, _ in result] == [
+        ("Toyota Corolla", "PRODUCT"), ("Paris", "GPE"), ("France", "GPE"),
+        ("French", "NORP"), ("Riviera", "LOC"),
+    ]  # fmt: skip
+
+
+def test_a_name_may_end_in_a_letter_or_a_roman_numeral() -> None:
+    text = "It used the Type A engine before World War II, and then I left with Saturn V."
+    assert found(text) == ["Type A", "World War II", "Saturn V"]

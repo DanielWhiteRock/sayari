@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 7,
   "patterns": [
     {
       "label": "ADDRESS",
@@ -726,6 +726,95 @@
         {
           "TEXT": {
             "REGEX": "^\\d{4}$"
+          }
+        }
+      ]
+    },
+    {
+      "label": "ADDRESS",
+      "confidence": "review",
+      "pattern": [
+        {
+          "TEXT": {
+            "IN": [
+              "No",
+              "Number",
+              "Nos"
+            ]
+          }
+        },
+        {
+          "TEXT": ".",
+          "OP": "?"
+        },
+        {
+          "TEXT": {
+            "REGEX": "^\\d+[A-Za-z]?$"
+          }
+        },
+        {
+          "TEXT": ",",
+          "OP": "?"
+        },
+        {
+          "IS_TITLE": true,
+          "OP": "+"
+        }
+      ]
+    },
+    {
+      "label": "ADDRESS",
+      "confidence": "review",
+      "pattern": [
+        {
+          "TEXT": {
+            "IN": [
+              "No",
+              "Number",
+              "Nos"
+            ]
+          }
+        },
+        {
+          "TEXT": ".",
+          "OP": "?"
+        },
+        {
+          "TEXT": {
+            "REGEX": "^\\d+[A-Za-z]?$"
+          }
+        },
+        {
+          "TEXT": ",",
+          "OP": "?"
+        },
+        {
+          "IS_TITLE": true,
+          "OP": "+"
+        },
+        {
+          "TEXT": ","
+        },
+        {
+          "IS_TITLE": true,
+          "OP": "+"
+        }
+      ]
+    },
+    {
+      "label": "EVENT",
+      "confidence": "low",
+      "pattern": [
+        {
+          "IS_UPPER": true,
+          "IS_ALPHA": true,
+          "LENGTH": {
+            ">=": 2
+          }
+        },
+        {
+          "TEXT": {
+            "REGEX": "^(19|20)\\d{2}$"
           }
         }
       ]

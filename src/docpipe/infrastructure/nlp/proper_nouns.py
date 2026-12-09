@@ -13,13 +13,16 @@ lines, runs of all-capital words, labels before a colon, calendar words and func
 
 import re
 from collections.abc import Sequence
+from itertools import pairwise
 
 from spacy.lang.en.stop_words import STOP_WORDS
 
 from docpipe.domain.enums import NlpConfidence
 from docpipe.infrastructure.nlp.band_merge import Banded, RawSpan
+from docpipe.infrastructure.nlp.span_cleanup import without_role_title
 
 CANDIDATE_LABEL = "MISC"
+LOW = NlpConfidence.LOW
 WORD = re.compile(r"[^\W_]+(?:[.'’&-][^\W_]+)*")
 POSSESSIVE = re.compile(r"['’]s$")
 SENTENCE_END = ".!?:\n"
@@ -27,6 +30,15 @@ OPENERS = " \t\"'(“‘["
 LINE_END = ".!?\"')”’"
 MIN_MIXED_CASE_CHARS = 3
 MAX_HEADING_WORDS = 8
+CODE = re.compile(r"`[^`\n]+`")  # anything in back quotes is code, not prose
+SERIAL = re.compile(r"[A-HJ-Z]|[IVX]{2,4}")  # "Type A", "World War II": only after a name word
+CODE_NAME = re.compile(r"`([A-Za-z][\w.-]*)`")  # a name in back quotes: a tool, a library
+# Numbers and dates are complete as found: a capitalised word beside them is something else.
+NOT_EXTENDED = frozenset(
+    {"DATE", "TIME", "MONEY", "PERCENT", "QUANTITY", "ORDINAL", "CARDINAL", "ADDRESS"}
+)
+# A nationality before a name describes it ("Israeli Mediterranean"): two entities.
+NOT_MERGED = NOT_EXTENDED | {"NORP", "LANGUAGE"}
 GLUE = "_/@\\"  # a word touching one of these is part of a URL, a path or an identifier
 NOT_NAMES = STOP_WORDS | frozenset(
     {
@@ -73,13 +85,17 @@ def _heading_lines(text: str) -> list[tuple[int, int]]:
 def _runs(text: str) -> list[list[re.Match[str]]]:
     """Runs of name words separated by single spaces."""
     runs: list[list[re.Match[str]]] = []
+    code = [(found.start(), found.end()) for found in CODE.finditer(text)]
     previous_end = -2
     for word in WORD.finditer(text):
         glued = text[max(word.start() - 1, 0) : word.start()] + text[word.end() : word.end() + 1]
-        if not _is_name_word(word.group()) or any(char in GLUE for char in glued):
+        follows = word.start() == previous_end + 1 and text[previous_end] == " "
+        named = _is_name_word(word.group()) or (follows and SERIAL.fullmatch(word.group()))
+        in_code = any(low <= word.start() < high for low, high in code)
+        if not named or in_code or any(char in GLUE for char in glued):
             previous_end = -2
             continue
-        if word.start() == previous_end + 1 and text[previous_end] == " ":
+        if follows:
             runs[-1].append(word)
         else:
             runs.append([word])
@@ -100,6 +116,25 @@ def _without_opening_word(text: str, run: list[re.Match[str]]) -> list[re.Match[
     return run[1:] if ordinary else run
 
 
+def _is_partial_name(item: Banded, start: int, end: int) -> bool:
+    """An uncertain named span lying inside a longer run of capitalised words."""
+    span, band = item
+    named = span.label not in NOT_EXTENDED
+    inside = start <= span.start and span.end <= end and span.length < end - start
+    return band is LOW and named and inside
+
+
+def _are_one_name(text: str, inside: list[Banded], start: int, end: int) -> bool:
+    """Uncertain names that follow each other with one space and fill a whole run."""
+    ordered = sorted(inside, key=lambda item: item[0].start)
+    spans = [span for span, _ in ordered]
+    if len(spans) < 2 or spans[0].start != start or spans[-1].end != end:
+        return False
+    if any(band is not LOW or span.label in NOT_MERGED for span, band in ordered):
+        return False
+    return all(text[a.end : b.start] == " " for a, b in pairwise(spans))
+
+
 def _is_candidate(text: str, run: list[re.Match[str]], opener_dropped: bool) -> bool:
     shouting = all(word.group().isupper() for word in run)
     if len(run) > 1:
@@ -109,20 +144,58 @@ def _is_candidate(text: str, run: list[re.Match[str]], opener_dropped: bool) -> 
     return shouting or opener_dropped or not _starts_sentence(text, run[0].start())
 
 
+def _uncovered_groups(
+    run: list[re.Match[str]], covering: Sequence[RawSpan]
+) -> list[list[re.Match[str]]]:
+    """The words of a run that no span covers, as groups of neighbours."""
+    groups: list[list[re.Match[str]]] = [[]]
+    for word in run:
+        if any(span.start < word.end() and word.start() < span.end for span in covering):
+            groups.append([])
+        else:
+            groups[-1].append(word)
+    return [group for group in groups if group]
+
+
+def _span_of(words: list[re.Match[str]], label: str) -> RawSpan:
+    possessive = POSSESSIVE.search(words[-1].group())
+    end = words[-1].end() - (len(possessive.group()) if possessive else 0)
+    return RawSpan(start=words[0].start(), end=end, label=label)
+
+
 def add_proper_nouns(text: str, spans: Sequence[Banded]) -> list[Banded]:
-    """The given spans plus a candidate for every uncovered run of capitalised words."""
+    """The given spans plus a candidate for every uncovered run of capitalised words.
+
+    A run that contains exactly one uncertain name ("Ashish" in "Ashish Vaswani") was found
+    in part: that span grows to the whole run and keeps its label.
+    """
     result = list(spans)
     headings = _heading_lines(text)
     for whole_run in _runs(text):
         run = _without_opening_word(text, whole_run)
-        start = run[0].start()
+        start, end = run[0].start(), run[-1].end()
         if any(low <= start < high for low, high in headings):
             continue
         if not _is_candidate(text, run, opener_dropped=len(run) < len(whole_run)):
             continue
-        possessive = POSSESSIVE.search(run[-1].group())
-        end = run[-1].end() - (len(possessive.group()) if possessive else 0)
-        candidate = RawSpan(start=start, end=end, label=CANDIDATE_LABEL)
+        inside = [item for item in result if item[0].start < end and start < item[0].end]
+        if not inside:
+            result.append((_span_of(run, CANDIDATE_LABEL), LOW))
+        elif len(inside) == 1 and _is_partial_name(inside[0], start, end):
+            found = inside[0][0]
+            opens = _starts_sentence(text, start) and found.start > start
+            grown = _span_of(run[1:] if opens else run, found.label)
+            result.remove(inside[0])
+            result.append((without_role_title(text, grown), LOW))
+        elif _are_one_name(text, inside, start, end):
+            for item in inside:
+                result.remove(item)
+            result.append((RawSpan(start=start, end=end, label=inside[-1][0].label), LOW))
+        else:
+            for group in _uncovered_groups(run, [span for span, _ in inside]):
+                result.append((_span_of(group, CANDIDATE_LABEL), LOW))
+    for quoted in CODE_NAME.finditer(text):
+        candidate = RawSpan(start=quoted.start(1), end=quoted.end(1), label=CANDIDATE_LABEL)
         if not any(candidate.overlaps(kept) for kept, _ in result):
-            result.append((candidate, NlpConfidence.LOW))
+            result.append((candidate, LOW))
     return sorted(result, key=lambda item: item[0].start)

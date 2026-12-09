@@ -165,3 +165,43 @@ def test_an_ordinary_lower_case_word_before_a_name_is_dropped(
     raw: str, label: str, expected: str
 ) -> None:
     assert cleaned(raw, label, whole=f"It was {raw} then.") == [(expected, label)]
+
+
+@pytest.mark.parametrize(
+    ("raw", "label", "expected"),
+    [
+        ("a thousand years", "DATE", "a thousand years"),
+        ("a hundred", "CARDINAL", "a hundred"),
+        ("a dozen", "CARDINAL", "a dozen"),
+        ("a 12% rise", "PERCENT", "12% rise"),
+        ("the thousand", "CARDINAL", "thousand"),
+    ],
+)
+def test_the_a_of_a_number_word_is_part_of_the_number(raw: str, label: str, expected: str) -> None:
+    assert cleaned(raw, label, whole=f"It took {raw} then.") == [(expected, label)]
+
+
+def test_a_span_never_crosses_a_line_break() -> None:
+    whole = "Open Meeting: Advisory Board\n\nAgency: Treasury Department."
+    assert cleaned("Advisory Board\n\nAgency", "ORG", whole) == [
+        ("Advisory Board", "ORG"), ("Agency", "ORG"),
+    ]  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    "address", ["www.example.gov/cdab", "https://example.org/a_b", "example.com/path", "a@b.org"]
+)
+def test_web_and_mail_addresses_are_not_entities(address: str) -> None:
+    assert cleaned(address, "ORG", whole=f"See {address} for more.") == []
+
+
+def test_a_site_named_like_a_company_is_kept() -> None:
+    assert cleaned("MLB.com", "ORG", whole="It ran on MLB.com today.") == [("MLB.com", "ORG")]
+
+
+def test_a_time_range_becomes_two_times() -> None:
+    whole = "Held from 2:00 p.m. to 4:00 p.m. Eastern Time on Wednesday, for 2 to 3 hours."
+    assert cleaned("2:00 p.m. to 4:00 p.m. Eastern Time", "TIME", whole) == [
+        ("2:00 p.m.", "TIME"), ("4:00 p.m. Eastern Time", "TIME"),
+    ]  # fmt: skip
+    assert cleaned("2 to 3 hours", "TIME", whole) == [("2 to 3 hours", "TIME")]

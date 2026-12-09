@@ -13,6 +13,9 @@ from docpipe.infrastructure.nlp.band_merge import RawSpan
 
 NUMERIC = frozenset({"CARDINAL", "MONEY", "PERCENT", "QUANTITY", "DATE", "TIME"})
 ARTICLE = re.compile(r"^(?:the|a|an)\s+", re.IGNORECASE)
+A_NUMBER = re.compile(
+    r"^an?\s+(?:hundred|thousand|million|billion|trillion|dozen)\b", re.IGNORECASE
+)
 POSSESSIVE = re.compile(r"['’]s$")  # noqa: RUF001
 APPROXIMATOR = re.compile(
     r"^(?:more than|less than|fewer than|at least|at most|up to|as many as|as much as|"
@@ -56,6 +59,10 @@ PARTICLES = frozenset(
     {"de", "del", "della", "der", "den", "di", "da", "du", "la", "le", "van", "von", "bin",
      "ibn", "al", "el", "ter", "ten", "dos", "das", "y", "of", "the", "and", "for"}
 )  # fmt: skip
+CLOCK = r"\d{1,2}(?::\d{2}\s*(?:[ap]\.?m\.?)?|\s*[ap]\.?m\.?)"  # needs a colon or am/pm
+TIME_RANGE = re.compile(rf"^({CLOCK})\s+(?:to|until|and)\s+({CLOCK}(?:\s.*)?)$", re.IGNORECASE)
+WEB_ADDRESS = re.compile(r"^(?:https?://\S+|www\.\S+|\S+\.[a-z]{2,}/\S*|\S+@\S+\.\S+)$", re.I)
+SEPARATOR = re.compile(r"\s*\n\s*|\s+[\u2014\u2013]\s+")  # a line break or a spaced dash
 SPACED_DASH = re.compile(r"\s+[\u2014\u2013]\s+")
 
 
@@ -70,7 +77,7 @@ def _article_end(text: str, start: int, end: int) -> int:
     A capitalised article inside a sentence ("in The New York Times") is part of the name.
     """
     found = ARTICLE.match(text[start:end])
-    if not found:
+    if not found or A_NUMBER.match(text[start:end]):
         return 0
     if text[start].isupper() and not _starts_sentence(text, start):
         return 0
@@ -133,6 +140,17 @@ def _split_year_range(text: str, span: RawSpan) -> list[RawSpan]:
     ]
 
 
+def _split_time_range(text: str, span: RawSpan) -> list[RawSpan]:
+    """ "2:00 p.m. to 4:00 p.m." is two times of day."""
+    found = TIME_RANGE.match(text[span.start : span.end]) if span.label == "TIME" else None
+    if not found:
+        return [span]
+    return [
+        RawSpan(start=span.start, end=span.start + found.end(1), label="TIME"),
+        RawSpan(start=span.start + found.start(2), end=span.end, label="TIME"),
+    ]
+
+
 def _split_at_open_parenthesis(text: str, span: RawSpan) -> list[RawSpan]:
     """A span holding half of a pair of parentheses is two things ("Tagus (Tejo")."""
     value = text[span.start : span.end]
@@ -168,7 +186,7 @@ def _split_at_spaced_dash(text: str, span: RawSpan) -> list[RawSpan]:
     """A dash with spaces around it separates two things ("Contract \u2014 Sports Illustrated")."""
     pieces = []
     start = span.start
-    for dash in SPACED_DASH.finditer(text, span.start, span.end):
+    for dash in SEPARATOR.finditer(text, span.start, span.end):
         if dash.start() > start:
             pieces.append(RawSpan(start=start, end=dash.start(), label=span.label))
         start = dash.end()
@@ -180,6 +198,8 @@ def _split_at_spaced_dash(text: str, span: RawSpan) -> list[RawSpan]:
 def _is_real(text: str, span: RawSpan) -> bool:
     value = text[span.start : span.end]
     if not value.strip() or value.lower() in {"the", "a", "an"}:
+        return False
+    if WEB_ADDRESS.match(value):
         return False
     return span.label != "DATE" or NAMES_A_DATE.search(value) is not None
 
@@ -196,6 +216,10 @@ def clean_spans(text: str, spans: Sequence[RawSpan]) -> list[RawSpan]:
         for piece in pieces:
             trimmed = _without_lead_noun(text, _trim(text, piece))
             if trimmed.end > trimmed.start:
-                parts = _split_year_range(text, trimmed)
+                parts = [
+                    part
+                    for years in _split_year_range(text, trimmed)
+                    for part in _split_time_range(text, years)
+                ]
                 cleaned.extend(part for part in parts if _is_real(text, part))
     return cleaned
