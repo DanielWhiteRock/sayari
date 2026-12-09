@@ -6,11 +6,17 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import InterfaceError, OperationalError
 from starlette.exceptions import HTTPException
 
-from docpipe.domain.errors import DocumentNotFound, TokenNotFound
+from docpipe.domain.errors import DocumentNotFound, InvalidConfig, TokenNotFound
 from docpipe.infrastructure.logging import error_fields, get_logger
 
 RETRY_AFTER_SECONDS = "5"
-HTTP_CODES = {404: "not_found", 405: "method_not_allowed", 413: "payload_too_large"}
+HTTP_CODES = {
+    401: "unauthorized",
+    404: "not_found",
+    405: "method_not_allowed",
+    413: "payload_too_large",
+    503: "service_unavailable",
+}
 
 
 def error_response(
@@ -35,6 +41,10 @@ async def on_validation(_: Request, error: Exception) -> JSONResponse:
 
 async def on_not_found(_: Request, error: Exception) -> JSONResponse:
     return error_response(404, "not_found", str(error))
+
+
+async def on_invalid_config(_: Request, error: Exception) -> JSONResponse:
+    return error_response(422, "validation_error", str(error))
 
 
 async def on_http(_: Request, error: Exception) -> JSONResponse:
@@ -62,6 +72,7 @@ def install_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(RequestValidationError, on_validation)
     app.add_exception_handler(DocumentNotFound, on_not_found)
     app.add_exception_handler(TokenNotFound, on_not_found)
+    app.add_exception_handler(InvalidConfig, on_invalid_config)
     app.add_exception_handler(HTTPException, on_http)
     app.add_exception_handler(OperationalError, on_database_down)
     app.add_exception_handler(InterfaceError, on_database_down)

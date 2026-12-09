@@ -20,10 +20,15 @@ LONGER = (
     "Maria Lopez joined Northwind Holdings in Berlin. Revenue grew 12% to 48213 units."
 )
 Process = Callable[..., None]
+ADMIN_TOKEN = "test-admin-token"
 
 
 def make_settings(database_url: str, **overrides: object) -> Settings:
-    values: dict[str, object] = {"database_url": database_url, "llm_provider": "stub"}
+    values: dict[str, object] = {
+        "database_url": database_url,
+        "llm_provider": "stub",
+        "admin_api_token": ADMIN_TOKEN,
+    }
     return Settings(_env_file=None, **{**values, **overrides})  # type: ignore[arg-type]
 
 
