@@ -199,3 +199,6 @@ audit, or the inbox that drives processing":)
 > dont put it in git / interview transcript!!
 >
 > ill revoke its permission after you test it
+
+**29.**
+> push
