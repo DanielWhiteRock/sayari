@@ -72,10 +72,11 @@ def ok_attempt(response: ClassificationResponse) -> AttemptRecord:
 
 
 def wait_before_retry(error: LlmError, transient_tries: int) -> float:
-    """The server's retry-after if it gave one, otherwise 1s, 2s, 4s, ... Capped."""
+    """The server's retry-after if it gave a usable one, otherwise 1s, 2s, 4s, ... Capped."""
     asked = error.retry_after if isinstance(error, LlmRateLimited) else None
     backoff = float(2 ** (transient_tries - 1))
-    return min(asked if asked is not None else backoff, MAX_SLEEP_SECONDS)
+    usable = asked is not None and asked >= 0  # false for a negative value and for NaN
+    return min(asked if usable and asked is not None else backoff, MAX_SLEEP_SECONDS)
 
 
 def call_with_budget(
