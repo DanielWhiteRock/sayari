@@ -1,8 +1,8 @@
 # docker compose up --build
 #
 # Settings come from .env (copy .env.example). Every value has a default, so the
-# stack also starts without one; set ANTHROPIC_API_KEY for real classification,
-# or LLM_PROVIDER=stub to run without a key.
+# stack also starts without one, on the stub classifier. For real classification set
+# LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY.
 
 x-app: &app
   build: .
@@ -10,7 +10,7 @@ x-app: &app
   restart: unless-stopped
   environment: &app-env
     DATABASE_URL: postgresql+psycopg://docpipe:${POSTGRES_PASSWORD:-docpipe}@postgres:5432/docpipe
-    LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+    LLM_PROVIDER: ${LLM_PROVIDER:-stub}
     ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ADMIN_API_TOKEN: ${ADMIN_API_TOKEN:-change-me}
     MAX_BODY_BYTES: ${MAX_BODY_BYTES:-10485760}

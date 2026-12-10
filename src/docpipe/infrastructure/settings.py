@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", frozen=True)
 
     database_url: str
-    llm_provider: Literal["anthropic", "claude_cli", "stub"] = "anthropic"
+    llm_provider: Literal["anthropic", "claude_cli", "stub"] = "stub"
     anthropic_api_key: SecretStr | None = None
     admin_api_token: SecretStr | None = None
     judge_model: str = "claude-opus-5-5"

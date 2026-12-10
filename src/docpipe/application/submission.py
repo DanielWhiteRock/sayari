@@ -53,9 +53,7 @@ class SubmitDocument:
             run = self._apply(tx, action, current, document_id, text, digest)
             return SubmitResult(run=run, action=action)
 
-    def _lock_current_run(
-        self, tx: Transaction, document_id: str
-    ) -> tuple[RunRecord | None, bool]:
+    def _lock_current_run(self, tx: Transaction, document_id: str) -> tuple[RunRecord | None, bool]:
         """The document's current run and whether one of its jobs failed.
 
         Locks the document, then the run's jobs, and only then reads the run: the workers'

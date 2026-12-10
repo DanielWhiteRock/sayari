@@ -23,7 +23,7 @@ def test_documented_defaults() -> None:
     assert cfg.job_max_attempts == 5
     assert cfg.llm_retry_budget == 3
     assert cfg.stub_delay_ms == 0
-    assert cfg.llm_provider == "anthropic"
+    assert cfg.llm_provider == "stub", "the stack runs without a key out of the box"
 
 
 def test_extracted_types_default_to_the_spacy_labels_and_the_candidate_type() -> None:

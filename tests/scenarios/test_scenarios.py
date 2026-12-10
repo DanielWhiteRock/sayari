@@ -84,13 +84,15 @@ def test_kill_mid_classification_then_resume(live_stack: Stack) -> None:
     assert 0 < remaining < final["total_tokens"]
     new_calls = llm_calls(live_stack, "kill") - calls_before
     assert 1 <= new_calls <= remaining // 10 + 2
-    asked_again = live_stack.sql(
-        "select count(*) from llm_traces tr join llm_calls c on c.id = tr.llm_call_id"
-        " where c.created_at > (select max(classified_at) from tokens where id = :t)"
-        " and tr.request::text like '%' || :t || '%'",
-        t=str(before[0][0]),
-    )
+    finished = [str(row[0]) for row in before]
+    unfinished = [key for key in after if str(key) not in set(finished)]
+    resent = "select count(*) from llm_traces tr join llm_calls c on c.id = tr.llm_call_id"
+    resent += " where c.created_at > :killed and tr.request::text like any(:patterns)"
+    killed = max(row[1] for row in before)
+    asked_again = live_stack.sql(resent, killed=killed, patterns=[f"%{key}%" for key in finished])
     assert asked_again == [(0,)], "a token finished before the kill was sent to the LLM again"
+    asked_now = live_stack.sql(resent, killed=killed, patterns=[f"%{unfinished[0]}%"])
+    assert asked_now[0][0] >= 1, "the check must see the tokens that were sent after the kill"
 
 
 def test_full_rerun_replaces_everything(live_stack: Stack) -> None:

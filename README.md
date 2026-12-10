@@ -14,7 +14,7 @@ token in PostgreSQL, and serves the result over HTTP while reporting progress.
 Requirements: Docker with Compose. Nothing else is needed on the host.
 
 ```sh
-cp .env.example .env        # set ANTHROPIC_API_KEY, or LLM_PROVIDER=stub to run without a key
+cp .env.example .env        # runs on the stub classifier; for Claude set LLM_PROVIDER=anthropic + ANTHROPIC_API_KEY
 make up                     # postgres, migrate + seed, api on :8080, orchestrator
 make demo                   # the six demo scenarios, one after another
 make down                   # stop and delete the data volume
@@ -37,7 +37,7 @@ curl 'http://localhost:8080/documents/doc-123/tokens?classification=PERSON'
 |---|---|
 | `POST /process` | Submit a document. Same id and same text: nothing is redone. Same id and new text: a new run replaces the old one, also while the old one is still being processed. `"force": true` reruns unchanged text. |
 | `GET /documents/{id}/status` | State, `processed_count` / `total_tokens`, per-stage timestamps and durations, the run's configuration versions. |
-| `GET /documents/{id}/tokens` | The tokens of the current run. Filters: `classification`, `status`; paging: `page`, `limit`. |
+| `GET /documents/{id}/tokens` | The tokens of the current run. Filters: `classification`, `status`, `page` (page number in the document); paging: `limit`, `offset`. |
 | `GET /documents` | Documents with their progress. |
 | `GET /documents/{id}/text` | The stored text (used by the UI to highlight tokens). |
 | `GET /tokens` | Tokens across documents, same filters. |
@@ -55,14 +55,15 @@ The classifier is an interface with three adapters, chosen by `LLM_PROVIDER`:
 
 | Value | Use |
 |---|---|
-| `anthropic` | The Anthropic API through the official SDK. Needs `ANTHROPIC_API_KEY`. The default in Compose. |
+| `anthropic` | The Anthropic API through the official SDK. Needs `ANTHROPIC_API_KEY`. Covered by unit and contract tests against the SDK's types; not yet run against the live API (no key was available). |
 | `claude_cli` | The local `claude` command, run without tools and with a JSON schema for the answer. Used for the evaluations in this repository, on the host. |
-| `stub` | A deterministic classifier for tests and for running without any key. |
+| `stub` | A deterministic classifier for tests and for running without any key. The default. |
 
 ## How it works
 
 1. `POST /process` stores the document and a run, and queues an extraction job. PostgreSQL
-   is both the store and the queue (`FOR UPDATE SKIP LOCKED`, leases, heartbeats).
+   is both the store and the queue: a worker owns a job only through an atomic claim
+   (`UPDATE ... WHERE` the job is free or its lease expired), kept alive by heartbeats.
 2. The orchestrator claims jobs and starts one worker process per job. A worker that dies
    loses its lease and the job is taken again; nothing is processed twice because tokens
    belong to a run and writes are idempotent.
@@ -72,10 +73,13 @@ The classifier is an interface with three adapters, chosen by `LLM_PROVIDER`:
    phrases the model did not recognise.
 4. Classification: a ladder of tiers. A token a high-confidence rule is certain of gets
    its category without an LLM call; the rest go to the LLM in batches with their context.
-   The LLM answers with one of 20 categories, `UNKNOWN` (an entity it cannot place, kept
+   The LLM answers with one of 19 categories, `UNKNOWN` (an entity it cannot place, kept
    for review) or `NOT_ENTITY` (the candidate should not have been extracted).
 5. Progress is `processed_count / total_tokens`; each stage records when it started and
    finished.
+   A token the LLM could not answer after the retry budget is marked `failed` and still
+   counted as processed, so a run can end `completed` with `failed_count > 0`; posting the
+   same text again retries only those tokens.
 
 Layers are enforced by import-linter: `domain` ← `application` and `infrastructure` ←
 `entrypoints`. All data crossing a boundary is a Pydantic model.
