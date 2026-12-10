@@ -128,6 +128,8 @@ def test_a_database_outage_is_logged_by_error_type_without_the_connection_string
     logged = capsys.readouterr()
     output = logged.out + logged.err
     assert "database unavailable" in output and "OperationalError" in output
+    down = [line for line in output.splitlines() if "database unavailable" in line]
+    assert down and all("critical" in line for line in down), down
     assert "secret-pw" not in output and "nobody" not in output
     assert not any(word in output for word in PRIVATE)
 

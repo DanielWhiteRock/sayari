@@ -1,5 +1,6 @@
 """One LLM call inside a retry budget, with a record of every try."""
 
+import logging
 from dataclasses import dataclass, field
 
 from docpipe.domain.base import Frozen
@@ -17,6 +18,7 @@ from docpipe.domain.errors import (
 from docpipe.domain.ports import Classifier, Sleeper
 
 MAX_SLEEP_SECONDS = 60.0
+log = logging.getLogger(__name__)
 RETRYABLE = (LlmTimeout, LlmRateLimited, LlmUnavailable)
 OUTCOMES: dict[type[LlmError], LlmOutcome] = {
     LlmTimeout: LlmOutcome.TIMEOUT,
@@ -103,7 +105,16 @@ def call_with_budget(
             if not isinstance(error, RETRYABLE) or transient_tries >= budget:
                 result.exhausted = True
                 return result
-            sleeper.sleep(wait_before_retry(error, transient_tries))
+            wait = wait_before_retry(error, transient_tries)
+            log.warning(
+                "llm retry",
+                extra={
+                    "outcome": OUTCOMES.get(type(error), LlmOutcome.ERROR).value,
+                    "try": transient_tries,
+                    "wait_s": wait,
+                },
+            )
+            sleeper.sleep(wait)
         else:
             result.attempts.append(ok_attempt(result.response))
             return result

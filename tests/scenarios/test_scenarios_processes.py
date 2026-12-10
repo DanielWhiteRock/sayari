@@ -144,7 +144,11 @@ def test_an_orchestrator_that_cannot_reach_the_database_keeps_polling(tmp_path: 
     log = tmp_path / "orchestrator.log"
 
     def failed_ticks() -> list[dict[str, Any]]:
-        return [line for line in json_lines(log.read_text()) if line["event"] == "tick failed"]
+        return [
+            line
+            for line in json_lines(log.read_text())
+            if line["event"] == "database unavailable" and line["level"] == "critical"
+        ]
 
     with log.open("w") as sink:
         process = subprocess.Popen(command, env=env, stdout=sink, stderr=subprocess.STDOUT)
@@ -158,7 +162,7 @@ def test_an_orchestrator_that_cannot_reach_the_database_keeps_polling(tmp_path: 
     assert code == 0, output
     events = [line["event"] for line in json_lines(output)]
     assert events[0] == "orchestrator started" and events[-1] == "orchestrator stopped"
-    assert all(line["level"] == "error" and line["error_type"] for line in failed_ticks())
+    assert all(line["error_type"] for line in failed_ticks())
     assert "secret-pw" not in output and "Traceback" not in output
 
 

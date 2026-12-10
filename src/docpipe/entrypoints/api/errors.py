@@ -64,7 +64,7 @@ async def on_request_not_saved(_: Request, error: Exception) -> JSONResponse:
 
 
 async def on_database_down(_: Request, error: Exception) -> JSONResponse:
-    get_logger().error("database unavailable", **error_fields(error))
+    get_logger().critical("database unavailable", **error_fields(error))
     return error_response(
         503,
         "service_unavailable",

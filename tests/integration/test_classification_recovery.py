@@ -74,7 +74,7 @@ def test_call_is_recorded_even_when_results_were_not_saved(
     _, job = prepare(seeded, clock, numbered_text(5))
     stage = classify_with(seeded, SpyClassifier(), clock)
 
-    def die_before_saving(*_: object, **__: object) -> None:
+    def die_before_saving(*_: object, **__: object) -> dict[str, int]:
         raise Boom
 
     stage._apply_results = die_before_saving  # type: ignore[method-assign]

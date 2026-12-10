@@ -7,10 +7,11 @@ from uuid import UUID
 
 from docpipe.application.classification_batch import build_request, call_row, rule_label, trace_of
 from docpipe.application.llm_retry import CallResult, call_with_budget
+from docpipe.application.stage_log import job_failed, log, ms_since
 from docpipe.application.tiers import TokenOutcome, decide_token_outcome
 from docpipe.domain.config_models import Ladder, Tier
 from docpipe.domain.entities import ClassificationRequest
-from docpipe.domain.enums import RunStatus
+from docpipe.domain.enums import RunStatus, Stage
 from docpipe.domain.errors import LeaseLost
 from docpipe.domain.ports import Classifier, Clock, ContextBuilder, Sleeper
 from docpipe.domain.records import JobRecord, TokenRecord
@@ -28,6 +29,7 @@ class Work:
     owner: str
     source_text: str
     ladder: Ladder
+    started: datetime
 
     @property
     def run_id(self) -> UUID:
@@ -78,10 +80,16 @@ class RunClassification:
             if job.attempts > self._max_attempts:
                 tx.jobs.fail(job.id, now, f"gave up after {self._max_attempts} attempts")
                 tx.runs.set_status(job.run_id, RunStatus.FAILED, now)
+                job_failed(Stage.CLASSIFICATION, job, job.attempts, "attempts used up")
                 return None
             run = tx.runs.get(job.run_id)
             ladder = tx.config.ladder(run.ladder_version)
-            return Work(job, owner, tx.runs.source_text(run.id), ladder)
+            work = Work(job, owner, tx.runs.source_text(run.id), ladder, now)
+        log.info(
+            "classification started",
+            extra={"job_id": str(job.id), "run_id": str(job.run_id), "attempt": job.attempts},
+        )
+        return work
 
     def _work_one_batch(self, work: Work) -> bool:
         """Do the next batch of the lowest pending tier. False when the job is over."""
@@ -122,12 +130,27 @@ class RunClassification:
         with self._uow.begin() as tx:
             template = tx.config.prompt(tier.prompt_id).template
         request = build_request(tokens, tier, tier.model, template, work.source_text, self._context)
+        started = self._clock.now()
         result = call_with_budget(self._classifier, request, self._retry_budget, self._sleeper)
         call_id = self._record_calls(work, tier, request, result)
         if result.fatal is not None:
             self._fail(work, AUTH_FAILED)
+            job_failed(Stage.CLASSIFICATION, work.job, work.job.attempts, "llm authentication")
             return False
-        self._apply_results(work, tier, tokens, result, call_id)
+        outcomes = self._apply_results(work, tier, tokens, result, call_id)
+        fields = {
+            "job_id": str(work.job.id),
+            "run_id": str(work.run_id),
+            "tier": tier.level,
+            "model": tier.model,
+            "tokens": len(tokens),
+            "calls": len(result.attempts),
+            "ms": ms_since(self._clock, started),
+            **outcomes,
+        }
+        if result.exhausted:
+            log.critical("llm retries used up", extra=fields)
+        log.info("classification batch", extra=fields)
         return True
 
     def _record_calls(
@@ -153,14 +176,18 @@ class RunClassification:
         tokens: Sequence[TokenRecord],
         result: CallResult,
         call_id: UUID | None,
-    ) -> None:
-        """One transaction: each token is classified, moved up a tier, flagged or failed."""
+    ) -> dict[str, int]:
+        """One transaction: each token is classified, moved up a tier, flagged or failed.
+
+        Returns how many tokens went each way, for the log.
+        """
+        counts = {"classified": 0, "escalated": 0, "review": 0, "failed": 0}
         with self._uow.begin() as tx:
             now = self._own(tx, work)
             if result.exhausted:
                 failed = tx.tokens.fail([item.id for item in tokens])
                 tx.runs.add_progress(work.run_id, failed, failed)
-                return
+                return counts | {"failed": failed}
             results = result.response.results if result.response else []
             answers = {item.token_id: item for item in results}
             done = 0
@@ -168,12 +195,18 @@ class RunClassification:
                 answer = answers.get(token.id)
                 outcome = decide_token_outcome(answer, tier.level, work.ladder)
                 if outcome is TokenOutcome.CLASSIFIED and answer is not None:
-                    done += tx.tokens.classify(token.id, answer, tier.level, call_id, now)
+                    added = int(tx.tokens.classify(token.id, answer, tier.level, call_id, now))
+                    counts["classified"] += added
                 elif outcome is TokenOutcome.ESCALATE:
                     tx.tokens.escalate(token.id, tier.level + 1)
+                    counts["escalated"] += 1
+                    added = 0
                 else:
-                    done += tx.tokens.needs_review(token.id, answer, call_id, now)
+                    added = int(tx.tokens.needs_review(token.id, answer, call_id, now))
+                    counts["review"] += added
+                done += added
             tx.runs.add_progress(work.run_id, done, 0)
+        return counts
 
     def _finish(self, work: Work) -> bool:
         """Close the job and complete the run, unless new pending tokens appeared."""
@@ -183,7 +216,15 @@ class RunClassification:
                 return False
             tx.jobs.succeed(work.job.id, now)
             tx.runs.set_status(work.run_id, RunStatus.COMPLETED, now)
-            return True
+        log.info(
+            "classification finished",
+            extra={
+                "job_id": str(work.job.id),
+                "run_id": str(work.run_id),
+                "ms": ms_since(self._clock, work.started),
+            },
+        )
+        return True
 
     def _fail(self, work: Work, reason: str) -> None:
         with self._uow.begin() as tx:

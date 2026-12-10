@@ -179,5 +179,12 @@ def test_the_logs_of_every_process_carry_ids_and_never_document_or_token_text(
     stack.http.post("/process", json={"document_id": "bad id", "text": PRIVATE})
     stack.http.get("/documents/private/text")
     output = (logs / "orchestrator.log").read_text() + (logs / "api.log").read_text()
+    files = {path.name: path.read_text() for path in stack.log_files.glob("*.log")}
+    assert {"api.log", "orchestrator.log", "worker.log"} <= set(files)
+    events = {line["event"] for text in files.values() for line in json_lines(text)}
+    stages = {"request accepted", "extraction finished", "classification batch", "job finished"}
+    assert stages <= events, stages - events
     for word in ("Octavia", "Brightwater", "7,310,000", "Halcyon", "Meridian", "Reykjavik"):
         assert word not in output, f"{word!r} leaked into a log"
+        for name, text in files.items():
+            assert word not in text, f"{word!r} leaked into {name}"

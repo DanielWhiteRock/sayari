@@ -73,10 +73,12 @@ def submit_many(uow: SqlUnitOfWork, clock: FakeClock, count: int) -> list[UUID]:
 
 
 def classification_jobs(uow: SqlUnitOfWork, clock: FakeClock, count: int) -> list[UUID]:
-    return [
-        prepare(uow, clock, numbered_text(2), document_id=f"doc-{index}")[1].id
-        for index in range(count)
-    ]
+    """Jobs created a second apart, so the oldest-first order the orchestrator uses is defined."""
+    job_ids = []
+    for index in range(count):
+        job_ids.append(prepare(uow, clock, numbered_text(2), document_id=f"doc-{index}")[1].id)
+        clock.advance(1)
+    return job_ids
 
 
 def test_tick_with_nothing_to_do_spawns_nothing(

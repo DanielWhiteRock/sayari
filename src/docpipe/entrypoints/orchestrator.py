@@ -13,6 +13,8 @@ from collections.abc import Callable, Mapping
 from typing import Protocol
 from uuid import UUID
 
+from sqlalchemy.exc import InterfaceError, OperationalError
+
 from docpipe.domain.enums import Stage
 from docpipe.domain.ports import Clock
 from docpipe.domain.repositories import UnitOfWork
@@ -106,6 +108,8 @@ def main() -> int:
         try:
             for job_id in orchestrator.tick():
                 log.info("worker spawned", job_id=str(job_id))
+        except (OperationalError, InterfaceError) as error:
+            log.critical("database unavailable", **error_fields(error))
         except Exception as error:
             log.error("tick failed", **error_fields(error))
         stop.wait(settings.poll_seconds)

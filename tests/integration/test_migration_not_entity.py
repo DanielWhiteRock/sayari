@@ -28,7 +28,6 @@ def test_an_older_database_gains_the_not_entity_category(engine: Engine, databas
     upgrade(database_url)
     with engine.begin() as connection:
         assert "NOT_ENTITY" in connection.execute(DEFINITION).scalar_one()
-        assert connection.execute(text("select version_num from alembic_version")).scalar_one() == (
-            "0002"
-        )
+        head = connection.execute(text("select version_num from alembic_version")).scalar_one()
+        assert head == "0003"
     upgrade(database_url)  # running it again changes nothing

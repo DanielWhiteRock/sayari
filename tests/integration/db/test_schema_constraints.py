@@ -63,6 +63,10 @@ class Rows:
                 "context_scope": "sentence", "accept_threshold": 0.8, "batch_size": 10,
                 "status": "draft",
             },
+            "requests": {
+                "id": uuid4(), "document_id": "doc-1", "run_id": self.run,
+                "file_name": "x.json", "source": "api", "received_at": NOW,
+            },
             "golden_set": {
                 "dataset": "default", "target_stage": "extraction", "text": "Acme.",
                 "expected": {"entities": []}, "created_by": "test",

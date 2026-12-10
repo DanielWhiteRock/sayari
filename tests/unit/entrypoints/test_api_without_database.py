@@ -44,6 +44,7 @@ def test_the_schema_lists_the_documented_routes_and_hides_the_ui(client: TestCli
         ("GET", "/health"),
         ("GET", "/ops/metrics"),
         ("GET", "/admin/config"),
+        ("DELETE", "/admin/request-files"),
         ("POST", "/admin/prompts"),
         ("POST", "/admin/entity-ruler-patterns"),
         ("POST", "/admin/escalation-tiers"),
