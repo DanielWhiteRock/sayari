@@ -189,3 +189,13 @@ audit, or the inbox that drives processing":)
 
 **26.**
 > good commit and push
+
+**27.**
+> can you check if i left antropic api key in env? i added but i might have deleted them in that case can you undo delete in doc to restore them and well test the antropic path?
+
+**28.**
+> [API key redacted]
+>
+> dont put it in git / interview transcript!!
+>
+> ill revoke its permission after you test it

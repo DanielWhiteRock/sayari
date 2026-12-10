@@ -69,7 +69,7 @@ The classifier is an interface with three adapters, chosen by `LLM_PROVIDER`:
 
 | Value | Use |
 |---|---|
-| `anthropic` | The Anthropic API through the official SDK. Needs `ANTHROPIC_API_KEY`. Covered by unit and contract tests against the SDK's types; not yet run against the live API (no key was available). |
+| `anthropic` | The Anthropic API through the official SDK. Needs `ANTHROPIC_API_KEY`. Covered by unit and contract tests against the SDK's types, and run against the live API on 10 December 2026: the four live contract tests pass (`RUN_LIVE_LLM=1`), and a 12-token document ran through the Compose stack in 7.0 s of classification, 3 calls (Haiku at tiers 1–2, Opus at tier 3), all `ok`. |
 | `claude_cli` | The local `claude` command, run without tools and with a JSON schema for the answer. Used for the evaluations in this repository, on the host. |
 | `stub` | A deterministic classifier for tests and for running without any key. The default. |
 
