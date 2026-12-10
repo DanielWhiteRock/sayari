@@ -105,3 +105,20 @@ approved before any code was written (see `docs/superpowers/specs/`).
   rather than fixed. They reported 26 suspected bugs; 25 were fixed in the source against
   their failing tests and one was a naming convention, now pinned by a test.
 - A final independent agent reviewed the whole branch against the assignment PDF.
+
+**16.** (sent after a usage-limit pause, while the final review's fixes were in progress)
+> Ok we are back on , please continue,
+> when finished i want to see an artifact  report of all docs you did and entities classified, token usage per doc , latency,
+>
+> and a different doc showing the coverage of the interview requirements
+
+### Work done under prompt 16 (notes)
+
+- The final review's Important findings were fixed test-first (lock order between a
+  submission and the workers, stub classifier as the default, a recovery scenario that
+  could not see re-sent tokens) or recorded as rulings in the decisions log.
+- Two private reports were made outside the repository: a dashboard of the 43 real-model
+  runs (per document: tokens, model calls and token usage, stage durations, scores, and
+  the classified entities), built from `eval_reports/e2e-*.json` and the `llm_calls` and
+  `tokens` tables; and a requirement-by-requirement coverage document against the
+  assignment PDF.
