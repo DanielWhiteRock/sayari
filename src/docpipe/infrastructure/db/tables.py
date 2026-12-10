@@ -87,6 +87,21 @@ runs = Table(
     Index("ix_runs_document", "document_id"),
 )
 
+# One row per request: which file keeps its body, where it came from, which run it got.
+requests = Table(
+    "requests",
+    metadata,
+    Column("id", UUID(as_uuid=True), primary_key=True),
+    Column("document_id", Text, ForeignKey("documents.id", ondelete="CASCADE"), nullable=False),
+    Column("run_id", UUID(as_uuid=True), ForeignKey("runs.id", ondelete="CASCADE"), nullable=False),
+    Column("file_name", Text, nullable=False),
+    Column("source", Text, nullable=False),
+    timestamp("received_at"),
+    timestamp("file_deleted_at", nullable=True),
+    one_of("source", enums.RequestSource, "requests"),
+    Index("ix_requests_run", "run_id"),
+)
+
 jobs = Table(
     "jobs",
     metadata,

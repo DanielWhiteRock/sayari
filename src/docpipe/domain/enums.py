@@ -17,6 +17,13 @@ class RunStatus(StrEnum):
     SUPERSEDED = "superseded"
 
 
+class RequestSource(StrEnum):
+    """Where a stored request came from: the HTTP API, or a file replayed on startup."""
+
+    API = "api"
+    REPLAY = "replay"
+
+
 class JobStatus(StrEnum):
     PENDING = "pending"
     RUNNING = "running"

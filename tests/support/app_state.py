@@ -27,6 +27,7 @@ class State:
     ladders: dict[int, cm.Ladder] = field(default_factory=dict)
     ladder_status: dict[int, en.ConfigStatus] = field(default_factory=dict)
     golden: dict[UUID, cm.GoldenCase] = field(default_factory=dict)
+    requests: dict[UUID, rec.RequestRecord] = field(default_factory=dict)
 
 
 def put[K, V: Frozen](table: dict[K, V], key: K, **changes: object) -> V:

@@ -66,7 +66,7 @@ def test_an_empty_database_migrates_to_head_with_every_table(
     assert tables_in(scratch) == set()
     upgrade(scratch_url)
     assert tables_in(scratch) == MODEL_TABLES | {"alembic_version"}
-    assert revision_of(scratch) == "0002"
+    assert revision_of(scratch) == "0003"
 
 
 def test_the_migrated_schema_has_no_drift_from_the_table_definitions(
@@ -88,7 +88,7 @@ def test_migrating_twice_changes_nothing_and_keeps_the_data(
     upgrade(scratch_url)
     with scratch.connect() as connection:
         stored = connection.execute(text("select classification from tokens")).scalar_one()
-    assert (stored, revision_of(scratch)) == ("NOT_ENTITY", "0002")
+    assert (stored, revision_of(scratch)) == ("NOT_ENTITY", "0003")
 
 
 def test_migrations_can_be_applied_one_revision_at_a_time(
@@ -98,7 +98,7 @@ def test_migrations_can_be_applied_one_revision_at_a_time(
     assert revision_of(scratch) == "0001"
     assert tables_in(scratch) == MODEL_TABLES | {"alembic_version"}
     upgrade(scratch_url)
-    assert revision_of(scratch) == "0002"
+    assert revision_of(scratch) == "0003"
 
 
 def test_stepping_back_one_revision_relabels_not_entity_tokens_and_forbids_new_ones(
@@ -170,9 +170,22 @@ def test_a_database_password_containing_a_percent_sign_does_not_break_migration(
     name = make_url(scratch_url).database
     assert name is not None
     upgrade(url_for(database_url, name, login=awkward_login))
-    assert revision_of(scratch) == "0002"
+    assert revision_of(scratch) == "0003"
     with scratch.connect() as connection:
         owner = connection.execute(
             text("select tableowner from pg_tables where tablename = 'tokens'")
         ).scalar_one()
     assert owner == role
+
+
+def test_a_database_from_before_the_requests_table_gets_it_on_upgrade(
+    scratch_url: str, scratch: Engine
+) -> None:
+    upgrade(scratch_url, "0002")
+    as_admin(scratch, "drop table requests")  # what a 0002 database built earlier looks like
+    assert "requests" not in tables_in(scratch)
+    upgrade(scratch_url)
+    assert "requests" in tables_in(scratch) and revision_of(scratch) == "0003"
+    with scratch.connect() as connection:
+        context = MigrationContext.configure(connection)
+        assert compare_metadata(context, metadata) == []

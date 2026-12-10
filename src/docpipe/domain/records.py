@@ -11,6 +11,7 @@ from docpipe.domain.enums import (
     JobStatus,
     LlmOutcome,
     NlpConfidence,
+    RequestSource,
     RunStatus,
     Stage,
     TokenStatus,
@@ -50,6 +51,21 @@ class RunRecord(Frozen):
     ladder_version: int
     created_at: datetime
     completed_at: datetime | None
+
+
+class NewRequest(Frozen):
+    """A request as received: the file that keeps its body and the run it was given."""
+
+    id: UUID
+    document_id: str
+    run_id: UUID
+    file_name: str = Field(min_length=1)
+    source: RequestSource
+    received_at: datetime
+
+
+class RequestRecord(NewRequest):
+    file_deleted_at: datetime | None
 
 
 class JobRecord(Frozen):

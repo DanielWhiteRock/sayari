@@ -12,6 +12,7 @@ from docpipe.domain.entities import ExtractedEntity, TokenClassification
 from docpipe.domain.errors import LeaseLost
 from docpipe.domain.tiers import start_tier
 from tests.support.app_config import MemoryConfig
+from tests.support.app_requests import MemoryRequests
 from tests.support.app_state import (
     JOB,
     PENDING,
@@ -269,6 +270,7 @@ class MemoryTransaction:
         self.documents = MemoryDocuments(state)
         self.runs = MemoryRuns(state)
         self.jobs = MemoryJobs(state)
+        self.requests = MemoryRequests(state)
         self.tokens = MemoryTokens(state)
         self.llm_calls = MemoryLlmCalls(state)
         self.config = MemoryConfig(state)

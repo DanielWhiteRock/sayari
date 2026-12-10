@@ -1,6 +1,6 @@
 """Repository ports. Each method is one state change or one query."""
 
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from contextlib import AbstractContextManager
 from datetime import datetime
 from typing import Protocol
@@ -21,7 +21,9 @@ from docpipe.domain.records import (
     JobRecord,
     LlmCallWithTrace,
     NewLlmCall,
+    NewRequest,
     NewRun,
+    RequestRecord,
     RunRecord,
     TokenFilter,
     TokenPage,
@@ -45,6 +47,14 @@ class RunRepository(Protocol):
     def set_total_tokens(self, run_id: UUID, total: int) -> None: ...
     def add_progress(self, run_id: UUID, processed: int, failed: int) -> None: ...
     def subtract_failed(self, run_id: UUID, count: int) -> None: ...
+
+
+class RequestRepository(Protocol):
+    def add(self, new: NewRequest) -> bool: ...
+    def get(self, request_id: UUID) -> RequestRecord: ...
+    def known_ids(self, ids: Collection[UUID]) -> set[UUID]: ...
+    def files_for_status(self, status: RunStatus) -> list[RequestRecord]: ...
+    def mark_deleted(self, ids: Collection[UUID], now: datetime) -> None: ...
 
 
 class JobRepository(Protocol):
@@ -130,6 +140,8 @@ class Transaction(Protocol):
     def runs(self) -> RunRepository: ...
     @property
     def jobs(self) -> JobRepository: ...
+    @property
+    def requests(self) -> RequestRepository: ...
     @property
     def tokens(self) -> TokenRepository: ...
     @property
