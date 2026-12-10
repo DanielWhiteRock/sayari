@@ -20,6 +20,12 @@ OFFICE_OF = re.compile(
     r"Chancellor|Leader|Chairman|Chair|Director|Head|Bishop|Archbishop|Chief Executive)"
     r"\s+of\s+(?:the\s+)?$"
 )
+# An office is also held at an institution ("Director of the ... Fund"): never split those.
+INSTITUTION = re.compile(
+    r"\b(?:Fund|Bank|Party|University|College|Institute|Department|Ministry|Agency|Office|"
+    r"Service|Council|Committee|Commission|Board|Authority|Association|Society|Foundation|"
+    r"Company|Corporation|Group|Trust|Bureau|Court|Church|Museum|Center|Centre|School)\b"
+)
 PLACE_THEN_PERSON = re.compile(r"^(\S+(?: \S+)*?) ([A-Z][a-z]+ [A-Z][a-z'-]+)$")
 SEPARATOR = re.compile(r"\s*\n\s*|\s+[\u2014\u2013]\s+|\s*-{2,3}\s*|`")
 
@@ -100,6 +106,8 @@ def split_at_spaced_dash(text: str, span: RawSpan) -> list[RawSpan]:
 def split_office_holder(text: str, span: RawSpan) -> list[RawSpan]:
     """ "Greater Manchester Andy Burnham" after "Mayor of" is a place and a person."""
     if span.label not in NAMED or not OFFICE_OF.search(text, 0, span.start):
+        return [span]
+    if INSTITUTION.search(text, span.start, span.end):
         return [span]
     found = PLACE_THEN_PERSON.match(text[span.start : span.end])
     if not found or not all(word[0].isupper() for word in found.group(1).split()):

@@ -78,3 +78,15 @@ def test_a_place_and_a_person_after_a_role_of_are_two_tokens() -> None:
     found = [item.text for item in live_extractor().extract(part(text))]
     assert "Greater Lancashire Tom Hartley" not in found, found
     assert "Tom Hartley" in found and "Greater Lancashire" in found, found
+
+
+def test_an_institution_after_a_role_of_stays_whole() -> None:
+    text = "The board advises the Director of the Rural Housing Finance Development Fund on loans."
+    found = [item.text for item in live_extractor().extract(part(text))]
+    assert "Development Fund" not in found, found
+    assert "Rural Housing Finance Development Fund" in found, found
+
+
+def test_a_one_letter_language_before_code_is_a_candidate() -> None:
+    found = texts("The R code and the C implementation share one parser. A grade C student.")
+    assert found.count("R") == 1 and found.count("C") == 1, found

@@ -46,6 +46,11 @@ NOT_EXTENDED = frozenset(
 )
 # A nationality before a name describes it ("Israeli Mediterranean"): two entities.
 NOT_MERGED = NOT_EXTENDED | {"NORP", "LANGUAGE"}
+# "the C code", "a C++ compiler": a language named by one letter, known by the word after it.
+ONE_LETTER_LANGUAGE = re.compile(
+    r"(?<![\w.])([A-Z](?:\+\+|#)?) (?=(?:code|language|compiler|implementation|programs?|"
+    r"librar(?:y|ies)|extensions?|source|bindings?|API)\b)"
+)
 GLUE = "_/@\\"  # a word touching one of these is part of a URL, a path or an identifier
 # "non-HTTP", "anti-Nazi": a lower-case prefix and hyphen before a name are not part of it.
 HYPHEN_PREFIX = re.compile(r"[a-z]+-(?=[^\W\d_a-z])")
@@ -224,6 +229,7 @@ def add_proper_nouns(text: str, spans: Sequence[Banded]) -> list[Banded]:
                 result.append((_span_of(group, CANDIDATE_LABEL), LOW))
     extra = [(q.start(1), q.end(1)) for q in CODE_NAME.finditer(text)]
     extra += [(word.start(), word.end()) for word in OTHER_SCRIPT.finditer(text)]
+    extra += [(name.start(1), name.end(1)) for name in ONE_LETTER_LANGUAGE.finditer(text)]
     for low, high in extra:
         candidate = RawSpan(start=low, end=high, label=CANDIDATE_LABEL)
         if not any(candidate.overlaps(kept) for kept, _ in result):
