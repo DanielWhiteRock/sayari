@@ -30,6 +30,10 @@ OPENERS = " \t\"'(“‘["
 LINE_END = ".!?\"')”’"
 MIN_MIXED_CASE_CHARS = 3
 MAX_HEADING_WORDS = 8
+# Scripts without capital letters (Hebrew, Arabic, Indic, Thai, Japanese, Chinese, Korean):
+# inside an English text such a word is a name given in its original spelling.
+FOREIGN = r"[\u0590-\u06ff\u0900-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]"
+OTHER_SCRIPT = re.compile(rf"{FOREIGN}{{2,}}(?: {FOREIGN}{{2,}})*")  # one name, all its words
 CODE = re.compile(r"`[^`\n]+`")  # anything in back quotes is code, not prose
 SERIAL = re.compile(r"[A-HJ-Z]|[IVX]{2,4}")  # "Type A", "World War II": only after a name word
 CODE_NAME = re.compile(r"`([A-Za-z][\w.-]*)`")  # a name in back quotes: a tool, a library
@@ -194,8 +198,10 @@ def add_proper_nouns(text: str, spans: Sequence[Banded]) -> list[Banded]:
         else:
             for group in _uncovered_groups(run, [span for span, _ in inside]):
                 result.append((_span_of(group, CANDIDATE_LABEL), LOW))
-    for quoted in CODE_NAME.finditer(text):
-        candidate = RawSpan(start=quoted.start(1), end=quoted.end(1), label=CANDIDATE_LABEL)
+    extra = [(q.start(1), q.end(1)) for q in CODE_NAME.finditer(text)]
+    extra += [(word.start(), word.end()) for word in OTHER_SCRIPT.finditer(text)]
+    for low, high in extra:
+        candidate = RawSpan(start=low, end=high, label=CANDIDATE_LABEL)
         if not any(candidate.overlaps(kept) for kept, _ in result):
             result.append((candidate, LOW))
     return sorted(result, key=lambda item: item[0].start)

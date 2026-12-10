@@ -205,3 +205,66 @@ def test_a_time_range_becomes_two_times() -> None:
         ("2:00 p.m.", "TIME"), ("4:00 p.m. Eastern Time", "TIME"),
     ]  # fmt: skip
     assert cleaned("2 to 3 hours", "TIME", whole) == [("2 to 3 hours", "TIME")]
+
+
+@pytest.mark.parametrize(
+    ("raw", "label", "expected"),
+    [
+        ("Prime Minister Keir Starmer", "PERSON", "Keir Starmer"),
+        ("Vice President Kamala Harris", "PERSON", "Kamala Harris"),
+        ("Chief Executive Mary Barra", "PERSON", "Mary Barra"),
+        ("Green Party MP", "ORG", "Green Party"),
+        ("Labour MPs", "ORG", "Labour"),
+        ("Acme CEO", "ORG", "Acme"),
+        ("MP", "ORG", "MP"),
+    ],
+)
+def test_roles_around_a_name_are_not_part_of_it(raw: str, label: str, expected: str) -> None:
+    assert cleaned(raw, label, whole=f"It was {raw} then.") == [(expected, label)]
+
+
+def test_a_period_without_a_count_is_not_a_date() -> None:
+    assert cleaned("past months", "DATE", "Scandals over past months grew.") == []
+    assert cleaned("the past few months", "DATE", "Over the past few months it grew.") == [
+        ("past few months", "DATE")
+    ]
+
+
+def test_a_footnote_marker_is_cut_off_a_name() -> None:
+    whole = "Born in Boston, New England.[10] Praised by Cotton Mather,[11] in his history."
+    assert cleaned("England.[10", "GPE", whole) == [("England", "GPE")]
+    assert cleaned("Cotton Mather,[11", "PERSON", whole) == [("Cotton Mather", "PERSON")]
+    assert cleaned("Cotton Mather,[11]", "PERSON", whole) == [("Cotton Mather", "PERSON")]
+
+
+def test_two_places_joined_by_a_comma_are_two_places() -> None:
+    whole = "Boats capsized at Henoko Bay, Nago, near Washington, D.C. offices."
+    assert cleaned("Henoko Bay, Nago", "FAC", whole) == [("Henoko Bay", "FAC"), ("Nago", "FAC")]
+    assert cleaned("Washington, D.C.", "GPE", whole) == [("Washington, D.C.", "GPE")]
+
+
+def test_a_name_followed_by_its_year_is_a_name_and_a_date() -> None:
+    whole = "Until the Meiji Restoration of 1868, and the Treaty of Paris, and Class of 1999."
+    assert cleaned("Meiji Restoration of 1868", "EVENT", whole) == [
+        ("Meiji Restoration", "EVENT"), ("1868", "DATE"),
+    ]  # fmt: skip
+    assert cleaned("Treaty of Paris", "LAW", whole) == [("Treaty of Paris", "LAW")]
+
+
+def test_a_typed_dash_separates_and_a_number_needs_a_number() -> None:
+    whole = "A depth of up to 152 layers---8x deeper than before, on ILSVRC &amp; COCO sets."
+    assert cleaned("layers---8x", "CARDINAL", whole) == [("8x", "CARDINAL")]
+    assert cleaned("ILSVRC &amp", "ORG", whole) == [("ILSVRC", "ORG")]
+    assert cleaned("AT&T", "ORG", "He joined AT&T then.") == [("AT&T", "ORG")]
+
+
+def test_a_military_or_crew_rank_is_not_part_of_the_name() -> None:
+    whole = "It was crewed by Commander Neil Armstrong then."
+    assert cleaned("Commander Neil Armstrong", "PERSON", whole) == [("Neil Armstrong", "PERSON")]
+
+
+def test_a_label_word_with_a_number_is_only_the_number() -> None:
+    whole = "Invoice 48213 was paid; see Section 5 and the Boeing 747."
+    assert cleaned("Invoice 48213", "ORG", whole) == [("48213", "CARDINAL")]
+    assert cleaned("Section 5", "LAW", whole) == [("Section 5", "LAW")]
+    assert cleaned("Boeing 747", "PRODUCT", whole) == [("Boeing 747", "PRODUCT")]

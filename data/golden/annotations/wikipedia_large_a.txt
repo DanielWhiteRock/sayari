@@ -39,6 +39,7 @@ Jewish | NORP
 Hebrew | LANGUAGE | NORP
 Ahuzat Bayit | GPE | ORG,LOC,PERSON | ?
 Hebrew | LANGUAGE | NORP
+אחוזת בית | GPE | ORG,LOC,PERSON | ?
 Jewish | NORP
 Jaffa | GPE
 Yafo | GPE
@@ -113,6 +114,7 @@ seven days | DATE
 Herzliya | GPE | PERSON,WORK_OF_ART | ?
 Jewish | NORP
 Aviv | GPE | PERSON,WORK_OF_ART | ?
+אביב | GPE | PERSON,WORK_OF_ART | ?
 Abib | GPE | PERSON,WORK_OF_ART | ?
 Hebrew | LANGUAGE | NORP
 centuries | DATE | | ?

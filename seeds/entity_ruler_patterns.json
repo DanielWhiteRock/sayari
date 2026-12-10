@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 10,
   "patterns": [
     {
       "label": "ADDRESS",
@@ -815,6 +815,179 @@
         {
           "TEXT": {
             "REGEX": "^(19|20)\\d{2}$"
+          }
+        }
+      ]
+    },
+    {
+      "label": "ORG",
+      "confidence": "low",
+      "pattern": [
+        {
+          "IS_TITLE": true,
+          "OP": "*"
+        },
+        {
+          "TEXT": {
+            "IN": [
+              "Party",
+              "Bank",
+              "University",
+              "Department",
+              "Ministry",
+              "Institute",
+              "College",
+              "Society",
+              "Association",
+              "Council",
+              "Church",
+              "Republic",
+              "Kingdom",
+              "Federation",
+              "Union",
+              "League",
+              "Court",
+              "Museum",
+              "Academy",
+              "Board",
+              "Commission",
+              "Committee",
+              "Office",
+              "Bureau",
+              "Agency",
+              "Authority",
+              "Government",
+              "Parliament",
+              "House",
+              "Senate",
+              "Library",
+              "Hospital",
+              "School",
+              "Order",
+              "Foundation",
+              "Corporation",
+              "Company",
+              "Club"
+            ]
+          }
+        },
+        {
+          "LOWER": "of"
+        },
+        {
+          "LOWER": "the",
+          "OP": "?"
+        },
+        {
+          "IS_TITLE": true,
+          "OP": "+"
+        }
+      ]
+    },
+    {
+      "label": "LAW",
+      "confidence": "low",
+      "pattern": [
+        {
+          "TEXT": {
+            "REGEX": "^\\d+[A-Za-z]?(\\.\\d+)*$"
+          }
+        },
+        {
+          "TEXT": {
+            "IN": [
+              "CFR",
+              "U.S.C.",
+              "U.S.C",
+              "USC",
+              "Stat."
+            ]
+          }
+        },
+        {
+          "LOWER": {
+            "IN": [
+              "part",
+              "parts",
+              "section",
+              "sec.",
+              "§",
+              "§§"
+            ]
+          },
+          "OP": "?"
+        },
+        {
+          "TEXT": {
+            "REGEX": "^\\d+[A-Za-z]?(\\.\\d+)*$"
+          }
+        }
+      ]
+    },
+    {
+      "label": "PERSON",
+      "confidence": "low",
+      "pattern": [
+        {
+          "IS_TITLE": true
+        },
+        {
+          "TEXT": {
+            "IN": [
+              "\"",
+              "“",
+              "”",
+              "'"
+            ]
+          }
+        },
+        {
+          "IS_TITLE": true
+        },
+        {
+          "TEXT": {
+            "IN": [
+              "\"",
+              "“",
+              "”",
+              "'"
+            ]
+          }
+        },
+        {
+          "IS_TITLE": true,
+          "OP": "+"
+        }
+      ]
+    },
+    {
+      "label": "TIME",
+      "confidence": "high",
+      "pattern": [
+        {
+          "TEXT": {
+            "REGEX": "^\\d{1,2}:\\d{2}(:\\d{2})?$"
+          }
+        },
+        {
+          "TEXT": {
+            "IN": [
+              "UTC",
+              "GMT",
+              "EST",
+              "EDT",
+              "CST",
+              "CDT",
+              "MST",
+              "MDT",
+              "PST",
+              "PDT",
+              "CET",
+              "CEST",
+              "BST",
+              "IST",
+              "JST"
+            ]
           }
         }
       ]

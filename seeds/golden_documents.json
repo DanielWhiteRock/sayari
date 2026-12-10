@@ -4329,6 +4329,16 @@
    "target_stage": "classification",
    "text": "\"We are proud to expand our presence in Lisbon,\" said Nadia Karimi, Chief Executive Officer of Summit Outdoor. Mei Lin, Vice President at Zenith Media, will lead the program starting December 2, 2025. Austin, July 15, 2025 - Evergreen Paper today announced a strategic partnership with Tidal Water Utilities valued at $27 million. \"We are proud to expand our presence in Denver,\" said Lucas Meyer, Chief Executive Officer of Bluepeak Capital.",
    "expected": {
+    "token": "Summit Outdoor",
+    "nlp_entity_type": "MISC",
+    "classification": "COMPANY"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "\"We are proud to expand our presence in Lisbon,\" said Nadia Karimi, Chief Executive Officer of Summit Outdoor. Mei Lin, Vice President at Zenith Media, will lead the program starting December 2, 2025. Austin, July 15, 2025 - Evergreen Paper today announced a strategic partnership with Tidal Water Utilities valued at $27 million. \"We are proud to expand our presence in Denver,\" said Lucas Meyer, Chief Executive Officer of Bluepeak Capital.",
+   "expected": {
     "token": "Mei Lin",
     "nlp_entity_type": "PERSON",
     "classification": "PERSON"
@@ -6267,6 +6277,18 @@
       ]
      },
      {
+      "text": "אחוזת בית",
+      "type": "GPE",
+      "char_start": 1278,
+      "char_end": 1287,
+      "alt_types": [
+       "ORG",
+       "LOC",
+       "PERSON"
+      ],
+      "optional": true
+     },
+     {
       "text": "Jewish",
       "type": "NORP",
       "char_start": 1342,
@@ -6792,6 +6814,17 @@
       "type": "GPE",
       "char_start": 3651,
       "char_end": 3655,
+      "alt_types": [
+       "PERSON",
+       "WORK_OF_ART"
+      ],
+      "optional": true
+     },
+     {
+      "text": "אביב",
+      "type": "GPE",
+      "char_start": 3657,
+      "char_end": 3661,
       "alt_types": [
        "PERSON",
        "WORK_OF_ART"
@@ -8241,6 +8274,16 @@
    "target_stage": "classification",
    "text": "Tel Aviv is the Hebrew title of Theodor Herzl's 1902 novel Altneuland (\"Old New Land\"), as translated from German by Nahum Sokolow. Sokolow had adopted the name of a Mesopotamian site near the city of Babylon mentioned in Ezekiel: \"Then I came to them of the captivity at Tel Abib [Tel Aviv], that lived by the river Chebar, and to where they lived; and I sat there overwhelmed among them seven days.\" The name was chosen in 1910 from several suggestions, including \"Herzliya\". It was found fitting as it embraced the idea of a renaissance in the ancient Jewish homeland. Aviv (אביב, or Abib) is a Hebrew word that can be translated as \"spring\", symbolizing renewal, and tell (or tel) is an artificial mound created over centuries through the accumulation of successive layers of civilization built one over the other and symbolizing the ancient.",
    "expected": {
+    "token": "Sokolow",
+    "nlp_entity_type": "PERSON",
+    "classification": "PERSON"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Tel Aviv is the Hebrew title of Theodor Herzl's 1902 novel Altneuland (\"Old New Land\"), as translated from German by Nahum Sokolow. Sokolow had adopted the name of a Mesopotamian site near the city of Babylon mentioned in Ezekiel: \"Then I came to them of the captivity at Tel Abib [Tel Aviv], that lived by the river Chebar, and to where they lived; and I sat there overwhelmed among them seven days.\" The name was chosen in 1910 from several suggestions, including \"Herzliya\". It was found fitting as it embraced the idea of a renaissance in the ancient Jewish homeland. Aviv (אביב, or Abib) is a Hebrew word that can be translated as \"spring\", symbolizing renewal, and tell (or tel) is an artificial mound created over centuries through the accumulation of successive layers of civilization built one over the other and symbolizing the ancient.",
+   "expected": {
     "token": "Mesopotamian",
     "nlp_entity_type": "NORP",
     "classification": "NORP"
@@ -8309,6 +8352,16 @@
   {
    "dataset": "default",
    "target_stage": "classification",
+   "text": "Although founded in 1909 as a small settlement on the sand dunes north of Jaffa, Tel Aviv was envisaged as a future city from the start. Its founders hoped that in contrast to what they perceived as the squalid and unsanitary conditions of neighbouring Arab towns, Tel Aviv was to be a clean and modern city, inspired by the European cities of Warsaw and Odesa. The marketing pamphlets advocating for its establishment stated:",
+   "expected": {
+    "token": "Odesa",
+    "nlp_entity_type": "MISC",
+    "classification": "GPE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
    "text": "The walled city of Jaffa is modern-day Tel Aviv-Yafo's only urban centre that existed in early modern times. Jaffa was an important port city in the region for millennia. Archaeological evidence shows signs of human settlement there starting in roughly 7,500 BC. The city was established around 1,800 BC at the latest. Its natural harbour has been used since the Bronze Age. By the time Tel Aviv was founded as a separate city during Ottoman rule of the region, Jaffa had been ruled by the Canaanites, Egyptians, Philistines, Israelites, Assyrians, Babylonians, Persians, Phoenicians, Ptolemies, Seleucids, Hasmoneans, Romans, Byzantines, the early Islamic caliphates, Crusaders, Ayyubids, and Mamluks before coming under Ottoman rule in 1515. It had been fought over numerous times. The city is mentioned in ancient Egyptian documents, as well as the Hebrew Bible.",
    "expected": {
     "token": "7,500 BC",
@@ -8371,6 +8424,16 @@
    "target_stage": "classification",
    "text": "The walled city of Jaffa is modern-day Tel Aviv-Yafo's only urban centre that existed in early modern times. Jaffa was an important port city in the region for millennia. Archaeological evidence shows signs of human settlement there starting in roughly 7,500 BC. The city was established around 1,800 BC at the latest. Its natural harbour has been used since the Bronze Age. By the time Tel Aviv was founded as a separate city during Ottoman rule of the region, Jaffa had been ruled by the Canaanites, Egyptians, Philistines, Israelites, Assyrians, Babylonians, Persians, Phoenicians, Ptolemies, Seleucids, Hasmoneans, Romans, Byzantines, the early Islamic caliphates, Crusaders, Ayyubids, and Mamluks before coming under Ottoman rule in 1515. It had been fought over numerous times. The city is mentioned in ancient Egyptian documents, as well as the Hebrew Bible.",
    "expected": {
+    "token": "Israelites",
+    "nlp_entity_type": "MISC",
+    "classification": "NORP"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The walled city of Jaffa is modern-day Tel Aviv-Yafo's only urban centre that existed in early modern times. Jaffa was an important port city in the region for millennia. Archaeological evidence shows signs of human settlement there starting in roughly 7,500 BC. The city was established around 1,800 BC at the latest. Its natural harbour has been used since the Bronze Age. By the time Tel Aviv was founded as a separate city during Ottoman rule of the region, Jaffa had been ruled by the Canaanites, Egyptians, Philistines, Israelites, Assyrians, Babylonians, Persians, Phoenicians, Ptolemies, Seleucids, Hasmoneans, Romans, Byzantines, the early Islamic caliphates, Crusaders, Ayyubids, and Mamluks before coming under Ottoman rule in 1515. It had been fought over numerous times. The city is mentioned in ancient Egyptian documents, as well as the Hebrew Bible.",
+   "expected": {
     "token": "Assyrians",
     "nlp_entity_type": "NORP",
     "classification": "NORP"
@@ -8403,6 +8466,16 @@
    "expected": {
     "token": "Phoenicians",
     "nlp_entity_type": "NORP",
+    "classification": "NORP"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The walled city of Jaffa is modern-day Tel Aviv-Yafo's only urban centre that existed in early modern times. Jaffa was an important port city in the region for millennia. Archaeological evidence shows signs of human settlement there starting in roughly 7,500 BC. The city was established around 1,800 BC at the latest. Its natural harbour has been used since the Bronze Age. By the time Tel Aviv was founded as a separate city during Ottoman rule of the region, Jaffa had been ruled by the Canaanites, Egyptians, Philistines, Israelites, Assyrians, Babylonians, Persians, Phoenicians, Ptolemies, Seleucids, Hasmoneans, Romans, Byzantines, the early Islamic caliphates, Crusaders, Ayyubids, and Mamluks before coming under Ottoman rule in 1515. It had been fought over numerous times. The city is mentioned in ancient Egyptian documents, as well as the Hebrew Bible.",
+   "expected": {
+    "token": "Ptolemies",
+    "nlp_entity_type": "MISC",
     "classification": "NORP"
    }
   },
@@ -8463,6 +8536,16 @@
    "expected": {
     "token": "Crusaders",
     "nlp_entity_type": "PRODUCT",
+    "classification": "NORP"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "The walled city of Jaffa is modern-day Tel Aviv-Yafo's only urban centre that existed in early modern times. Jaffa was an important port city in the region for millennia. Archaeological evidence shows signs of human settlement there starting in roughly 7,500 BC. The city was established around 1,800 BC at the latest. Its natural harbour has been used since the Bronze Age. By the time Tel Aviv was founded as a separate city during Ottoman rule of the region, Jaffa had been ruled by the Canaanites, Egyptians, Philistines, Israelites, Assyrians, Babylonians, Persians, Phoenicians, Ptolemies, Seleucids, Hasmoneans, Romans, Byzantines, the early Islamic caliphates, Crusaders, Ayyubids, and Mamluks before coming under Ottoman rule in 1515. It had been fought over numerous times. The city is mentioned in ancient Egyptian documents, as well as the Hebrew Bible.",
+   "expected": {
+    "token": "Ayyubids",
+    "nlp_entity_type": "MISC",
     "classification": "NORP"
    }
   },
@@ -8544,6 +8627,16 @@
     "token": "1887",
     "nlp_entity_type": "DATE",
     "classification": "DATE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "During the First Aliyah in the 1880s, when Jewish immigrants began arriving in the region in significant numbers, new Jewish neighborhoods were founded outside Jaffa on the current territory of Tel Aviv. The first was Neve Tzedek, founded in 1887 by Mizrahi Jews due to overcrowding in Jaffa and built on lands owned by Aharon Chelouche. Other neighborhoods were Neve Shalom (1890), Yafa Nof (1896), Achva (1899), Ohel Moshe (1904), Kerem HaTeimanim (1906), and others. Those neighborhoods later joined Tel Aviv, becoming separated from Jaffa.",
+   "expected": {
+    "token": "Mizrahi Jews",
+    "nlp_entity_type": "NORP",
+    "classification": "NORP"
    }
   },
   {
@@ -9962,6 +10055,16 @@
     "token": "1889",
     "nlp_entity_type": "DATE",
     "classification": "DATE"
+   }
+  },
+  {
+   "dataset": "default",
+   "target_stage": "classification",
+   "text": "Locally nicknamed \"La dame de fer\" (French for \"Iron Lady\") for its use of wrought iron, it was constructed as the centrepiece of the 1889 World's Fair, and to crown the centennial anniversary of the French Revolution. Although initially criticised by some of France's leading artists and intellectuals for its design, it has since become a global cultural icon of France and one of the most recognisable structures in the world.",
+   "expected": {
+    "token": "World's Fair",
+    "nlp_entity_type": "EVENT",
+    "classification": "EVENT"
    }
   },
   {

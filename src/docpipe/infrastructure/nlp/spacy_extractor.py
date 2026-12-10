@@ -10,6 +10,8 @@ from docpipe.domain.entities import DocumentPart, ExtractedEntity
 from docpipe.domain.enums import NlpConfidence
 from docpipe.infrastructure.nlp.band_merge import RawSpan, merge_spans
 from docpipe.infrastructure.nlp.entities import to_entities
+from docpipe.infrastructure.nlp.measurements import split_ranges, with_units
+from docpipe.infrastructure.nlp.name_joining import join_names
 from docpipe.infrastructure.nlp.name_propagation import propagate_names
 from docpipe.infrastructure.nlp.proper_nouns import CANDIDATE_LABEL, add_proper_nouns
 from docpipe.infrastructure.nlp.span_cleanup import clean_spans, without_role_title
@@ -54,9 +56,10 @@ class SpacyExtractor:
 
     def extract(self, part: DocumentPart) -> list[ExtractedEntity]:
         merged = merge_spans(self._model_spans(part.text), self._ruler_spans(part.text))
+        merged = split_ranges(part.text, with_units(part.text, merged))
         if CANDIDATE_LABEL in self._extracted_types:
             merged = add_proper_nouns(part.text, merged)
-        return to_entities(part, propagate_names(part.text, merged))
+        return to_entities(part, propagate_names(part.text, join_names(part.text, merged)))
 
     def _model_spans(self, text: str) -> list[RawSpan]:
         """Entities from the statistical model, limited to the configured types."""

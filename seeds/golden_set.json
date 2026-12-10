@@ -1001,6 +1001,46 @@
         "nlp_entity_type": "DATE",
         "classification": "DATE"
       }
+    },
+    {
+      "dataset": "default",
+      "target_stage": "classification",
+      "text": "The model was trained on CelebA and then compared with earlier systems.",
+      "expected": {
+        "token": "CelebA",
+        "nlp_entity_type": "MISC",
+        "classification": "PRODUCT"
+      }
+    },
+    {
+      "dataset": "default",
+      "target_stage": "classification",
+      "text": "Install the package with `conda` before running the tests.",
+      "expected": {
+        "token": "conda",
+        "nlp_entity_type": "MISC",
+        "classification": "PRODUCT"
+      }
+    },
+    {
+      "dataset": "default",
+      "target_stage": "classification",
+      "text": "The petitioner must comply with this Order within 30 days.",
+      "expected": {
+        "token": "Order",
+        "nlp_entity_type": "ORG",
+        "classification": "NOT_ENTITY"
+      }
+    },
+    {
+      "dataset": "default",
+      "target_stage": "classification",
+      "text": "In 1902 the Royal Society elected her a fellow.",
+      "expected": {
+        "token": "Royal Society",
+        "nlp_entity_type": "ORG",
+        "classification": "COMPANY"
+      }
     }
   ]
 }

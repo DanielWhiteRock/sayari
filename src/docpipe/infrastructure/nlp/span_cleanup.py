@@ -10,6 +10,7 @@ import re
 from collections.abc import Sequence
 
 from docpipe.infrastructure.nlp.band_merge import RawSpan
+from docpipe.infrastructure.nlp.name_joining import LABEL_WORDS
 
 NUMERIC = frozenset({"CARDINAL", "MONEY", "PERCENT", "QUANTITY", "DATE", "TIME"})
 ARTICLE = re.compile(r"^(?:the|a|an)\s+", re.IGNORECASE)
@@ -26,11 +27,22 @@ APPROXIMATOR = re.compile(
 # Courtesy and role titles are not part of a person's name ("Mr. Fogg" is Fogg). Styles a
 # person is always named with stay ("Lord Byron", "Pope Leo XIV").
 ROLE_TITLE = re.compile(
-    r"^(?:Mr|Mrs|Ms|Miss|Dr|Prof|Professor|President|Senator|Sen|Governor|Gov|Judge|Justice|"
+    r"^(?:Mr|Mrs|Ms|Miss|Dr|Prof|Professor|President|Commander|Cmdr|Commodore|Corporal|Private|"
+    r"Brigadier|Marshal|Sheriff|Constable|Superintendent|Ambassador|Consul|Bishop|Rabbi|Imam|"
+    r"Father|Sister|Brother|Sir|Dame|Senator|Sen|Governor|Gov|Judge|Justice|"
     r"Captain|Capt|Colonel|Col|General|Gen|Admiral|Minister|Chancellor|Mayor|Chairman|Coach|"
     r"Sergeant|Sgt|Lieutenant|Lt|Major|Reverend|Rev|Secretary|Representative|Rep|Director|"
-    r"Officer|Detective|Inspector)\.?\s+(?=[A-Z])"
+    r"Officer|Detective|Inspector|Prime Minister|Vice President|Chief Executive(?: Officer)?|"
+    r"Chief Justice|Attorney General|Secretary General|First Minister|Foreign Minister|"
+    r"Finance Minister|Deputy Prime Minister|CEO)\.?\s+(?=[A-Z])"
 )
+FOOTNOTE = re.compile(r"[.,;:]?\[\w{0,4}\]?$|\s+&(?:amp;?)?$")  # or a dangling ampersand
+PLACES = frozenset({"GPE", "LOC", "FAC"})
+# Not "Washington, D.C.": an abbreviation after the comma belongs to the name.
+PLACE_PAIR = re.compile(r"^([A-Z][^,]*), ([A-Z](?![.A-Z])[^,]*)$")
+NAME_OF_YEAR = re.compile(r"^(.+\S) (?:of|in) (\d{4})$")
+LABELLED_NUMBER = re.compile(r"^([A-Za-z]+)\.? (\d[\d-]*)$")
+TRAILING_ROLE = re.compile(r"\s+(?:MPs?|CEO|CFO|CTO|MEPs?)$")
 ABBREVIATIONS = frozenset(
     {
         "inc", "corp", "co", "ltd", "llc", "plc", "gmbh", "bros", "jr", "sr", "dr", "mr", "mrs",
@@ -48,10 +60,12 @@ CALENDAR_WORDS = (
     "jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|"
     "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
 )
-RELATIVE = (
-    r"(?:last|next|this|previous|following|past|coming)\b.*\b(?:year|month|week|decade|century|"
-    r"quarter|summer|winter|spring|autumn|fall|season|weekend|day)s?"
+PERIOD = (
+    "year|month|week|decade|century|quarter|summer|winter|spring|autumn|fall|season|weekend|day"
 )
+LEAD = "last|next|this|previous|following|past|coming"
+# "last year", "the past few months"; a bare plural ("past months") names no period.
+RELATIVE = rf"(?:{LEAD})\s+(?:(?:{PERIOD})\b|(?:few|several|couple of)\s+(?:{PERIOD})s)"
 NAMES_A_DATE = re.compile(rf"\d|\b(?:{NUMBER_WORDS}|{CALENDAR_WORDS}|{RELATIVE})\b", re.IGNORECASE)
 NAMED = frozenset({"PERSON", "ORG", "GPE", "LOC", "FAC", "NORP", "EVENT", "PRODUCT", "LAW"})
 # Lower-case words that belong to a name ("de Gaulle", "van der Waals", "Bank of England").
@@ -62,7 +76,13 @@ PARTICLES = frozenset(
 CLOCK = r"\d{1,2}(?::\d{2}\s*(?:[ap]\.?m\.?)?|\s*[ap]\.?m\.?)"  # needs a colon or am/pm
 TIME_RANGE = re.compile(rf"^({CLOCK})\s+(?:to|until|and)\s+({CLOCK}(?:\s.*)?)$", re.IGNORECASE)
 WEB_ADDRESS = re.compile(r"^(?:https?://\S+|www\.\S+|\S+\.[a-z]{2,}/\S*|\S+@\S+\.\S+)$", re.I)
-SEPARATOR = re.compile(r"\s*\n\s*|\s+[\u2014\u2013]\s+")  # a line break or a spaced dash
+# A line break, a spaced dash, or a dash typed as two or three hyphens.
+SEPARATOR = re.compile(r"\s*\n\s*|\s+[\u2014\u2013]\s+|\s*-{2,3}\s*")
+NUMBER_WORD = re.compile(
+    r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|\w+ty|"
+    r"hundreds?|thousands?|millions?|billions?|trillions?|dozens?|half|zero|once|twice)\b",
+    re.IGNORECASE,
+)
 SPACED_DASH = re.compile(r"\s+[\u2014\u2013]\s+")
 
 
@@ -106,6 +126,14 @@ def without_role_title(text: str, span: RawSpan) -> RawSpan:
     )
 
 
+def _without_footnote(text: str, span: RawSpan) -> RawSpan:
+    """A span without a footnote marker stuck to its end ("Mather,[11]")."""
+    found = FOOTNOTE.search(text[span.start : span.end])
+    if not found or found.start() == 0:
+        return span
+    return RawSpan(start=span.start, end=span.start + found.start(), label=span.label)
+
+
 def _trim(text: str, span: RawSpan) -> RawSpan:
     """Drop a leading article or approximator, a trailing possessive and a final period."""
     start, end = span.start, span.end
@@ -125,6 +153,9 @@ def _trim(text: str, span: RawSpan) -> RawSpan:
         end -= len(possessive.group())
     if end <= start:
         return span
+    role = TRAILING_ROLE.search(text[start:end]) if span.label in NAMED else None
+    if role:
+        end -= len(role.group())
     return without_role_title(text, RawSpan(start=start, end=end, label=span.label))
 
 
@@ -148,6 +179,38 @@ def _split_time_range(text: str, span: RawSpan) -> list[RawSpan]:
     return [
         RawSpan(start=span.start, end=span.start + found.end(1), label="TIME"),
         RawSpan(start=span.start + found.start(2), end=span.end, label="TIME"),
+    ]
+
+
+def _split_name_and_year(text: str, span: RawSpan) -> list[RawSpan]:
+    """ "Meiji Restoration of 1868" is the event and its year."""
+    found = NAME_OF_YEAR.match(text[span.start : span.end]) if span.label in NAMED else None
+    if not found:
+        return [span]
+    return [
+        RawSpan(start=span.start, end=span.start + found.end(1), label=span.label),
+        RawSpan(start=span.start + found.start(2), end=span.end, label="DATE"),
+    ]
+
+
+def _without_label_word(text: str, span: RawSpan) -> RawSpan:
+    """ "Invoice 48213" taken for a name is the number 48213. A legal reference is kept."""
+    found = LABELLED_NUMBER.match(text[span.start : span.end])
+    if not found or span.label not in NAMED - {"LAW"}:
+        return span
+    if found.group(1).lower() not in LABEL_WORDS:
+        return span
+    return RawSpan(start=span.start + found.start(2), end=span.end, label="CARDINAL")
+
+
+def _split_places(text: str, span: RawSpan) -> list[RawSpan]:
+    """ "Henoko Bay, Nago" is a place and the town it lies in: two places."""
+    found = PLACE_PAIR.match(text[span.start : span.end]) if span.label in PLACES else None
+    if not found:
+        return [span]
+    return [
+        RawSpan(start=span.start, end=span.start + found.end(1), label=span.label),
+        RawSpan(start=span.start + found.start(2), end=span.end, label=span.label),
     ]
 
 
@@ -201,6 +264,8 @@ def _is_real(text: str, span: RawSpan) -> bool:
         return False
     if WEB_ADDRESS.match(value):
         return False
+    if span.label == "CARDINAL" and not NUMBER_WORD.search(value):
+        return False
     return span.label != "DATE" or NAMES_A_DATE.search(value) is not None
 
 
@@ -210,16 +275,19 @@ def clean_spans(text: str, spans: Sequence[RawSpan]) -> list[RawSpan]:
     for span in spans:
         pieces = [
             part
-            for dashed in _split_at_spaced_dash(text, span)
+            for dashed in _split_at_spaced_dash(text, _without_footnote(text, span))
             for part in _split_at_open_parenthesis(text, dashed)
         ]
         for piece in pieces:
-            trimmed = _without_lead_noun(text, _trim(text, piece))
+            bare = _without_footnote(text, piece)
+            trimmed = _without_label_word(text, _without_lead_noun(text, _trim(text, bare)))
             if trimmed.end > trimmed.start:
                 parts = [
                     part
                     for years in _split_year_range(text, trimmed)
-                    for part in _split_time_range(text, years)
+                    for times in _split_time_range(text, years)
+                    for places in _split_places(text, times)
+                    for part in _split_name_and_year(text, places)
                 ]
                 cleaned.extend(part for part in parts if _is_real(text, part))
     return cleaned

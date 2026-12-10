@@ -126,3 +126,10 @@ def test_neighbouring_uncertain_names_in_one_run_are_one_name() -> None:
 def test_a_name_may_end_in_a_letter_or_a_roman_numeral() -> None:
     text = "It used the Type A engine before World War II, and then I left with Saturn V."
     assert found(text) == ["Type A", "World War II", "Saturn V"]
+
+
+def test_a_name_in_a_script_without_capitals_is_a_candidate() -> None:
+    text = "Kyoto (京都) and Toyota (トヨタ自動車) and Tel Aviv (תל אביב)."
+    assert found(text, "Kyoto", "Toyota", "Tel Aviv") == [
+        "京都", "トヨタ自動車", "תל אביב",
+    ]  # fmt: skip
