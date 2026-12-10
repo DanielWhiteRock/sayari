@@ -63,7 +63,10 @@ def merge_spans(model: Sequence[RawSpan], ruler: Sequence[Banded]) -> list[Bande
         for span in model
         if not any(span.overlaps(kept) for kept, _ in specific)
     ]
-    for item in longest_first([item for item in ruler if is_catch_all(item)]):
+    # Longest first, each checked against what is kept: a long match that loses to a model
+    # span must not take the shorter number beside it down with it.
+    catch_all = [item for item in ruler if is_catch_all(item)]
+    for item in sorted(catch_all, key=lambda it: (-it[0].length, it[0].start)):
         if not any(item[0].overlaps(kept) for kept, _ in merged):
             merged.append(item)
     return sorted(merged, key=lambda it: it[0].start)

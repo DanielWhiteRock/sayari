@@ -7,7 +7,7 @@ from docpipe.infrastructure.nlp.span_trimming import NAMED
 
 PLACES = frozenset({"GPE", "LOC", "FAC"})
 # Not "Washington, D.C.": an abbreviation after the comma belongs to the name.
-PLACE_PAIR = re.compile(r"^([A-Z][^,]*), ([A-Z](?![.A-Z])[^,]*)$")
+PLACE_PAIR = re.compile(r"^([^\W\d_a-z][^,]*), ([^\W\d_a-z](?![.A-Z])[^,]*)$")
 NAME_OF_YEAR = re.compile(r"^(.+\S) (?:of|in) (?:the )?(\d{4}s?)$")
 YEAR_RANGE = re.compile(r"^(\d{4})(\s+(?:to|and|or)\s+)(\d{4})$")
 CLOCK = r"\d{1,2}(?::\d{2}\s*(?:[ap]\.?m\.?)?|\s*[ap]\.?m\.?)"  # needs a colon or am/pm

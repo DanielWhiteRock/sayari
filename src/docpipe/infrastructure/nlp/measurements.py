@@ -12,9 +12,10 @@ from docpipe.infrastructure.nlp.band_merge import Banded, RawSpan
 NUMBER_LABELS = frozenset({"CARDINAL", "QUANTITY"})
 RANGE_LABELS = frozenset({"CARDINAL", "QUANTITY", "PERCENT", "MONEY", "DATE"})
 HYPHEN_RANGE_LABELS = frozenset({"QUANTITY", "PERCENT", "MONEY"})  # "555-1234" is no range
+# The unit follows on the same line; squared and cubed forms are tried before the plain one.
 UNIT = re.compile(
-    r"\s?(?:(?:sq|cu)\.?\s(?:mi|km|ft|yd|in|m)|°\s?[CF]|lbs?|oz|mi|ft|cm|mm|km|kg|ml|m"
-    r"|km[23²³]|m[23²³])(?![A-Za-z])"
+    r"[ \t]?(?:(?:sq|cu)\.?[ \t](?:mi|km|ft|yd|in|m)|\u00b0[ \t]?[CF]|lbs?|oz|mi|ft|cm|mm"
+    r"|km[23\u00b2\u00b3]|m[23\u00b2\u00b3]|km|kg|ml|m)(?![A-Za-z0-9\u00b2\u00b3])"
 )
 RANGE = re.compile(
     r"^([$\u20ac\u00a3]?\d[\d,.]*)(\s*[\u2013-]\s*|\s+(?:to|and|or)\s+)([$\u20ac\u00a3]?\d.*)$"

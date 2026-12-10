@@ -1,19 +1,19 @@
 {
-  "id": "f9769d82-2670-4731-9788-a8da38b80894",
-  "created_at": "2026-12-10T00:34:32.743567Z",
+  "id": "a934de47-aebd-43de-8ccf-bc0b2777ed44",
+  "created_at": "2026-12-10T01:06:09.715684Z",
   "kind": "ruleset",
   "version": "11",
   "provider": "stub",
   "dataset": "default",
   "versions": {
     "ruleset": 11,
-    "ladder": 4,
+    "ladder": 1,
     "prompts": {
       "classify_v1": 5
     }
   },
-  "golden_size": 516,
-  "golden_fingerprint": "2491a0871802217d97d811e11a3026a22798308dac57428332586f94f8b2f607",
+  "golden_size": 512,
+  "golden_fingerprint": "8fdac975c82525688820a51e724bf7094e5104867c6bde96249cd708657dae2b",
   "scores": [
     {
       "name": "extraction_f1",
@@ -131,8 +131,8 @@
       "threshold": 0.98,
       "passed": true,
       "details": {
-        "high_tokens": 181,
-        "correct": 181
+        "high_tokens": 145,
+        "correct": 145
       }
     }
   ],

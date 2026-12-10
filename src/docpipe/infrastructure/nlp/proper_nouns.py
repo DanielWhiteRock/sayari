@@ -36,6 +36,7 @@ FOREIGN = r"[\u0590-\u06ff\u0900-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]"
 OTHER_SCRIPT = re.compile(rf"{FOREIGN}{{2,}}(?: {FOREIGN}{{2,}})*")  # one name, all its words
 # A headline directly above "By <Name>" is the title of the work that follows.
 BYLINED_TITLE = re.compile(r"^([^\n]{5,150}[^\n.:;,\s])[ \t]*\n+By [A-Z]", re.MULTILINE)
+INITIALS = re.compile(r"(?:[A-Za-z]\.)+[A-Za-z]")  # "U.S" of "U.S.", not "MLB.com"
 CODE = re.compile(r"`[^`\n]+`")  # anything in back quotes is code, not prose
 SERIAL = re.compile(r"[A-HJ-Z]|[IVX]{2,4}")  # "Type A", "World War II": only after a name word
 CODE_NAME = re.compile(r"`([A-Za-z][\w.-]*)`")  # a name in back quotes: a tool, a library
@@ -136,7 +137,8 @@ def _are_one_name(text: str, inside: list[Banded], start: int, end: int) -> bool
     spans = [span for span, _ in ordered]
     if len(spans) < 2 or spans[0].start != start or spans[-1].end != end:
         return False
-    if any(band is not LOW or span.label in NOT_MERGED for span, band in ordered):
+    unmergeable = NOT_MERGED | {CANDIDATE_LABEL}  # a candidate beside names is its own name
+    if any(band is not LOW or span.label in unmergeable for span, band in ordered):
         return False
     return all(text[a.end : b.start] == " " for a, b in pairwise(spans))
 
@@ -166,6 +168,9 @@ def _uncovered_groups(
 def _span_of(words: list[re.Match[str]], label: str) -> RawSpan:
     possessive = POSSESSIVE.search(words[-1].group())
     end = words[-1].end() - (len(possessive.group()) if possessive else 0)
+    text = words[-1].string
+    if INITIALS.fullmatch(words[-1].group()) and text[end : end + 1] == ".":
+        end += 1  # "U.S." keeps the period of its last letter
     return RawSpan(start=words[0].start(), end=end, label=label)
 
 
@@ -208,6 +213,8 @@ def add_proper_nouns(text: str, spans: Sequence[Banded]) -> list[Banded]:
             result.append((candidate, LOW))
     for headline in BYLINED_TITLE.finditer(text):
         title = RawSpan(start=headline.start(1), end=headline.end(1), label="WORK_OF_ART")
+        if any(title.overlaps(span) and band is not LOW for span, band in result):
+            continue  # a span a rule is certain of is never covered
         result = [item for item in result if not (title.overlaps(item[0]) and item[1] is LOW)]
         result.append((title, LOW))
     return sorted(result, key=lambda item: item[0].start)

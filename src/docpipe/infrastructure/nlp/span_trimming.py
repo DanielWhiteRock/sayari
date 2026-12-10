@@ -14,7 +14,7 @@ POSSESSIVE = re.compile(r"['’]s$")  # noqa: RUF001
 APPROXIMATOR = re.compile(
     r"^(?:more than|less than|fewer than|at least|at most|up to|as many as|as much as|"
     r"no later than|not later than|no earlier than|as of|as early as|as late as|prior to|"
-    r"over|under|about|around|roughly|nearly|almost|approximately|some|early|late|mid|"
+    r"between|from|over|under|about|around|roughly|nearly|almost|approximately|some|early|late|mid|"
     r"age|aged|ages)\s+",
     re.IGNORECASE,
 )
@@ -28,7 +28,7 @@ ROLE_TITLE = re.compile(
     r"Sergeant|Sgt|Lieutenant|Lt|Major|Reverend|Rev|Secretary|Representative|Rep|Director|"
     r"Officer|Detective|Inspector|Prime Minister|Vice President|Chief Executive(?: Officer)?|"
     r"Chief Justice|Attorney General|Secretary General|First Minister|Foreign Minister|"
-    r"Finance Minister|Deputy Prime Minister|CEO)\.?\s+(?=[A-Z])"
+    r"Finance Minister|Deputy Prime Minister|CEO)\.?\s+(?=[^\W\d_a-z])"  # any capital
 )
 FOOTNOTE = re.compile(r"[.,;:]?\[\w{0,4}\]?$|\s+&(?:amp;?)?$")  # or a dangling ampersand
 LABELLED_NUMBER = re.compile(r"^([A-Za-z]+)\.? (\d[\d-]*)$")
@@ -88,12 +88,10 @@ def without_role_title(text: str, span: RawSpan) -> RawSpan:
     """A person's span without a leading courtesy or role title."""
     if span.label != "PERSON":
         return span
-    found = ROLE_TITLE.match(text[span.start : span.end])
-    return (
-        span
-        if not found
-        else RawSpan(start=span.start + found.end(), end=span.end, label=span.label)
-    )
+    start = span.start
+    while found := ROLE_TITLE.match(text[start : span.end]):  # "Lieutenant Colonel Jane Doe"
+        start += found.end()
+    return span if start == span.start else RawSpan(start=start, end=span.end, label=span.label)
 
 
 def without_footnote(text: str, span: RawSpan) -> RawSpan:
@@ -169,7 +167,10 @@ def without_lead_noun(text: str, span: RawSpan) -> RawSpan:
         words = text[start : span.end].split(None, 1)
         first = words[0] if words else ""
         rest = words[1] if len(words) > 1 else ""
-        ordinary = first.isalpha() and first.islower() and first not in PARTICLES
+        # A particle is kept at the start of a name ("de Gaulle"), not after a dropped
+        # word ("poet and painter Blake").
+        particle = first in PARTICLES and start == span.start
+        ordinary = first.isalpha() and first.islower() and not particle
         if not (ordinary and any(char.isupper() for char in rest)):
             break
         start = span.end - len(rest)

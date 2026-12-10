@@ -39,10 +39,12 @@ class CaseMatch:
         optional = [item for item in expectation.entities if item.optional]
         self.hits: list[tuple[ExpectedEntity, ExtractedEntity]] = []
         self.extra: list[ExtractedEntity] = []
+        claimed: set[int] = set()
         for entity in found:
             target = by_span.get((entity.char_start, entity.char_end))
             if target is not None:
-                if not target.optional:
+                if not target.optional and id(target) not in claimed:
+                    claimed.add(id(target))  # the same span found twice is one hit
                     self.hits.append((target, entity))
             elif expectation.in_scope(entity.nlp_entity_type) and not any(
                 overlaps(entity, item) for item in optional
