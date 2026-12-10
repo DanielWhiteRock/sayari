@@ -165,6 +165,14 @@ def _uncovered_groups(
     return [group for group in groups if group]
 
 
+def _is_first_name(run: list[re.Match[str]], found: RawSpan) -> bool:
+    """A sentence-opening word before a lone surname the model found ("Isabel Moreno").
+
+    When the model found a longer name ("Contact Laura Bianchi"), it left the opener out.
+    """
+    return len(run) == 2 and (found.start, found.end) == run[1].span()
+
+
 def _span_of(words: list[re.Match[str]], label: str) -> RawSpan:
     possessive = POSSESSIVE.search(words[-1].group())
     end = words[-1].end() - (len(possessive.group()) if possessive else 0)
@@ -195,7 +203,9 @@ def add_proper_nouns(text: str, spans: Sequence[Banded]) -> list[Banded]:
         elif len(inside) == 1 and _is_partial_name(inside[0], start, end):
             found = inside[0][0]
             opens = _starts_sentence(text, start) and found.start > start
-            grown = _span_of(run[1:] if opens else run, found.label)
+            grown = _span_of(
+                run[1:] if opens and not _is_first_name(run, found) else run, found.label
+            )
             result.remove(inside[0])
             result.append((without_role_title(text, grown), LOW))
         elif _are_one_name(text, inside, start, end):

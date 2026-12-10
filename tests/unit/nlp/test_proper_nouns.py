@@ -100,6 +100,16 @@ def test_extension_takes_no_title_and_no_word_that_only_opens_the_sentence() -> 
     assert [text[s.start : s.end] for s, _ in result] == ["Laura Bianchi", "Henri Becquerel"]
 
 
+def test_a_first_name_opening_the_sentence_joins_the_surname_the_model_found() -> None:
+    text = "It was said by the board. Isabel Moreno, Vice President at Verdant Farms, will lead."
+    surname = text.index("Moreno")
+    partial: list[Banded] = [
+        (RawSpan(start=surname, end=surname + len("Moreno"), label="PERSON"), LOW),
+    ]
+    result = add_proper_nouns(text, partial)
+    assert ("Isabel Moreno", "PERSON") in [(text[s.start : s.end], s.label) for s, _ in result]
+
+
 def test_a_back_quoted_identifier_is_a_candidate() -> None:
     text = "It uses `chardet` or `charset_normalizer`, lets `pip` run, and sets `verify=False`."
     assert found(text) == ["chardet", "charset_normalizer", "pip"]
