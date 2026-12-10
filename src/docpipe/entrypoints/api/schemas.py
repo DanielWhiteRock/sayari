@@ -22,6 +22,8 @@ class ProcessRequest(BaseModel):
     @field_validator("text")
     @classmethod
     def storable_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("text must not be empty or only whitespace")
         if "\x00" in value:
             raise ValueError("text must not contain NUL characters")
         if any("\ud800" <= char <= "\udfff" for char in value):

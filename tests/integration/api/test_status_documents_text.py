@@ -188,16 +188,12 @@ def test_the_text_endpoint_follows_a_rerun_before_any_worker_has_run(client: Tes
     }  # fmt: skip
 
 
-def test_an_empty_document_completes_with_zero_tokens(client: TestClient, process: Process) -> None:
+def test_a_blank_document_is_refused_and_nothing_is_stored(client: TestClient) -> None:
+    """Blank text is refused at the door (an empty run is still handled by the stages)."""
     for name, text in (("empty", ""), ("blank", " \n\t\f \n")):
-        process(name, text)
-        status = get_json(client, f"/documents/{name}/status")
-        assert status["status"] == "completed", status
-        assert (status["processed_count"], status["total_tokens"], status["failed_count"]) == (
-            0, 0, 0,
-        )  # fmt: skip
-        assert get_json(client, f"/documents/{name}/tokens")["items"] == []
-        assert get_json(client, f"/documents/{name}/text")["text"] == text
+        response = client.post("/process", json={"document_id": name, "text": text})
+        assert response.status_code == 422, response.text
+        assert client.get(f"/documents/{name}/status").status_code == 404
 
 
 @pytest.mark.parametrize("suffix", ["status", "text", "tokens"])

@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Path, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from sqlalchemy import text
 
 from docpipe.application.documents import (
@@ -26,7 +26,14 @@ router = APIRouter()
 DocumentIdPath = Annotated[str, Path(pattern=DOCUMENT_ID_PATTERN)]
 
 
-@router.post("/process", status_code=202)
+def require_json(request: Request) -> None:
+    """A body sent as anything but JSON is refused before it is parsed."""
+    media_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
+    if media_type != "application/json":
+        raise HTTPException(415, "the body must be sent as application/json")
+
+
+@router.post("/process", status_code=202, dependencies=[Depends(require_json)])
 def process(body: ProcessRequest, uow: Uow) -> ProcessResponse:
     """Accept a document. The work happens in the background; poll the status."""
     run = SubmitDocument(uow, SystemClock()).execute(body.document_id, body.text, body.force).run

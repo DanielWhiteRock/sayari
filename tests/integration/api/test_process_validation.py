@@ -179,7 +179,7 @@ def test_json_sent_without_a_json_content_type_is_not_processed(
     client: TestClient, seeded: SqlUnitOfWork, headers: dict[str, str]
 ) -> None:
     response = client.post("/process", content=json.dumps(VALID).encode(), headers=headers)
-    assert response.status_code == 422 and error_of(response)["code"] == "validation_error"
+    assert response.status_code == 415 and error_of(response)["code"] == "unsupported_media_type"
     assert stored_documents(seeded) == 0
 
 
@@ -237,3 +237,23 @@ def test_text_with_an_unpaired_surrogate_is_rejected_as_invalid(client: TestClie
     response = post_raw(client, b'{"document_id": "doc-1", "text": "broken \\ud800 pair"}')
     assert response.status_code == 422, response.text
     assert "body.text" in error_of(response)["message"]
+
+
+@pytest.mark.parametrize("text", ["", "   ", " \n\t "], ids=["empty", "spaces", "whitespace"])
+def test_empty_or_blank_text_is_rejected(
+    client: TestClient, seeded: SqlUnitOfWork, text: str
+) -> None:
+    response = client.post("/process", json={"document_id": "doc-1", "text": text})
+    assert response.status_code == 422, response.text
+    error = error_of(response)
+    assert error["code"] == "validation_error" and "body.text" in error["message"]
+    assert stored_documents(seeded) == 0
+
+
+def test_a_body_that_is_not_json_is_unsupported(client: TestClient, seeded: SqlUnitOfWork) -> None:
+    response = client.post(
+        "/process", content=json.dumps(VALID), headers={"content-type": "text/plain"}
+    )
+    assert response.status_code == 415, response.text
+    assert error_of(response)["code"] == "unsupported_media_type"
+    assert stored_documents(seeded) == 0

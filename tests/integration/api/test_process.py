@@ -69,5 +69,5 @@ def test_unicode_text_round_trips(client: TestClient, seeded: SqlUnitOfWork) -> 
     assert rows(seeded, "select source_text, size_bytes from runs") == [(text, len(text.encode()))]
 
 
-def test_empty_text_is_accepted(client: TestClient) -> None:
-    assert post(client, text="").status_code == 202
+def test_empty_text_is_rejected(client: TestClient) -> None:
+    assert post(client, text="").status_code == 422
