@@ -159,3 +159,11 @@ pipeline stage.)
 
 **20.**
 > make the score threshold configurable in env
+
+**21.**
+> i want to enhance the verification and stability, when a request comes in i want to see we have all
+> validations in place,
+> and request json is saved as file and queue peoperly
+> so
+> if stopped mid request for some reason can continue as expected , all stages should have logs to
+> file for debugability and monitor for critical errors, logs should be analysed in artifact report
