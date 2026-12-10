@@ -95,3 +95,13 @@ approved before any code was written (see `docs/superpowers/specs/`).
   read the source code, the seeds, or any system output.
 - Each held-out document is run once before anything is learned from it; that first-pass
   score is appended to `data/heldout/first_pass.jsonl` and never overwritten.
+- Outcome of the held-out loop: first-pass span F1 0.858 (documents 1 to 10), 0.863 (11 to
+  20), 0.928 (21 to 30); after the loop all thirty score 0.957 with label accuracy 0.991.
+  Every lesson became a general rule with a unit test and had to pass the golden gate; two
+  rules that contradicted the golden set's convention were reverted. Classifier prompt
+  versions 4 and 5 were gated on the real model (`eval_reports/`).
+- Test expansion: four agents wrote tests in parallel, one per layer, each told that
+  padding is not acceptable and that a suspected bug must be reported as a strict xfail
+  rather than fixed. They reported 29 suspected bugs; 28 were fixed in the source against
+  their failing tests and one was a naming convention, now pinned by a test.
+- A final independent agent reviewed the whole branch against the assignment PDF.
