@@ -15,6 +15,7 @@ from docpipe.entrypoints.api import (
     routes_admin,
     routes_documents,
     routes_ops,
+    routes_request_files,
     routes_tokens,
     routes_ui,
 )
@@ -66,6 +67,7 @@ def create_app(settings: Settings) -> FastAPI:
     app.include_router(routes_documents.router)
     app.include_router(routes_tokens.router)
     app.include_router(routes_admin.router)
+    app.include_router(routes_request_files.router)
     app.include_router(routes_ops.router)
     app.include_router(routes_ui.router)
     return app
