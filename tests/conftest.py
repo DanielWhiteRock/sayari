@@ -20,6 +20,20 @@ if TYPE_CHECKING:
     from docpipe.infrastructure.db.uow import SqlUnitOfWork
 
 
+@pytest.fixture(scope="session", autouse=True)
+def runtime_folders(tmp_path_factory: pytest.TempPathFactory) -> Iterator[None]:
+    """Logs and request copies of every test, and of the processes it starts, stay in tmp."""
+    saved = {name: os.environ.get(name) for name in ("LOG_DIR", "REQUESTS_DIR")}
+    os.environ["LOG_DIR"] = str(tmp_path_factory.mktemp("logs"))
+    os.environ["REQUESTS_DIR"] = str(tmp_path_factory.mktemp("requests"))
+    yield
+    for name, value in saved.items():
+        if value is None:
+            os.environ.pop(name, None)
+        else:
+            os.environ[name] = value
+
+
 @pytest.fixture(scope="session")
 def database_url() -> Iterator[str]:
     with PostgresContainer("postgres:16-alpine", driver="psycopg") as postgres:

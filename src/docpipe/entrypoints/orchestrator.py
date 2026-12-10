@@ -90,7 +90,7 @@ class Orchestrator:
 
 def main() -> int:
     settings = Settings()
-    configure_logging()
+    configure_logging("orchestrator", settings.log_dir)
     log = get_logger()
     limits = {
         Stage.EXTRACTION: settings.extraction_concurrency,

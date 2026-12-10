@@ -39,7 +39,15 @@ class Stack:
     def __init__(self, database_url: str, engine: Engine, log_dir: Path) -> None:
         self.engine = engine
         self._port = free_port()
-        self._env = {**os.environ, **STACK_ENV, "DATABASE_URL": database_url}
+        self.log_files = log_dir / "files"
+        self.request_files = log_dir / "requests"
+        self._env = {
+            **os.environ,
+            **STACK_ENV,
+            "DATABASE_URL": database_url,
+            "LOG_DIR": str(self.log_files),
+            "REQUESTS_DIR": str(self.request_files),
+        }
         self._logs = [(log_dir / name).open("w") for name in ("api.log", "orchestrator.log")]
         self._processes: list[subprocess.Popen[bytes]] = []
         self.http = httpx.Client(base_url=f"http://127.0.0.1:{self._port}", timeout=10)

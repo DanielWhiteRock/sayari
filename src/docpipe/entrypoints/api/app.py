@@ -40,5 +40,6 @@ def create_app(settings: Settings) -> FastAPI:
 
 
 def create_app_from_env() -> FastAPI:
-    configure_logging()
-    return create_app(Settings())
+    settings = Settings()
+    configure_logging("api", settings.log_dir)
+    return create_app(settings)

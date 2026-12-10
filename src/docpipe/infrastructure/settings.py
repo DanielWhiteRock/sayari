@@ -42,6 +42,11 @@ class Settings(BaseSettings):
 
     seeds_dir: Path = Path("seeds")
     eval_reports_dir: Path = Path("eval_reports")
+    # JSON lines per process (api.log, orchestrator.log, worker.log)
+    log_dir: Path = Path("logs")
+    # A copy of every request body, kept until its run is processed. Holds document
+    # text, so it is private (0700) and never inside the log folder.
+    requests_dir: Path = Path("requests")
 
     @field_validator("extracted_types", mode="before")
     @classmethod

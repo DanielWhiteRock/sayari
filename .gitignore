@@ -16,3 +16,7 @@ eval_reports/*
 conversation.txt
 .DS_Store
 .playwright-mcp/
+
+# Runtime output: log lines and request copies (document text)
+logs/
+requests/

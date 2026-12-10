@@ -92,10 +92,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("stage", choices=sorted(STAGES))
     parser.add_argument("--job-id", type=UUID, required=True)
     args = parser.parse_args(argv)
-    configure_logging()
+    try:
+        settings = Settings()
+    except ValueError as error:
+        configure_logging("worker")
+        get_logger().critical("settings invalid", **error_fields(error))
+        return 1
+    configure_logging("worker", settings.log_dir)
     bind_context(job_id=args.job_id, stage=STAGES[args.stage].value)
     try:
-        run(STAGES[args.stage], args.job_id, Settings())
+        run(STAGES[args.stage], args.job_id, settings)
     except Exception as error:
         get_logger().error("job crashed", **error_fields(error))
         return 1
