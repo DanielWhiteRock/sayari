@@ -72,3 +72,39 @@ def test_cleanup_deletes_only_files_of_the_status_and_marks_them(world: World) -
     assert DeleteRequestFiles(world.uow, files, world.clock).execute(RunStatus.COMPLETED) == 1
     left = [json.loads(body)["document_id"] for body in files.files.values()]
     assert left == ["doc-2"]
+
+
+class Poison(Exception):
+    pass
+
+
+class Outage(Exception):
+    pass
+
+
+def test_a_file_that_fails_is_moved_aside_and_the_others_still_replay(world: World) -> None:
+    files = MemoryFiles()
+    bad = files.write(uuid4(), {"document_id": "doc-1", "text": "Acme Corp."})
+    files.write(uuid4(), {"document_id": "doc-2", "text": "Acme Corp again."})
+
+    def parse_or_fail(raw: bytes) -> ReplayBody:
+        body = parse(raw)
+        if body.document_id == "doc-1":
+            raise Poison
+        return body
+
+    report = ReplayRequests(world.uow, files, world.clock, parse_or_fail, (Outage,)).execute()
+    assert (report.replayed, report.rejected) == (1, 1)
+    assert files.rejected == [bad]
+
+
+def test_an_outage_stops_the_replay_and_leaves_the_files(world: World) -> None:
+    files = MemoryFiles()
+    files.write(uuid4(), {"document_id": "doc-1", "text": "Acme Corp."})
+
+    def down(raw: bytes) -> ReplayBody:
+        raise Outage
+
+    with pytest.raises(Outage):
+        ReplayRequests(world.uow, files, world.clock, down, (Outage,)).execute()
+    assert files.rejected == [] and len(files.files) == 1

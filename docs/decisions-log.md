@@ -143,3 +143,15 @@ Final: minor (deferred): pyproject.toml carries the author's email (left for the
 - Ruling: `critical` only where a person must act (failed job, retries used up, database down, request file not written or rejected, settings invalid), so `make logs-check` can gate on "any critical line" — cost if wrong: an alert tuned too narrowly misses a slow degradation (the metrics alerts in 06 still cover those).
 - Ruling: Compose uses named volumes for `logs` and `requests`, not bind mounts — a bind-mounted host folder is owned by root on Linux and the container runs as uid 10001; `make logs-pull` copies the logs out — cost if wrong: one extra command to read the logs on the host.
 - Ruling: application code logs with the standard library and `extra=` fields (structlog stays in infrastructure, which renders both into the same JSON) — keeps the layer rule — cost if wrong: none found; the field names are checked by tests.
+
+Final review (fresh reviewer, f8ab165..HEAD): 1 Critical, 4 Important, 7 Minor.
+- Final: fixed (Critical) a failed submission left its file, so a later replay could put old text back over a newer run — test_a_request_the_database_refused_leaves_no_file_to_replay RED→GREEN; the route deletes the file when the submission raises, so only a process that stopped keeps one.
+- Final: fixed (Important) one bad file stopped all replay on every start — test_a_file_that_fails_is_moved_aside_and_the_others_still_replay and test_an_outage_stops_the_replay_and_leaves_the_files RED→GREEN; only outages (database, disk) stop the replay.
+- Final: fixed (Important) pending() removed another process's temp file mid-write — test_a_temp_file_still_being_written_is_left_alone RED→GREEN; only temp files older than 60 s are removed.
+- Final: Ruling: a replayed `force: true` file still forces — after the fix above a file exists only when the process stopped before committing, so the force was never applied — cost if wrong: one extra rerun.
+- Final: Ruling: one API replica owns the request folder (Compose runs one); concurrent replay by several replicas is documented, not locked — cost if wrong: with replicas, a file could be submitted twice (a forced or changed request reruns twice).
+- Final: minor (deferred): "job failed" is logged just before its transaction commits.
+- Final: minor (deferred): API and orchestrator do not log "settings invalid" as JSON (only the worker does).
+- Final: minor (deferred): "llm retries used up" also fires for a non-retryable error after one call.
+- Final: minor (deferred): during an outage "database unavailable" is critical once per poll and per request (floods criticals.csv).
+- Final: minor (deferred): chmod on every write could turn a foreign-owned volume into 503s.

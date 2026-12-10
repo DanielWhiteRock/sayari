@@ -54,9 +54,15 @@ def process(body: ProcessRequest, uow: Uow, request: Request) -> ProcessResponse
         log.critical("request file not written", extra=error_fields(error))
         raise RequestNotSaved from error
     origin = RequestOrigin(request_id=request_id, file_name=file_name, source=RequestSource.API)
-    result = SubmitDocument(uow, SystemClock()).execute(
-        body.document_id, body.text, body.force, origin
-    )
+    try:
+        result = SubmitDocument(uow, SystemClock()).execute(
+            body.document_id, body.text, body.force, origin
+        )
+    except Exception:
+        # The client gets this error and may send newer text; replaying this file on the
+        # next start could then undo that. Only a process that stopped keeps its file.
+        request.app.state.request_files.delete(file_name)
+        raise
     run = result.run
     log.info(
         "request accepted",

@@ -74,3 +74,15 @@ def test_the_accepted_request_is_logged_with_ids_and_no_text(
     assert fields["run_id"] == posted["run_id"] and fields["action"] == "create"
     assert fields["document_id"] == "doc-1" and "request_id" in fields
     assert TEXT not in caplog.text
+
+
+def test_a_request_the_database_refused_leaves_no_file_to_replay(
+    settings: Settings, caplog: pytest.LogCaptureFixture
+) -> None:
+    """The client saw the error and may send newer text; replaying this one later would undo it."""
+    dead = "postgresql+psycopg://nobody:pw@127.0.0.1:1/none?connect_timeout=1"
+    app = create_app(settings.model_copy(update={"database_url": dead}))
+    with TestClient(app, raise_server_exceptions=False) as client:
+        response = client.post("/process", json={"document_id": "doc-1", "text": "Old text."})
+    assert response.status_code == 503
+    assert list(settings.requests_dir.glob("*.json")) == []

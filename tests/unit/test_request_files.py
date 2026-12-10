@@ -1,7 +1,9 @@
 """Request files: a private copy of each request body, written so that it is whole or absent."""
 
 import json
+import os
 import stat
+import time
 from pathlib import Path
 from uuid import uuid4
 
@@ -32,12 +34,23 @@ def test_the_folder_and_files_are_private(tmp_path: Path) -> None:
     assert mode(tmp_path / "requests" / name) == 0o600
 
 
-def test_a_half_written_temp_file_is_not_pending_and_is_removed(tmp_path: Path) -> None:
+def test_an_old_half_written_temp_file_is_not_pending_and_is_removed(tmp_path: Path) -> None:
     store = RequestFileStore(tmp_path)
-    (tmp_path / f"{uuid4()}.json.tmp").write_text('{"document_id": "doc-')
+    old = tmp_path / f"{uuid4()}.json.tmp"
+    old.write_text('{"document_id": "doc-')
+    os.utime(old, (time.time() - 3600, time.time() - 3600))
     kept = store.write(uuid4(), BODY)
     assert store.pending() == [kept]
-    assert not list(tmp_path.glob("*.tmp"))
+    assert not old.exists()
+
+
+def test_a_temp_file_still_being_written_is_left_alone(tmp_path: Path) -> None:
+    """Another API process may be between its write and its rename."""
+    store = RequestFileStore(tmp_path)
+    fresh = tmp_path / f"{uuid4()}.json.tmp"
+    fresh.write_text('{"document_id": "doc-')
+    assert store.pending() == []
+    assert fresh.exists()
 
 
 def test_pending_lists_only_request_files_oldest_first(tmp_path: Path) -> None:

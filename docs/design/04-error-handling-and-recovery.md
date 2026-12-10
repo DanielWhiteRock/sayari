@@ -123,11 +123,16 @@ replay, run). So a file with no row is a request the process stopped between the
 
 | Case | What happens |
 |---|---|
+| The submission fails with an error the client sees (database down, data refused) | The file is deleted: the client may send newer text, and replaying the old one later would undo it |
 | The file cannot be written (disk full, permissions) | 503 `request_not_saved`, nothing stored, critical `request file not written` |
 | The API stops after the file, before the commit | On the next start the lifespan replays it: same validation, `source = replay` |
 | The file was already recorded | Left alone; replaying twice gives one request and one run (the request id is the key, submission is idempotent) |
 | The file is not a valid request (truncated, bad id, blank text, bad name) | Moved to `rejected/`, critical `request replay rejected` |
+| One file fails for another reason | Moved to `rejected/` (critical); the other files still replay |
 | The database is down at start | Critical `request replay failed`; the API still starts and the files wait for the next start |
+
+Replay assumes one API process owns the folder (Compose runs one). With several, two
+could replay the same file at once; that would need an advisory lock around replay.
 
 Files of finished runs are deleted by `DELETE /admin/request-files?status=completed`
 (also `failed`, `superseded`); a run in progress always keeps its file. The file is a

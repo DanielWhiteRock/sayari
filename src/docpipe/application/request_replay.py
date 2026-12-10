@@ -44,11 +44,21 @@ def request_id_of(name: str) -> UUID | None:
 
 
 class ReplayRequests:
-    def __init__(self, uow: UnitOfWork, files: RequestFiles, clock: Clock, parse: Parse) -> None:
+    def __init__(
+        self,
+        uow: UnitOfWork,
+        files: RequestFiles,
+        clock: Clock,
+        parse: Parse,
+        fatal: tuple[type[Exception], ...] = (),
+    ) -> None:
+        """`fatal` errors (the database is down) stop the replay and leave every file in place;
+        any other error is about one file, which moves aside so the rest still replay."""
         self._uow = uow
         self._files = files
         self._clock = clock
         self._parse = parse
+        self._fatal = fatal
 
     def execute(self) -> ReplayReport:
         """Submit every file that has no record. A file that is not a valid request moves aside."""
@@ -60,13 +70,21 @@ class ReplayRequests:
         for name, request_id in ids.items():
             if request_id in known:
                 continue
-            body = self._body(name) if request_id is not None else None
-            if request_id is None or body is None:
+            try:
+                body = self._body(name) if request_id is not None else None
+                if request_id is None or body is None:
+                    raise ValueError("not a valid request")
+                self._submit(request_id, name, body)
+            except self._fatal:
+                raise
+            except Exception as error:  # one bad file must not block the others
                 self._files.reject(name)
-                log.critical("request replay rejected", extra={"file_name": name})
+                log.critical(
+                    "request replay rejected",
+                    extra={"file_name": name, "error_type": type(error).__name__},
+                )
                 rejected += 1
                 continue
-            self._submit(request_id, name, body)
             replayed += 1
         log.info("request replay finished", extra={"replayed": replayed, "rejected": rejected})
         return ReplayReport(replayed=replayed, rejected=rejected)

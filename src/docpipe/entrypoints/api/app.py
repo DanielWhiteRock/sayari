@@ -8,7 +8,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import InterfaceError, OperationalError
 
 from docpipe.application.request_replay import ReplayBody, ReplayRequests
 from docpipe.entrypoints.api import (
@@ -31,6 +31,8 @@ from docpipe.infrastructure.settings import Settings
 from docpipe.infrastructure.system import SystemClock
 
 log = logging.getLogger(__name__)
+# Errors that say nothing about the file: stop replaying, keep every file for the next start.
+OUTAGES = (OperationalError, InterfaceError, OSError)
 
 
 def parse_request(raw: bytes) -> ReplayBody:
@@ -45,10 +47,12 @@ async def replay_on_startup(app: FastAPI) -> AsyncIterator[None]:
 
     With the database down the API still starts; the files wait for the next start.
     """
-    replay = ReplayRequests(app.state.uow, app.state.request_files, SystemClock(), parse_request)
+    replay = ReplayRequests(
+        app.state.uow, app.state.request_files, SystemClock(), parse_request, OUTAGES
+    )
     try:
         replay.execute()
-    except (SQLAlchemyError, OSError) as error:
+    except OUTAGES as error:
         log.critical("request replay failed", extra=error_fields(error))
     yield
 

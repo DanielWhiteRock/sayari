@@ -5,15 +5,19 @@ final name is always complete. A temporary file left by a crash is removed. The 
 holds document text: it is readable by the owner only and never part of the logs.
 """
 
+import contextlib
 import json
 import os
 import re
+import time
 from collections.abc import Mapping
 from pathlib import Path
 from uuid import UUID
 
 NAME = re.compile(r"^[A-Za-z0-9_-]+\.json$")
 TEMP_SUFFIX = ".tmp"
+# A temp file younger than this may belong to a request another process is still writing.
+TEMP_GRACE_SECONDS = 60
 REJECTED = "rejected"
 
 
@@ -39,11 +43,14 @@ class RequestFileStore:
         return self._path(name).read_bytes()
 
     def pending(self) -> list[str]:
-        """Every complete request file, oldest first. Leftover temporary files are removed."""
+        """Every complete request file, oldest first. Old leftover temporary files are removed."""
         if not self._root.is_dir():
             return []
+        cutoff = time.time() - TEMP_GRACE_SECONDS
         for leftover in self._root.glob(f"*{TEMP_SUFFIX}"):
-            leftover.unlink(missing_ok=True)
+            with contextlib.suppress(FileNotFoundError):
+                if leftover.stat().st_mtime < cutoff:
+                    leftover.unlink(missing_ok=True)
         files = [path for path in self._root.iterdir() if path.is_file() and NAME.match(path.name)]
         files.sort(key=lambda path: (path.stat().st_mtime_ns, path.name))
         return [path.name for path in files]
