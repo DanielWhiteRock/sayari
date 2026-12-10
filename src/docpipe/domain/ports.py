@@ -1,7 +1,9 @@
 """Ports: what the application needs from the outside world."""
 
+from collections.abc import Mapping
 from datetime import datetime
 from typing import Protocol
+from uuid import UUID
 
 from docpipe.domain.base import Frozen
 from docpipe.domain.entities import (
@@ -30,6 +32,16 @@ class ContextBuilder(Protocol):
     def build(
         self, source_text: str, char_start: int, char_end: int, scope: ContextScope
     ) -> str: ...
+
+
+class RequestFiles(Protocol):
+    """Where a copy of each request body is kept until its run is processed."""
+
+    def write(self, request_id: UUID, body: Mapping[str, object]) -> str: ...
+    def read(self, name: str) -> bytes: ...
+    def pending(self) -> list[str]: ...
+    def delete(self, name: str) -> None: ...
+    def reject(self, name: str) -> None: ...
 
 
 class Clock(Protocol):
