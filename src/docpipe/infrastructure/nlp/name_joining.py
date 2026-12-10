@@ -10,6 +10,7 @@ from docpipe.domain.enums import NlpConfidence
 from docpipe.infrastructure.nlp.band_merge import Banded, RawSpan
 
 LOW = NlpConfidence.LOW
+CANDIDATE = "MISC"  # a capitalised phrase no model recognised
 # Kinds of name that carry a number: a mission, a model, a product ("Apollo 11", "Boeing 747").
 NUMBERED = frozenset({"MISC", "ORG", "PRODUCT", "EVENT", "WORK_OF_ART", "FAC", "LAW"})
 SHORT_NUMBER = re.compile(r"\d{1,3}[A-Za-z]?")
@@ -90,7 +91,11 @@ def join_names(text: str, spans: Sequence[Banded]) -> list[Banded]:
 
 def _joined(text: str, first: Banded, second: Banded) -> Banded | None:
     (a, a_band), (b, b_band) = first, second
-    if a_band is not LOW or b_band is not LOW or text[a.end : b.start] != " ":
+    if a_band is not LOW or b_band is not LOW:
+        return None
+    if text[a.end : b.start] == " of the " and a.label == b.label == CANDIDATE:
+        return RawSpan(start=a.start, end=b.end, label=CANDIDATE), LOW  # "Congress of the People"
+    if text[a.end : b.start] != " ":
         return None
     if _is_numbered_name(text, a, b):
         return RawSpan(start=a.start, end=b.end, label=a.label), LOW

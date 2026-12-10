@@ -20,6 +20,7 @@ A_NUMBER = re.compile(
 POSSESSIVE = re.compile(r"['’]s$")  # noqa: RUF001
 APPROXIMATOR = re.compile(
     r"^(?:more than|less than|fewer than|at least|at most|up to|as many as|as much as|"
+    r"no later than|not later than|no earlier than|as of|as early as|as late as|prior to|"
     r"over|under|about|around|roughly|nearly|almost|approximately|some|early|late|mid|"
     r"age|aged|ages)\s+",
     re.IGNORECASE,
@@ -40,8 +41,10 @@ FOOTNOTE = re.compile(r"[.,;:]?\[\w{0,4}\]?$|\s+&(?:amp;?)?$")  # or a dangling 
 PLACES = frozenset({"GPE", "LOC", "FAC"})
 # Not "Washington, D.C.": an abbreviation after the comma belongs to the name.
 PLACE_PAIR = re.compile(r"^([A-Z][^,]*), ([A-Z](?![.A-Z])[^,]*)$")
-NAME_OF_YEAR = re.compile(r"^(.+\S) (?:of|in) (\d{4})$")
+NAME_OF_YEAR = re.compile(r"^(.+\S) (?:of|in) (?:the )?(\d{4}s?)$")
 LABELLED_NUMBER = re.compile(r"^([A-Za-z]+)\.? (\d[\d-]*)$")
+QUOTES = "'\"\u2018\u2019\u201c\u201d"
+CLOSING_QUOTE = re.compile(rf"[{QUOTES}](?:\s|$)")
 TRAILING_ROLE = re.compile(r"\s+(?:MPs?|CEO|CFO|CTO|MEPs?)$")
 ABBREVIATIONS = frozenset(
     {
@@ -67,6 +70,13 @@ LEAD = "last|next|this|previous|following|past|coming"
 # "last year", "the past few months"; a bare plural ("past months") names no period.
 RELATIVE = rf"(?:{LEAD})\s+(?:(?:{PERIOD})\b|(?:few|several|couple of)\s+(?:{PERIOD})s)"
 NAMES_A_DATE = re.compile(rf"\d|\b(?:{NUMBER_WORDS}|{CALENDAR_WORDS}|{RELATIVE})\b", re.IGNORECASE)
+CAPITALISED = re.compile(r"\b[A-Z][a-z]+\b")
+DATE_WORDS = frozenset(
+    f"{CALENDAR_WORDS}|{PERIOD}|the|early|late|mid|new|eve|christmas|easter|thanksgiving|"
+    "ramadan|passover|hanukkah|diwali|halloween|bc|ad|bce|ce|circa|around|about|since|until|"
+    "from|between|in|on|by|of|to|and|or".split("|")
+)
+LEAD_WORDS = re.compile(r"^(?:[a-z]+\s+)+(?=[$\u20ac\u00a3]?\d)")
 NAMED = frozenset({"PERSON", "ORG", "GPE", "LOC", "FAC", "NORP", "EVENT", "PRODUCT", "LAW"})
 # Lower-case words that belong to a name ("de Gaulle", "van der Waals", "Bank of England").
 PARTICLES = frozenset(
@@ -76,8 +86,8 @@ PARTICLES = frozenset(
 CLOCK = r"\d{1,2}(?::\d{2}\s*(?:[ap]\.?m\.?)?|\s*[ap]\.?m\.?)"  # needs a colon or am/pm
 TIME_RANGE = re.compile(rf"^({CLOCK})\s+(?:to|until|and)\s+({CLOCK}(?:\s.*)?)$", re.IGNORECASE)
 WEB_ADDRESS = re.compile(r"^(?:https?://\S+|www\.\S+|\S+\.[a-z]{2,}/\S*|\S+@\S+\.\S+)$", re.I)
-# A line break, a spaced dash, or a dash typed as two or three hyphens.
-SEPARATOR = re.compile(r"\s*\n\s*|\s+[\u2014\u2013]\s+|\s*-{2,3}\s*")
+# A line break, a spaced dash, a dash typed as two or three hyphens, or a back quote.
+SEPARATOR = re.compile(r"\s*\n\s*|\s+[\u2014\u2013]\s+|\s*-{2,3}\s*|`")
 NUMBER_WORD = re.compile(
     r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|\w+ty|"
     r"hundreds?|thousands?|millions?|billions?|trillions?|dozens?|half|zero|once|twice)\b",
@@ -203,6 +213,27 @@ def _without_label_word(text: str, span: RawSpan) -> RawSpan:
     return RawSpan(start=span.start + found.start(2), end=span.end, label="CARDINAL")
 
 
+def _from_the_number(text: str, span: RawSpan) -> RawSpan:
+    """ "record 1.5 billion" starts at the number; "twenty units" is left alone."""
+    found = LEAD_WORDS.match(text[span.start : span.end])
+    if not found or span.label not in NUMERIC - {"DATE", "TIME"}:
+        return span
+    if NUMBER_WORD.search(found.group()):
+        return span
+    return RawSpan(start=span.start + found.end(), end=span.end, label=span.label)
+
+
+def _without_quotes(text: str, span: RawSpan) -> RawSpan:
+    """A number or date without the quotation marks around it, or anything after them."""
+    if span.label not in NUMERIC:
+        return span
+    value = text[span.start : span.end]
+    start = span.start + len(value) - len(value.lstrip(QUOTES))
+    closing = CLOSING_QUOTE.search(text, start, span.end)
+    end = closing.start() if closing else span.end
+    return span if end <= start else RawSpan(start=start, end=end, label=span.label)
+
+
 def _split_places(text: str, span: RawSpan) -> list[RawSpan]:
     """ "Henoko Bay, Nago" is a place and the town it lies in: two places."""
     found = PLACE_PAIR.match(text[span.start : span.end]) if span.label in PLACES else None
@@ -266,6 +297,10 @@ def _is_real(text: str, span: RawSpan) -> bool:
         return False
     if span.label == "CARDINAL" and not NUMBER_WORD.search(value):
         return False
+    if span.label == "DATE" and any(char.isdigit() for char in value):
+        words = {word.lower() for word in CAPITALISED.findall(value)}
+        if words - DATE_WORDS:
+            return False  # "16, England 2-1": a name inside means the model misread it
     return span.label != "DATE" or NAMES_A_DATE.search(value) is not None
 
 
@@ -279,8 +314,9 @@ def clean_spans(text: str, spans: Sequence[RawSpan]) -> list[RawSpan]:
             for part in _split_at_open_parenthesis(text, dashed)
         ]
         for piece in pieces:
-            bare = _without_footnote(text, piece)
-            trimmed = _without_label_word(text, _without_lead_noun(text, _trim(text, bare)))
+            bare = _without_quotes(text, _without_footnote(text, piece))
+            named = _without_lead_noun(text, _trim(text, bare))
+            trimmed = _from_the_number(text, _without_label_word(text, named))
             if trimmed.end > trimmed.start:
                 parts = [
                     part

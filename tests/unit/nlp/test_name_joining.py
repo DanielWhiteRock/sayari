@@ -51,3 +51,19 @@ def test_a_name_broken_after_of_is_one_name() -> None:
     assert texts(text, join_names(text, found)) == [
         ("City of Moreton Bay Council", "ORG"), ("Bank of the Northern Rivers", "LOC"),
     ]  # fmt: skip  # the label is only a hint: the classifier decides
+
+
+def test_a_year_before_an_event_stays_a_date() -> None:
+    text = "The 1889 World's Fair opened."  # the golden set annotates the year on its own
+    found = spans(text, ("1889", "DATE"), ("World's Fair", "EVENT"))
+    assert join_names(text, found) == found
+
+
+def test_two_unknown_names_around_of_the_are_one_name() -> None:
+    text = "The Congress of the People met the Mayor of the City and London of the Tories."
+    found = spans(
+        text, ("Congress", "MISC"), ("People", "MISC"), ("London", "GPE"), ("Tories", "MISC")
+    )
+    assert texts(text, join_names(text, found)) == [
+        ("Congress of the People", "MISC"), ("London", "GPE"), ("Tories", "MISC"),
+    ]  # fmt: skip

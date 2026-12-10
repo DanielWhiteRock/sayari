@@ -34,6 +34,8 @@ MAX_HEADING_WORDS = 8
 # inside an English text such a word is a name given in its original spelling.
 FOREIGN = r"[\u0590-\u06ff\u0900-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]"
 OTHER_SCRIPT = re.compile(rf"{FOREIGN}{{2,}}(?: {FOREIGN}{{2,}})*")  # one name, all its words
+# A headline directly above "By <Name>" is the title of the work that follows.
+BYLINED_TITLE = re.compile(r"^([^\n]{5,150}[^\n.:;,\s])[ \t]*\n+By [A-Z]", re.MULTILINE)
 CODE = re.compile(r"`[^`\n]+`")  # anything in back quotes is code, not prose
 SERIAL = re.compile(r"[A-HJ-Z]|[IVX]{2,4}")  # "Type A", "World War II": only after a name word
 CODE_NAME = re.compile(r"`([A-Za-z][\w.-]*)`")  # a name in back quotes: a tool, a library
@@ -204,4 +206,8 @@ def add_proper_nouns(text: str, spans: Sequence[Banded]) -> list[Banded]:
         candidate = RawSpan(start=low, end=high, label=CANDIDATE_LABEL)
         if not any(candidate.overlaps(kept) for kept, _ in result):
             result.append((candidate, LOW))
+    for headline in BYLINED_TITLE.finditer(text):
+        title = RawSpan(start=headline.start(1), end=headline.end(1), label="WORK_OF_ART")
+        result = [item for item in result if not (title.overlaps(item[0]) and item[1] is LOW)]
+        result.append((title, LOW))
     return sorted(result, key=lambda item: item[0].start)

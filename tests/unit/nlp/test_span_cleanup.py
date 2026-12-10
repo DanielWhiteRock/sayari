@@ -28,7 +28,9 @@ def cleaned(text: str, label: str, whole: str | None = None) -> list[tuple[str, 
         ("roughly 7,500", "CARDINAL", "7,500"),
         ("at least $5 million", "MONEY", "$5 million"),
         ("nearly 40%", "PERCENT", "40%"),
-        ("early April 1917", "DATE", "April 1917"),
+        ("early April 1917", "DATE", "April 1917"),  # as the golden set annotates it
+        ("about 1900", "DATE", "1900"),
+        ("late 40%", "PERCENT", "40%"),
         ("about 3 km", "QUANTITY", "3 km"),
         ("Thereza Ltd", "ORG", "Thereza Ltd"),
         ("Anna", "PERSON", "Anna"),
@@ -268,3 +270,38 @@ def test_a_label_word_with_a_number_is_only_the_number() -> None:
     assert cleaned("Invoice 48213", "ORG", whole) == [("48213", "CARDINAL")]
     assert cleaned("Section 5", "LAW", whole) == [("Section 5", "LAW")]
     assert cleaned("Boeing 747", "PRODUCT", whole) == [("Boeing 747", "PRODUCT")]
+
+
+def test_a_span_never_crosses_a_back_quote() -> None:
+    whole = "This document and :pep:`257` were adapted."
+    assert cleaned("pep:`257", "CARDINAL", whole) == [("257", "CARDINAL")]
+
+
+def test_a_number_starts_at_the_number() -> None:
+    whole = "With a record 1.5 billion people and roughly twenty units and a hundred more."
+    assert cleaned("record 1.5 billion", "QUANTITY", whole) == [("1.5 billion", "QUANTITY")]
+    assert cleaned("twenty units", "QUANTITY", whole) == [("twenty units", "QUANTITY")]
+
+
+def test_a_date_holding_a_name_is_not_a_date() -> None:
+    whole = "They won in the round of 16, England 2-1 in March 2022 and on Friday 3 June."
+    assert cleaned("16, England 2-1", "DATE", whole) == []
+    assert cleaned("March 2022", "DATE", whole) == [("March 2022", "DATE")]
+    assert cleaned("Friday 3 June", "DATE", whole) == [("Friday 3 June", "DATE")]
+
+
+def test_a_name_followed_by_its_decade_is_a_name_and_a_date() -> None:
+    whole = "The worst since the Great Depression of the 1930s."
+    assert cleaned("Great Depression of the 1930s", "EVENT", whole) == [
+        ("Great Depression", "EVENT"), ("1930s", "DATE"),
+    ]  # fmt: skip
+
+
+def test_deadline_words_and_quotes_are_not_part_of_a_number_or_date() -> None:
+    whole = "Received no later than Friday, January 12; '9 out of 10' of the best; Rock 'n' Roll."
+    assert cleaned("no later than Friday, January 12", "DATE", whole) == [
+        ("Friday, January 12", "DATE")
+    ]
+    assert cleaned("'9", "CARDINAL", whole) == [("9", "CARDINAL")]
+    assert cleaned("10' of the", "CARDINAL", whole) == [("10", "CARDINAL")]
+    assert cleaned("Rock 'n' Roll", "WORK_OF_ART", whole) == [("Rock 'n' Roll", "WORK_OF_ART")]

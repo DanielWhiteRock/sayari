@@ -30,6 +30,8 @@ def texts(text: str, items: list[Banded]) -> list[tuple[str, str]]:
         (f"A minimum of {MINUS}19 °C in winter.", f"{MINUS}19", f"{MINUS}19 °C"),
         ("A maximum of 57°F in summer.", "57", "57°F"),
         ("It weighs 12 lb in total.", "12", "12 lb"),
+        ("At an altitude of 1,795 m (5,889 ft) above the sea.", "1,795", "1,795 m"),
+        ("It weighs 40 kg now.", "40", "40 kg"),
     ],
 )
 def test_a_number_takes_the_unit_that_follows_it(text: str, number: str, expected: str) -> None:
@@ -39,7 +41,7 @@ def test_a_number_takes_the_unit_that_follows_it(text: str, number: str, expecte
 
 
 def test_a_number_without_a_unit_and_a_date_are_left_alone() -> None:
-    text = "In 1996 some 14 Californians met; 3 minutes later 5 square miles burned."
+    text = "In 1996 some 14 Californians met; 3 minutes later 5 square miles burned 9 km."
     found = spans(text, ("1996", "DATE"), ("14", "CARDINAL"), ("3", "CARDINAL"))
     assert with_units(text, found) == found
 

@@ -13,7 +13,7 @@ NUMBER_LABELS = frozenset({"CARDINAL", "QUANTITY"})
 RANGE_LABELS = frozenset({"CARDINAL", "QUANTITY", "PERCENT", "MONEY", "DATE"})
 HYPHEN_RANGE_LABELS = frozenset({"QUANTITY", "PERCENT", "MONEY"})  # "555-1234" is no range
 UNIT = re.compile(
-    r"\s?(?:(?:sq|cu)\.?\s(?:mi|km|ft|yd|in|m)|°\s?[CF]|lbs?|oz|mi|ft|cm|mm"
+    r"\s?(?:(?:sq|cu)\.?\s(?:mi|km|ft|yd|in|m)|°\s?[CF]|lbs?|oz|mi|ft|cm|mm|km|kg|ml|m"
     r"|km[23²³]|m[23²³])(?![A-Za-z])"
 )
 RANGE = re.compile(

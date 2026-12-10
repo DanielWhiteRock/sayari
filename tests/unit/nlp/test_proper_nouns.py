@@ -133,3 +133,15 @@ def test_a_name_in_a_script_without_capitals_is_a_candidate() -> None:
     assert found(text, "Kyoto", "Toyota", "Tel Aviv") == [
         "京都", "トヨタ自動車", "תל אביב",
     ]  # fmt: skip
+
+
+def test_a_headline_above_a_byline_is_a_title() -> None:
+    text = "Language Models are Few-Shot Learners\n\nBy Tom Brown and others\n\nRecent work shows."
+    partial: list[Banded] = [
+        (RawSpan(start=0, end=15, label="ORG"), LOW),
+        (RawSpan(start=text.index("Tom"), end=text.index("Tom") + 9, label="PERSON"), LOW),
+    ]
+    result = add_proper_nouns(text, partial)
+    assert [(text[s.start : s.end], s.label) for s, _ in result] == [
+        ("Language Models are Few-Shot Learners", "WORK_OF_ART"), ("Tom Brown", "PERSON"),
+    ]  # fmt: skip

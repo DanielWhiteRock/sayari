@@ -1041,6 +1041,51 @@
         "nlp_entity_type": "ORG",
         "classification": "COMPANY"
       }
+    },
+    {
+      "dataset": "default",
+      "target_stage": "extraction",
+      "text": "Current IT systems fail often, the Acme Systems report says.",
+      "expected": {
+        "entities": [
+          {
+            "text": "Acme Systems",
+            "type": "ORG",
+            "char_start": 35,
+            "char_end": 47
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "default",
+      "target_stage": "classification",
+      "text": "Brazil beat Germany 2-0 in the final and then lost to Chile.",
+      "expected": {
+        "token": "Germany",
+        "nlp_entity_type": "GPE",
+        "classification": "GPE"
+      }
+    },
+    {
+      "dataset": "default",
+      "target_stage": "classification",
+      "text": "Chile lost 3-1 after extra time.",
+      "expected": {
+        "token": "Chile",
+        "nlp_entity_type": "GPE",
+        "classification": "GPE"
+      }
+    },
+    {
+      "dataset": "default",
+      "target_stage": "classification",
+      "text": "The sensors publish their readings over MQTT every minute.",
+      "expected": {
+        "token": "MQTT",
+        "nlp_entity_type": "MISC",
+        "classification": "PRODUCT"
+      }
     }
   ]
 }

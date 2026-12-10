@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "patterns": [
     {
       "label": "ADDRESS",
@@ -131,14 +131,7 @@
               "corporation",
               "incorporated",
               "limited",
-              "holdings",
-              "group",
-              "partners",
-              "bank",
-              "labs",
-              "systems",
-              "technologies",
-              "industries"
+              "holdings"
             ]
           }
         }
@@ -169,14 +162,7 @@
               "corporation",
               "incorporated",
               "limited",
-              "holdings",
-              "group",
-              "partners",
-              "bank",
-              "labs",
-              "systems",
-              "technologies",
-              "industries"
+              "holdings"
             ]
           }
         }
@@ -987,6 +973,54 @@
               "BST",
               "IST",
               "JST"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "ORG",
+      "confidence": "high",
+      "pattern": [
+        {
+          "IS_TITLE": true,
+          "OP": "+"
+        },
+        {
+          "TEXT": {
+            "IN": [
+              "Group",
+              "Partners",
+              "Bank",
+              "Labs",
+              "Systems",
+              "Technologies",
+              "Industries"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "ORG",
+      "confidence": "high",
+      "pattern": [
+        {
+          "IS_UPPER": true,
+          "LENGTH": {
+            ">=": 2
+          }
+        },
+        {
+          "TEXT": {
+            "IN": [
+              "Group",
+              "Partners",
+              "Bank",
+              "Labs",
+              "Systems",
+              "Technologies",
+              "Industries"
             ]
           }
         }
