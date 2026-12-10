@@ -11,6 +11,8 @@ htmlcov/
 .import_linter_cache/
 eval_reports/*
 !eval_reports/baseline.json
+# Curated real-model reports cited by the README.
+!eval_reports/*-claude-cli.json
 conversation.txt
 .DS_Store
 .playwright-mcp/

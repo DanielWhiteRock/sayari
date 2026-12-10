@@ -1,0 +1,836 @@
+{
+  "id": "4a726785-9892-4dc2-9b2e-ee3521af7e9b",
+  "created_at": "2026-12-09T23:20:06.986560Z",
+  "kind": "prompt",
+  "version": "classify_v1:3",
+  "provider": "claude_cli",
+  "dataset": "default",
+  "versions": {
+    "ruleset": 4,
+    "ladder": 1,
+    "prompts": {
+      "classify_v1": 3
+    }
+  },
+  "golden_size": 500,
+  "golden_fingerprint": "e7701fae2ff1e029c07f20a1fde63fabfef777a81b38024bfb2746526e6e6aeb",
+  "scores": [
+    {
+      "name": "classification_accuracy",
+      "value": 0.9870967741935484,
+      "threshold": 0.85,
+      "passed": true,
+      "details": {
+        "cases": 465,
+        "per_category": {
+          "GPE": {
+            "precision": 1.0,
+            "recall": 0.9634146341463414
+          },
+          "PERSON": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "COMPANY": {
+            "precision": 0.9901960784313726,
+            "recall": 0.9901960784313726
+          },
+          "NORP": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "DATE": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "MONEY": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "CARDINAL": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "ORDINAL": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "ADDRESS": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "WORK_OF_ART": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "PERCENT": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "TIME": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "EVENT": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334
+          },
+          "QUANTITY": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "FAC": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "PRODUCT": {
+            "precision": 0.5,
+            "recall": 1.0
+          },
+          "LAW": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "LANGUAGE": {
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "LOC": {
+            "precision": 0.4,
+            "recall": 1.0
+          },
+          "NOT_ENTITY": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0
+          },
+          "UNKNOWN": {
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "confusion": {
+          "GPE": {
+            "GPE": 79,
+            "LOC": 3
+          },
+          "PERSON": {
+            "PERSON": 92
+          },
+          "COMPANY": {
+            "COMPANY": 101,
+            "PRODUCT": 1
+          },
+          "NORP": {
+            "NORP": 27
+          },
+          "DATE": {
+            "DATE": 75
+          },
+          "MONEY": {
+            "MONEY": 35
+          },
+          "CARDINAL": {
+            "CARDINAL": 14
+          },
+          "ORDINAL": {
+            "ORDINAL": 6
+          },
+          "ADDRESS": {
+            "ADDRESS": 3
+          },
+          "WORK_OF_ART": {
+            "WORK_OF_ART": 2
+          },
+          "PERCENT": {
+            "PERCENT": 2
+          },
+          "TIME": {
+            "TIME": 1
+          },
+          "EVENT": {
+            "EVENT": 5,
+            "COMPANY": 1
+          },
+          "QUANTITY": {
+            "QUANTITY": 3
+          },
+          "FAC": {
+            "FAC": 3
+          },
+          "PRODUCT": {
+            "PRODUCT": 1
+          },
+          "LAW": {
+            "LAW": 1
+          },
+          "LANGUAGE": {
+            "LANGUAGE": 1
+          },
+          "LOC": {
+            "LOC": 2
+          },
+          "NOT_ENTITY": {
+            "NOT_ENTITY": 6
+          },
+          "UNKNOWN": {
+            "NOT_ENTITY": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "operations",
+      "value": 1.0,
+      "threshold": null,
+      "passed": true,
+      "details": {
+        "resolved_at_tier": {
+          "1": 0.9763440860215054,
+          "2": 0.015053763440860216,
+          "3": 0.008602150537634409
+        },
+        "llm_calls": 27,
+        "valid_output_rate": 1.0,
+        "input_tokens": 174764,
+        "output_tokens": 59479,
+        "mean_latency_ms": 8777
+      }
+    },
+    {
+      "name": "judge_pass_rate",
+      "value": 0.95,
+      "threshold": 0.8,
+      "passed": true,
+      "details": {
+        "verdicts": 60,
+        "agreement_with_golden": 0.95
+      }
+    }
+  ],
+  "judge_agreement": 0.95,
+  "judge_counted": true,
+  "judge_verdicts": [
+    {
+      "case_id": "002f6bf0-4a2c-5015-865e-38b7123cac17",
+      "token": "Toronto",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 4,
+      "rationale": "GPE is the right category: in \"could create jobs in Toronto,\" Toronto is the city, a geopolitical location. The reasoning cites that phrase accurately, but it says Toronto is a city because jobs will be created there, which doesn't follow. Toronto is a city in its own right."
+    },
+    {
+      "case_id": "00db919b-2406-5ab7-a705-b4a40e25ab96",
+      "token": "Anna Kowalski",
+      "expected": "PERSON",
+      "predicted": "PERSON",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context names Anna Kowalski as the person given an action item to review an invoice, so PERSON is the right category. The reasoning is based on evidence that actually appears in the text."
+    },
+    {
+      "case_id": "01027ca5-3a65-58d0-a2b5-4752f4c0881f",
+      "token": "Jaffa",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context calls Jaffa \"the ancient port city of Jaffa (Yafo in Hebrew)\" and says it was part of the Mutasarrifate of Jerusalem, so it is a city and GPE is the right category. The reasoning quotes this evidence correctly and rightly rejects the PERSON tag."
+    },
+    {
+      "case_id": "01087e05-00cc-5704-aacd-a3cceb47d352",
+      "token": "Verdant Farms",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 4,
+      "rationale": "COMPANY is correct: the context says Isabel Moreno is Vice President at Verdant Farms, and \"Farms\" in the name points to a commercial business. The reasoning is accurate but thin, because \"is an organisation\" alone doesn't show that it's a company and not another kind of organisation."
+    },
+    {
+      "case_id": "017790aa-4e47-52d2-9f61-7cea2f09a43e",
+      "token": "Helios Energy",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 3,
+      "rationale": "COMPANY is a reasonable label: the context does say a deal was signed with Helios Energy, and the name sounds like a commercial energy business. But the reasoning only concludes that it is \"an organisation.\" It never explains why it is a company rather than another kind of organisation, such as a government agency or NGO."
+    },
+    {
+      "case_id": "024b19e1-297a-5f3b-8d54-8f2c56d057a0",
+      "token": "Helios Energy",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context says Diego Herrera is \"Chief Executive Officer of Helios Energy\" and talks about expanding its presence in Seoul. That supports reading Helios Energy as a company, so COMPANY is correct and the reasoning is backed by the text."
+    },
+    {
+      "case_id": "029fb3ca-62cd-5d5c-ab0e-15775471c53c",
+      "token": "Babylonians",
+      "expected": "NORP",
+      "predicted": "NORP",
+      "passed": true,
+      "score": 5,
+      "rationale": "\"Babylonians\" is the name of a people group. The context really does list it among the peoples that ruled Jaffa, so NORP is the correct category and the reasoning is supported."
+    },
+    {
+      "case_id": "0351666c-2cd4-5980-8782-fd1a5ed042a5",
+      "token": "Tel Aviv University",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": false,
+      "score": 2,
+      "rationale": "The context calls Tel Aviv University \"the largest university in the country,\" so it is an educational institution, not a commercial company. The reasoning gives no evidence for placing universities under COMPANY, so the category doesn't follow from the context."
+    },
+    {
+      "case_id": "03e42427-b1b9-55e4-ba84-b6e7bca4ac77",
+      "token": "October 8, 2025",
+      "expected": "DATE",
+      "predicted": "DATE",
+      "passed": true,
+      "score": 5,
+      "rationale": "\"October 8, 2025\" is a full calendar date, and it appears in the dateline (\"London, October 8, 2025 - ...\"), so DATE is the right category. The reasoning points to evidence that is actually in the context."
+    },
+    {
+      "case_id": "040ac592-b72d-5fc3-a0aa-096eeb158202",
+      "token": "2022",
+      "expected": "DATE",
+      "predicted": "DATE",
+      "passed": true,
+      "score": 5,
+      "rationale": "In this context, \"2022\" is a year that names the edition of the Global Financial Centres Index. That makes DATE the right category, and the reasoning matches the text."
+    },
+    {
+      "case_id": "041f3f3a-1481-59ef-8a2e-1193857148e3",
+      "token": "$3.8 billion",
+      "expected": "MONEY",
+      "predicted": "MONEY",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context says the partnership is \"valued at $3.8 billion\", so the token is a monetary amount. MONEY is the right category, and the reasoning accurately cites this."
+    },
+    {
+      "case_id": "044f5d9a-49ba-5aca-99ab-5464d91bb3d4",
+      "token": "Skłodowska",
+      "expected": "PERSON",
+      "predicted": "PERSON",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context shows \"Skłodowska\" as part of Marie Curie's full name and again as her maiden name in \"(née Skłodowska; ...)\", so it is a personal name. PERSON is correct, and the NLP tag of GPE (a place) was wrong."
+    },
+    {
+      "case_id": "045c9b78-ec5f-5d9c-ba8d-c2c617be8585",
+      "token": "Berlin",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 5,
+      "rationale": "GPE is the right category: Berlin is a city, and the quote names it as a place where Atlas Foods is expanding (\"expand our presence in Berlin\"). The reasoning points to that phrase, which really is in the context."
+    },
+    {
+      "case_id": "046b4e7d-83f0-5ba9-bbe3-25ffc1b43ca1",
+      "token": "$72 million",
+      "expected": "MONEY",
+      "predicted": "MONEY",
+      "passed": true,
+      "score": 5,
+      "rationale": "MONEY is the right category: \"$72 million\" is a monetary amount, and the context says the company \"would invest $72 million in new operations,\" so the reasoning matches what the text says."
+    },
+    {
+      "case_id": "047d5812-6f1b-508f-98a6-e4b134455f60",
+      "token": "Apple",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 5,
+      "rationale": "In this context \"Apple\" clearly refers to the company: it releases quarterly guidance to its shareholders, and the NLP type ORG agrees. The reasoning cites evidence that is actually in the sentence, so COMPANY follows from it."
+    },
+    {
+      "case_id": "04b97a6d-fb26-5ee4-95bb-3f86ae80c96d",
+      "token": "Sydney",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 5,
+      "rationale": "In this context, Sydney is the city where jobs could be created, so GPE is the right category. The reasoning matches what the text actually says."
+    },
+    {
+      "case_id": "05c21a1f-f8c0-522d-aa48-4ecd48114d2c",
+      "token": "Verdant Farms",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 4,
+      "rationale": "COMPANY is the right category: \"Verdant Farms\" reads as a business name (the word \"Farms\"), and it receives a contractual fee from another organization. The reasoning is thin, though. Being the payee doesn't make something an organization on its own, since a person can be paid too, and the reasoning never points to the name itself."
+    },
+    {
+      "case_id": "05d032ce-49e9-53bf-9d6d-1e7160c1c1d8",
+      "token": "Bluepeak Capital",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context names Lucas Meyer as Chief Executive Officer of Bluepeak Capital, so it is clearly a business organization. COMPANY is the right category, and the reasoning points to evidence that is actually in the text."
+    },
+    {
+      "case_id": "068568a1-1415-595b-a0d3-eebcc3180133",
+      "token": "$9.1 million",
+      "expected": "MONEY",
+      "predicted": "MONEY",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context says the partnership is \"valued at $9.1 million,\" so this is a monetary amount and MONEY is the right category. The reasoning is brief but accurate and points to evidence that is really in the text."
+    },
+    {
+      "case_id": "06cb7343-781c-580d-923d-4baf50bcaab2",
+      "token": "Ironbridge Bank",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 4,
+      "rationale": "COMPANY is the right category: the context names a chief executive for Ironbridge Bank and calls it \"the company,\" which plans to invest $1.5 billion. The reasoning is accurate but thin, because it leaves out the explicit \"the company\" reference and the investment detail that most clearly show it is a business."
+    },
+    {
+      "case_id": "075eaa5a-26ee-5922-8387-2cd1b5e138b0",
+      "token": "Boston",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 5,
+      "rationale": "In the context, Boston is named as the city where jobs could be created, so GPE is the right category. The reasoning points to that phrase, which really is in the text."
+    },
+    {
+      "case_id": "077f0c6b-4cb1-5418-8ae7-e10f91bb86be",
+      "token": "Israeli",
+      "expected": "NORP",
+      "predicted": "NORP",
+      "passed": true,
+      "score": 4,
+      "rationale": "NORP is the right category, since 'Israeli' is a nationality adjective here. One error in the reasoning: 'Israeli' modifies only 'Mediterranean coastline', not 'country'."
+    },
+    {
+      "case_id": "07ae9f62-634b-56ed-8cea-595ca034a9ce",
+      "token": "1890",
+      "expected": "DATE",
+      "predicted": "DATE",
+      "passed": true,
+      "score": 5,
+      "rationale": "In the context, \"1890\" sits in parentheses right after the neighborhood name Neve Shalom, and the list continues the same pattern with other years. That makes it a founding year, so DATE is the right category and the reasoning matches what the text says."
+    },
+    {
+      "case_id": "087d09ac-a92d-5385-9137-cef7fed9cdb7",
+      "token": "James Whitaker",
+      "expected": "PERSON",
+      "predicted": "PERSON",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context \"From: James Whitaker.\" shows a full personal name in a sender line, so PERSON is the right category. The reasoning points to evidence that is actually in the context."
+    },
+    {
+      "case_id": "0888bc90-babb-5302-9fc7-e828e33cefdd",
+      "token": "1887",
+      "expected": "DATE",
+      "predicted": "DATE",
+      "passed": true,
+      "score": 5,
+      "rationale": "In this context, \"1887\" is a year: the start of the range \"from 1887 to 1889\" in which the tower was designed and built. DATE is the correct category, and the reasoning cites evidence that is really in the sentence."
+    },
+    {
+      "case_id": "09137cdb-252a-5d72-85a4-bc9deea590c2",
+      "token": "Marcus Bell",
+      "expected": "PERSON",
+      "predicted": "PERSON",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context names Marcus Bell as \"Vice President at Meridian Health,\" so he is a person. PERSON is the right category, and the reasoning is right to reject the NLP's ORG label."
+    },
+    {
+      "case_id": "098a6e08-34ed-59c9-bf10-1b108b6c391e",
+      "token": "Redwood Insurance",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 4,
+      "rationale": "COMPANY is the right category: the context names Claire Dubois as Chief Executive Officer of Redwood Insurance, and \"Insurance\" in the name points to a commercial business. The reasoning only shows it is an organisation, not specifically a company, so it is a little weaker than it could be."
+    },
+    {
+      "case_id": "0a8dc1bc-25e4-5858-9523-d6321e91c63f",
+      "token": "$250,000",
+      "expected": "MONEY",
+      "predicted": "MONEY",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context says the company \"would invest $250,000 in new operations,\" so the token is a dollar amount and MONEY is the right category. The reasoning is short but matches the text."
+    },
+    {
+      "case_id": "0a8dce3f-4957-58c2-be4c-c24f651a6a38",
+      "token": "Pioneer Motors",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 4,
+      "rationale": "COMPANY is the right category. \"Pioneer Motors\" has a commercial name and signed a business deal with an airline. The reasoning is accurate, but it only shows that Pioneer Motors is an organisation, not that it is a company. It doesn't mention the \"Motors\" name, which points to a business."
+    },
+    {
+      "case_id": "0b11c258-54cf-5fdd-9cba-aee0993825ed",
+      "token": "$27 million",
+      "expected": "MONEY",
+      "predicted": "MONEY",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context says the partnership is \"valued at $27 million,\" so this is clearly a monetary amount. The MONEY label is correct and the reasoning matches the text."
+    },
+    {
+      "case_id": "0b52fb33-1d7d-52cf-b1cb-91b3b5c1f142",
+      "token": "4 July 1934",
+      "expected": "DATE",
+      "predicted": "DATE",
+      "passed": true,
+      "score": 5,
+      "rationale": "\"4 July 1934\" is a complete calendar date. In the context it's the second date in the birth–death range \"(7 November 1867 – 4 July 1934)\", so it is Marie Curie's death date, and DATE is the right category."
+    },
+    {
+      "case_id": "0b962575-b3b4-5074-9cd0-f1477b0b93ba",
+      "token": "Manager",
+      "expected": "NOT_ENTITY",
+      "predicted": "NOT_ENTITY",
+      "passed": true,
+      "score": 5,
+      "rationale": "In this context, \"Manager\" is a generic job title that comes after \"promoted to,\" so it doesn't name a specific entity. NOT_ENTITY is the right category, and the reasoning points to evidence that's actually in the sentence."
+    },
+    {
+      "case_id": "0bcbf70e-b9bd-5ce3-adad-f8519e5c793e",
+      "token": "$250,000",
+      "expected": "MONEY",
+      "predicted": "MONEY",
+      "passed": true,
+      "score": 5,
+      "rationale": "MONEY is the right category: the context says \"$250,000\" is a fee Meridian Health has to pay Verdant Farms. The reasoning matches what the text actually says."
+    },
+    {
+      "case_id": "0bee39e3-1f07-5703-a473-3afab63c8b33",
+      "token": "Atlas Foods",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 4,
+      "rationale": "COMPANY is correct: the context names Atlas Foods as the employer of a Vice President, and the name suggests a food business. The reasoning only shows it is an organisation, though, not specifically a company. It doesn't point to the commercial cues, such as \"Foods\" in the name or the corporate title."
+    },
+    {
+      "case_id": "0c8e4a14-4446-5467-9f28-0e433013909d",
+      "token": "Kofi Mensah",
+      "expected": "PERSON",
+      "predicted": "PERSON",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context says \"said Kofi Mensah, a spokesperson,\" so this is clearly a named individual being quoted. PERSON is the correct category, and the reasoning relies on evidence that is actually in the text."
+    },
+    {
+      "case_id": "0d3b1e19-43b0-5542-b9cd-5925d049fefb",
+      "token": "Marie Curie",
+      "expected": "PERSON",
+      "predicted": "PERSON",
+      "passed": true,
+      "score": 5,
+      "rationale": "The model was right to classify \"Marie Curie\" as PERSON. The Wikipedia excerpt is about the historical physicist and chemist, and the reasoning matches that context."
+    },
+    {
+      "case_id": "0e60641d-df7e-59cc-8ddc-5f2b9876e220",
+      "token": "Nimbus Cloud",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context shows Nimbus Cloud receiving a contractual fee from Skyline Airways, which makes it a counterparty organisation, so COMPANY is the right category. The reasoning relies on that payee role, which is actually stated in the text."
+    },
+    {
+      "case_id": "0ef23752-c590-5094-99f5-fa980cf0c587",
+      "token": "Falcon Telecom",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 4,
+      "rationale": "COMPANY is the right category, and the context does say Falcon Telecom sent the invoice. The reasoning is a bit weak, though: it only shows the entity is an organisation. It doesn't say why it's a company in particular, such as a commercial telecom provider that bills for services."
+    },
+    {
+      "case_id": "0fdc25c0-ec9f-5874-a582-bcdfd9c91f8b",
+      "token": "Redwood Insurance",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context shows Redwood Insurance as the subject of a dateline news lead, announcing a commercial partnership. \"Insurance\" in the name and the business deal both make COMPANY the right category, and the reasoning matches the text."
+    },
+    {
+      "case_id": "1085e611-5f26-55db-9c98-dcf2260460af",
+      "token": "Apex Education",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 3,
+      "rationale": "COMPANY is a defensible label: \"Vice President at Apex Education\" fits a corporate employer, and the context does show the VP employment relationship. But the reasoning only shows that Apex Education is an organisation. It doesn't rule out a school or non-profit, so it doesn't actually support COMPANY over other organisation types."
+    },
+    {
+      "case_id": "10ac548a-f076-5469-bc50-63d17b150d96",
+      "token": "$1.5 billion",
+      "expected": "MONEY",
+      "predicted": "MONEY",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context says the partnership is \"valued at $1.5 billion\", so the token is a monetary amount. MONEY is the correct category, and the reasoning matches the text."
+    },
+    {
+      "case_id": "11903093-2f08-5d14-a474-0d4ae0ca9b61",
+      "token": "France",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 5,
+      "rationale": "The category is correct. In the context, \"France\" is the country where Paris is located (\"in Paris, France\"), so GPE fits, and the reasoning only uses evidence that's actually in the sentence."
+    },
+    {
+      "case_id": "11d0da5d-e605-58bd-9c1a-71a424b51801",
+      "token": "494,900",
+      "expected": "CARDINAL",
+      "predicted": "CARDINAL",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context really does say \"a population of 494,900\", which is a count with no unit, so CARDINAL is the right category. The reasoning matches the text and correctly rules out MONEY, PERCENT and QUANTITY."
+    },
+    {
+      "case_id": "1215adaf-f142-5148-beb0-9420081683fb",
+      "token": "1,800 BC",
+      "expected": "DATE",
+      "predicted": "DATE",
+      "passed": true,
+      "score": 5,
+      "rationale": "\"1,800 BC\" is a year given in BC, and the context uses it as the time the city was established (\"established around 1,800 BC\"). DATE is the correct category, and the reasoning matches the text."
+    },
+    {
+      "case_id": "12c9874f-8d8f-5730-974e-d569e4f764d5",
+      "token": "Mesopotamian",
+      "expected": "NORP",
+      "predicted": "NORP",
+      "passed": true,
+      "score": 4,
+      "rationale": "The context really does use 'Mesopotamian' as an adjective from a region name, describing 'a Mesopotamian site near the city of Babylon'. OntoNotes-style guidelines put adjectives formed from place names under NORP. The reasoning is short, and calling it a 'nationality' adjective is a loose fit, but the category is correct."
+    },
+    {
+      "case_id": "12dfae24-d134-5fb4-80a3-d5dad63b48ce",
+      "token": "Dubai",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 5,
+      "rationale": "Dubai is a city, and in this sentence it names the place where the company is expanding. That is a geopolitical location, so GPE is correct, and the reasoning matches what the context says."
+    },
+    {
+      "case_id": "13c5897b-1336-5bcf-944b-974c4fe8998b",
+      "token": "Chicago",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 5,
+      "rationale": "Chicago is the city named in the dateline \"Chicago, April 22, 2025 -\" of this press release, so GPE is the right category. The reasoning points to evidence that is actually in the context."
+    },
+    {
+      "case_id": "145b6943-c1fa-53d3-a2e6-3e4399370b56",
+      "token": "Anna Kowalski",
+      "expected": "PERSON",
+      "predicted": "PERSON",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context names Anna Kowalski as the person giving the quote and as Chief Executive Officer of Evergreen Paper, so PERSON is the right category. The reasoning only cites evidence that appears in the text."
+    },
+    {
+      "case_id": "151a540f-bbce-5064-8130-46ca65d5a3be",
+      "token": "Seoul",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 4,
+      "rationale": "GPE is the right category: Seoul is a city, and the context (\"expand our presence in Seoul\") supports the reasoning's point that the company is expanding there. The reasoning is short but accurate. It could have added that Seoul is used here as a geopolitical place, not just a physical location."
+    },
+    {
+      "case_id": "1529fd97-3b53-5be8-b11c-0743bba3522a",
+      "token": "1917",
+      "expected": "DATE",
+      "predicted": "DATE",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context says \"In 1917,\" so the token is a year that gives the time of the expulsion. DATE is the right category, and the reasoning is backed by the text."
+    },
+    {
+      "case_id": "152add8b-1be3-5fbc-9a06-9a6f3640f389",
+      "token": "Toronto",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 4,
+      "rationale": "GPE is correct: Toronto is a city, and the context says the bank is expanding its presence there, which matches the reasoning. The reasoning is accurate but thin. It relies on general knowledge that Toronto is a city and doesn't explain why the city counts as a geopolitical entity."
+    },
+    {
+      "case_id": "152bf2c6-e565-5b32-8f34-c9a05392e0e2",
+      "token": "Meridian Health",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": true,
+      "score": 4,
+      "rationale": "The context names Meridian Health as the employer of a Vice President, which fits COMPANY. The reasoning cites that evidence correctly, but it only shows Meridian Health is an organisation. It doesn't rule out other types, such as a nonprofit health system."
+    },
+    {
+      "case_id": "15688fd3-a343-578f-b647-10bb15a89efb",
+      "token": "Verdant Farms",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": false,
+      "score": 3,
+      "rationale": "COMPANY is a defensible category, since \"Farms\" in the name suggests a business and the sentence says it employs analysts. But the reasoning misreads the sentence: the analysts work at Verdant Farms (\"Analysts at Verdant Farms said\"), so the company is their employer, not the subject of their comments."
+    },
+    {
+      "case_id": "159d12b9-96e5-50b6-ab26-efc7a8396a4f",
+      "token": "$250,000",
+      "expected": "MONEY",
+      "predicted": "MONEY",
+      "passed": true,
+      "score": 5,
+      "rationale": "\"$250,000\" is a currency amount, and the context says it is the value of the Verdant Farms–Zenith Media partnership, so MONEY is the correct category. The reasoning matches what the text says."
+    },
+    {
+      "case_id": "16015471-21ea-5802-bd6d-c38acb20d6ce",
+      "token": "Crusaders",
+      "expected": "NORP",
+      "predicted": "NORP",
+      "passed": true,
+      "score": 5,
+      "rationale": "'Crusaders' does appear in the context's list of peoples and powers that ruled Jaffa, next to Canaanites, Ayyubids and Mamluks. In this context it names a historical religious and political group, so NORP fits and PRODUCT is clearly wrong."
+    },
+    {
+      "case_id": "16484c47-df76-559f-b08a-eacab3bb1d6e",
+      "token": "Liam O'Connor",
+      "expected": "PERSON",
+      "predicted": "PERSON",
+      "passed": true,
+      "score": 5,
+      "rationale": "The context names Liam O'Connor as the chief executive of Ironbridge Bank, which shows he is a person. PERSON is correct, and the reasoning matches what the text says."
+    },
+    {
+      "case_id": "166a54cb-15a8-505e-be3c-f3c6a5e747c0",
+      "token": "Cape Town",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 5,
+      "rationale": "Cape Town is a city, and in this context it is the dateline place of a press release, which the context supports. GPE is the right category."
+    },
+    {
+      "case_id": "175626af-50e6-5a8a-8522-a013b76af7a4",
+      "token": "Poland",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 5,
+      "rationale": "GPE is correct: in \"took them on visits to Poland,\" Poland is a sovereign country being visited. The reasoning matches what the context says."
+    },
+    {
+      "case_id": "17c745aa-fccd-5fee-9daa-5617d545d675",
+      "token": "Sao Paulo",
+      "expected": "GPE",
+      "predicted": "GPE",
+      "passed": true,
+      "score": 4,
+      "rationale": "GPE is the right category: in this sentence Sao Paulo is a city where jobs could be created, and the context supports that reading. The reasoning is accurate but brief, since it doesn't explain why GPE fits better than LOC."
+    },
+    {
+      "case_id": "17c7a084-e688-5cb5-9c65-551c549a73ac",
+      "token": "Skyline Airways",
+      "expected": "COMPANY",
+      "predicted": "COMPANY",
+      "passed": false,
+      "score": 3,
+      "rationale": "COMPANY is the right category: \"Airways\" points to an airline, and the sentence says it employs analysts and has signed a deal with Pioneer Motors. But the reasoning misreads the sentence. It says analysts are discussing Skyline Airways, when the context says the analysts work at Skyline Airways, so it doesn't cite the evidence that is actually there."
+    }
+  ],
+  "cost": {
+    "input_tokens": 353225,
+    "output_tokens": 72935,
+    "latency_ms": 409083
+  },
+  "failures": [
+    {
+      "stage": "classification",
+      "case_id": "b60da54e-fcb5-559d-a636-6d5e0295385c",
+      "text": "Tel Aviv, officially Tel Aviv-Yafo, and also known as Tel Aviv-Jaffa, is the most populous city in the Gush Dan metropolitan area of Israel. Located on the Israeli Mediterranean coastline and with a population of 494,900, it is the economic and technological center of the country and a global high-tech hub. If East Jerusalem is considered part of Israel, Tel Aviv is the country's second-most-populous city, after Jerusalem; if not, Tel Aviv is the most populous city, ahead of West Jerusalem.",
+      "token": "Mediterranean",
+      "context": "Located on the Israeli Mediterranean coastline and with a population of 494,900, it is the economic and technological center of the country and a global high-tech hub.",
+      "expected": "GPE",
+      "predicted": "LOC",
+      "tier": 1,
+      "confidence": 0.9,
+      "reasoning": "'the Israeli Mediterranean coastline' names a sea region, not a political unit."
+    },
+    {
+      "stage": "classification",
+      "case_id": "bbbbaae5-653f-56c5-86fa-6b5945847dda",
+      "text": "Tel Aviv is governed by the Tel Aviv-Yafo Municipality, headed by Mayor Ron Huldai, and is home to most of Israel's foreign embassies. It is a beta+ world city and is ranked 53rd in the 2022 Global Financial Centres Index. Tel Aviv has the third- or fourth-largest economy and the largest economy per capita in the Middle East. Tel Aviv is ranked the 4th top global startup ecosystem hub. The city currently has the highest cost of living in the world. Tel Aviv receives over 2.5 million international visitors annually. Tel Aviv is home to Tel Aviv University, the largest university in the country with more than 30,000 students.",
+      "token": "Middle East",
+      "context": "Tel Aviv has the third- or fourth-largest economy and the largest economy per capita in the Middle East.",
+      "expected": "GPE",
+      "predicted": "LOC",
+      "tier": 1,
+      "confidence": 0.9,
+      "reasoning": "'the largest economy per capita in the Middle East' names a region, not a country."
+    },
+    {
+      "stage": "classification",
+      "case_id": "d0d8de06-4d03-50a6-a8d6-f992f07a88c0",
+      "text": "Tel Aviv is the Hebrew title of Theodor Herzl's 1902 novel Altneuland (\"Old New Land\"), as translated from German by Nahum Sokolow. Sokolow had adopted the name of a Mesopotamian site near the city of Babylon mentioned in Ezekiel: \"Then I came to them of the captivity at Tel Abib [Tel Aviv], that lived by the river Chebar, and to where they lived; and I sat there overwhelmed among them seven days.\" The name was chosen in 1910 from several suggestions, including \"Herzliya\". It was found fitting as it embraced the idea of a renaissance in the ancient Jewish homeland. Aviv (אביב, or Abib) is a Hebrew word that can be translated as \"spring\", symbolizing renewal, and tell (or tel) is an artificial mound created over centuries through the accumulation of successive layers of civilization built one over the other and symbolizing the ancient.",
+      "token": "Chebar",
+      "context": "Sokolow had adopted the name of a Mesopotamian site near the city of Babylon mentioned in Ezekiel: \"Then I came to them of the captivity at Tel Abib [Tel Aviv], that lived by the river Chebar, and to where they lived; and I sat there overwhelmed among them seven days.\" The name was chosen in 1910 from several suggestions, including \"Herzliya\".",
+      "expected": "GPE",
+      "predicted": "LOC",
+      "tier": 1,
+      "confidence": 0.85,
+      "reasoning": "'the river Chebar' is a non-political geographic feature, a river, not an organisation."
+    },
+    {
+      "stage": "classification",
+      "case_id": "e914d1a6-1863-51cf-b11a-a9083fdd1b52",
+      "text": "She posted the letter on Instagram last night.",
+      "token": "Instagram",
+      "context": "She posted the letter on Instagram last night.",
+      "expected": "COMPANY",
+      "predicted": "PRODUCT",
+      "tier": 1,
+      "confidence": 0.85,
+      "reasoning": "'posted ... on Instagram' refers to the Instagram social media service."
+    },
+    {
+      "stage": "classification",
+      "case_id": "37eeec59-8d27-5b42-b648-31112439cd71",
+      "text": "Delegates gathered for the World Economic Forum in January.",
+      "token": "World Economic Forum",
+      "context": "Delegates gathered for the World Economic Forum in January.",
+      "expected": "EVENT",
+      "predicted": "COMPANY",
+      "tier": 2,
+      "confidence": 0.85,
+      "reasoning": "'Delegates gathered for the World Economic Forum' refers to a named international organisation."
+    },
+    {
+      "stage": "classification",
+      "case_id": "e8f2fbb4-3c7f-55a3-8f0a-e3bbaaf06172",
+      "text": "Mercury levels in the sample exceeded the legal limit.",
+      "token": "Mercury",
+      "context": "Mercury levels in the sample exceeded the legal limit.",
+      "expected": "UNKNOWN",
+      "predicted": "NOT_ENTITY",
+      "tier": 3,
+      "confidence": 0.85,
+      "reasoning": "'Mercury levels in the sample' refers to the chemical element, not a named organisation or thing."
+    }
+  ],
+  "passed": true,
+  "reasons": [],
+  "activated": true
+}

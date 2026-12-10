@@ -1,0 +1,178 @@
+# Document processing pipeline
+
+A proof of concept that takes a text document, extracts every entity and every number
+from it with an NLP model plus rules, classifies each one with an LLM, stores one row per
+token in PostgreSQL, and serves the result over HTTP while reporting progress.
+
+- Design: [`docs/design/`](docs/design/README.md) (ERD, data flow, workflow, error handling,
+  security, monitoring, interfaces, trade-offs) and the agreed spec in
+  [`docs/superpowers/specs/`](docs/superpowers/specs/2026-12-09-document-pipeline-design.md).
+- Prompts used with the AI agent while building this: [`docs/ai-prompts.md`](docs/ai-prompts.md).
+
+## Run it
+
+Requirements: Docker with Compose. Nothing else is needed on the host.
+
+```sh
+cp .env.example .env        # set ANTHROPIC_API_KEY, or LLM_PROVIDER=stub to run without a key
+make up                     # postgres, migrate + seed, api on :8080, orchestrator
+make demo                   # the six demo scenarios, one after another
+make down                   # stop and delete the data volume
+```
+
+Open <http://localhost:8080/ui/> for the browser view: submit a document, watch progress,
+see the text with every token highlighted by classification, filter, open a token to see
+the LLM trace behind its label, and rerun.
+
+### The API
+
+```sh
+curl -X POST http://localhost:8080/process -H 'content-type: application/json' \
+  -d '{"document_id": "doc-123", "text": "Dana Levi paid $1,250.00 to Acme Corp on 2026-06-30."}'
+curl http://localhost:8080/documents/doc-123/status
+curl 'http://localhost:8080/documents/doc-123/tokens?classification=PERSON'
+```
+
+| Route | What it does |
+|---|---|
+| `POST /process` | Submit a document. Same id and same text: nothing is redone. Same id and new text: a new run replaces the old one, also while the old one is still being processed. `"force": true` reruns unchanged text. |
+| `GET /documents/{id}/status` | State, `processed_count` / `total_tokens`, per-stage timestamps and durations, the run's configuration versions. |
+| `GET /documents/{id}/tokens` | The tokens of the current run. Filters: `classification`, `status`; paging: `page`, `limit`. |
+| `GET /documents` | Documents with their progress. |
+| `GET /documents/{id}/text` | The stored text (used by the UI to highlight tokens). |
+| `GET /tokens` | Tokens across documents, same filters. |
+| `GET /tokens/{id}/trace` | Every LLM call behind a token: prompt version, model, answer, confidence, reasoning, duration. |
+| `GET /ops/metrics` | Queue depth and age per stage, retries and failures, tokens by status, tier and confidence band, LLM latency percentiles and token use per model. |
+| `GET /health` | Liveness. |
+| `/admin/*` | Configuration drafts, evaluation and activation. Needs the `X-Admin-Token` header. |
+| `GET /ui/` | The browser view. |
+
+`GET /openapi.json` has the full schema.
+
+### Which LLM
+
+The classifier is an interface with three adapters, chosen by `LLM_PROVIDER`:
+
+| Value | Use |
+|---|---|
+| `anthropic` | The Anthropic API through the official SDK. Needs `ANTHROPIC_API_KEY`. The default in Compose. |
+| `claude_cli` | The local `claude` command, run without tools and with a JSON schema for the answer. Used for the evaluations in this repository, on the host. |
+| `stub` | A deterministic classifier for tests and for running without any key. |
+
+## How it works
+
+1. `POST /process` stores the document and a run, and queues an extraction job. PostgreSQL
+   is both the store and the queue (`FOR UPDATE SKIP LOCKED`, leases, heartbeats).
+2. The orchestrator claims jobs and starts one worker process per job. A worker that dies
+   loses its lease and the job is taken again; nothing is processed twice because tokens
+   belong to a run and writes are idempotent.
+3. Extraction: the spaCy model's entities are tidied (bare entity, no article or title; a
+   range is two entities), merged with rule patterns that carry a confidence band, and
+   completed with every number, with names found only in part, and with capitalised
+   phrases the model did not recognise.
+4. Classification: a ladder of tiers. A token a high-confidence rule is certain of gets
+   its category without an LLM call; the rest go to the LLM in batches with their context.
+   The LLM answers with one of 20 categories, `UNKNOWN` (an entity it cannot place, kept
+   for review) or `NOT_ENTITY` (the candidate should not have been extracted).
+5. Progress is `processed_count / total_tokens`; each stage records when it started and
+   finished.
+
+Layers are enforced by import-linter: `domain` ← `application` and `infrastructure` ←
+`entrypoints`. All data crossing a boundary is a Pydantic model.
+
+## Changing rules and prompts safely
+
+Rules (`seeds/entity_ruler_patterns.json`), prompts (`seeds/prompts.json`) and the tier
+ladder are versioned configuration in the database. A new version is a draft until it
+passes the evaluation gate:
+
+```sh
+python -m docpipe.entrypoints.evaluate --kind ruleset --version 11 --activate
+python -m docpipe.entrypoints.evaluate --kind prompt --version classify_v1:5 --activate
+```
+
+The gate scores the draft on the golden set (`seeds/golden_set.json`,
+`seeds/golden_documents.json`) and activates it only if every threshold in
+`seeds/eval_thresholds.json` holds: extraction F1, classification accuracy, precision of
+the high-confidence band, an LLM judge's agreement, and no shrinking of the golden set
+against the saved baseline. Reports are written to `eval_reports/`.
+
+## Quality evidence
+
+| What | Where | Result |
+|---|---|---|
+| Extraction on the golden set (rules only, no LLM) | `make check`, `tests/quality/test_live_seeds.py` | F1 0.980, high-band precision 1.000 |
+| Classification on the golden set (real model) | `eval_reports/prompt-classify_v1-*-claude-cli.json` | see the report of the active prompt |
+| The 13 golden documents through `POST /process` (real model) | `eval_reports/e2e-golden-claude-cli.json` | see the report |
+| 30 held-out web documents through `POST /process` (real model) | `data/heldout/first_pass.jsonl`, `after_fix.jsonl`, `eval_reports/e2e-heldout-claude-cli.json` | see below |
+| Extraction on the held-out documents (no LLM) | `tests/quality/test_heldout_extraction.py` | recall 0.958, F1 0.923 |
+
+### The held-out documents: checking for overfitting
+
+The golden set is what rules and prompts are gated on, so it cannot also show that they
+generalise. Thirty other documents were downloaded from the web (encyclopedia, news,
+travel, fiction, science abstracts, government notices, technical text; list in
+`data/heldout/sources.json`) and annotated blind by annotators that never saw the
+pipeline's output.
+
+They were processed in order. Each document's first result was recorded before anything
+was changed for it (`data/heldout/first_pass.jsonl`, append-only). Its errors were then
+analysed, and what they taught was added as a general rule with a unit test, never as a
+special case for that document, and only if the golden gate still passed. Where a
+held-out annotation contradicted the golden set's convention, the golden set won and the
+difference was left as an error.
+
+First-pass span F1, on documents the pipeline had never seen:
+
+| Documents | Span F1 | Label accuracy |
+|---|---|---|
+| 1 to 10 | 0.858 | 0.972 |
+| 11 to 20 | 0.863 | 0.920 |
+| 21 to 30 | 0.928 | 0.990 |
+
+The later documents score higher on first sight than the early ones: the rules learned
+from earlier documents carry over.
+
+## Tests
+
+```sh
+make check     # ruff, mypy --strict, import-linter, file-size and test-ratio limits, pytest
+```
+
+- `tests/unit` — domain, application use cases on in-memory fakes, NLP post-processing,
+  LLM adapters with fake transports, scorers and the gate.
+- `tests/integration` — the repositories, queue and API against a real PostgreSQL
+  (testcontainers).
+- `tests/scenarios` — the assignment's scenarios with real worker processes: happy path,
+  progress, rerun while processing, full rerun, concurrent documents, worker crash.
+- `tests/contract` — every extractor and classifier adapter obeys the same contract.
+- `tests/architecture` — the layering.
+- `tests/quality` — the live seeds meet the bar; the held-out documents still extract.
+
+Guard rails for whoever changes the code next, human or agent: no file over 400 lines,
+strict typing, layering enforced, rules validated before they are stored, configuration
+activated only through the gate, behaviour tests pinned to a frozen copy of the seeds
+(`tests/fixtures/seeds`) so that tuning the live seeds cannot silently change what the
+tests mean.
+
+## Layout
+
+```
+src/docpipe/domain            types, enums, ports
+src/docpipe/application       use cases, the tier ladder, evaluation
+src/docpipe/infrastructure    PostgreSQL, spaCy, LLM adapters, seed loading
+src/docpipe/entrypoints       API, UI, orchestrator, worker, seed and evaluate commands
+seeds/                        rules, prompts, ladder, golden set, thresholds
+data/documents                the three demo documents (small, medium, large)
+data/golden, data/heldout     annotated documents and the held-out logs
+scripts/demo                  the six demo scenarios
+```
+
+## Limits of this proof of concept
+
+- English only, with the small spaCy model. A larger model would raise recall on rare
+  names; the rule and candidate layers were built to make up for it.
+- One orchestrator. The queue design allows several; this was not exercised under load.
+- Text in, tokens out. PDF and other formats are a parsing step in front of `/process`.
+- Document text is stored in plain form in PostgreSQL; see `docs/design/05-security.md`
+  for what a production deployment adds.

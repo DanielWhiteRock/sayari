@@ -1,7 +1,7 @@
 # Design documents
 
-Status: design only. Nothing is implemented yet; "built" in these documents means
-planned for the proof-of-concept build.
+Status: implemented as a proof of concept. These documents describe the design; the
+root `README.md` describes how to run it and what was measured.
 
 | Document | Covers | Diagrams |
 |---|---|---|
@@ -18,11 +18,11 @@ planned for the proof-of-concept build.
 The agreed design these expand on:
 `../superpowers/specs/2026-12-09-document-pipeline-design.md`.
 
-## Not written yet
+## Covered elsewhere
 
-| Document | Why it is needed |
+| Topic | Where |
 |---|---|
-| Evaluation process | Golden set, scorers, judge, gate; currently only in the spec |
-| Test strategy | How the 70/30 ratio, scenario tests and guard checks are met |
-| Deployment and scaling view | Local Compose against the production mapping |
-| README and demo script | Required by the assignment; written with the build |
+| Evaluation process (golden set, scorers, judge, gate) | The spec, and "Changing rules and prompts safely" in the root README |
+| Test strategy and guard checks | "Tests" in the root README, `Makefile` |
+| Held-out documents and overfitting check | "Quality evidence" in the root README, `data/heldout/` |
+| Running and demo | Root README, `scripts/demo/` |

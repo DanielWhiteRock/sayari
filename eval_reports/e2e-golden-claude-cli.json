@@ -1,0 +1,808 @@
+{
+ "created_at": "20261209T224703Z",
+ "prefix": "golden",
+ "documents_run": 13,
+ "documents_completed": 13,
+ "total": {
+  "document": "TOTAL",
+  "expected": 729,
+  "found_spans": 704,
+  "right_labels": 698,
+  "unexpected": 14,
+  "missed": 25,
+  "needs_review": 36,
+  "span_f1": 0.9730476848652384,
+  "label_accuracy": 0.9914772727272727,
+  "strict_f1": 0.9647546648237734
+ },
+ "documents": [
+  {
+   "document": "business_medium_a",
+   "expected": 36,
+   "found_spans": 36,
+   "right_labels": 36,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 3,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "golden-business_medium_a",
+    "run_id": "2017e582-bc97-4309-ac88-480da0cf82db",
+    "run_number": 1,
+    "status": "completed",
+    "size_bytes": 1004,
+    "processed_count": 39,
+    "total_tokens": 39,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:36.384401Z",
+     "ended_at": "2026-12-09T22:38:37.205050Z",
+     "duration_seconds": 0.820649,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:42.911159Z",
+     "ended_at": "2026-12-09T22:39:27.859412Z",
+     "duration_seconds": 44.948253,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "business_small_a",
+   "expected": 9,
+   "found_spans": 9,
+   "right_labels": 9,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 1,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "golden-business_small_a",
+    "run_id": "fc2da674-04a0-410a-ab29-ebad7007dfe0",
+    "run_number": 2,
+    "status": "completed",
+    "size_bytes": 278,
+    "processed_count": 10,
+    "total_tokens": 10,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:36.383997Z",
+     "ended_at": "2026-12-09T22:38:37.183525Z",
+     "duration_seconds": 0.799528,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:42.911618Z",
+     "ended_at": "2026-12-09T22:39:08.553320Z",
+     "duration_seconds": 25.641702,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "news_large_a",
+   "expected": 120,
+   "found_spans": 120,
+   "right_labels": 120,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "golden-news_large_a",
+    "run_id": "6fc3b9b9-0883-4e53-83d8-828853590267",
+    "run_number": 1,
+    "status": "completed",
+    "size_bytes": 4705,
+    "processed_count": 120,
+    "total_tokens": 120,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:36.384406Z",
+     "ended_at": "2026-12-09T22:38:37.332831Z",
+     "duration_seconds": 0.948425,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:42.914491Z",
+     "ended_at": "2026-12-09T22:40:03.543464Z",
+     "duration_seconds": 80.628973,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "news_medium_a",
+   "expected": 35,
+   "found_spans": 35,
+   "right_labels": 35,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "golden-news_medium_a",
+    "run_id": "88cbbe95-9d3b-4371-830a-bb6963cd3d26",
+    "run_number": 1,
+    "status": "completed",
+    "size_bytes": 1371,
+    "processed_count": 35,
+    "total_tokens": 35,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:44.890851Z",
+     "ended_at": "2026-12-09T22:38:47.399652Z",
+     "duration_seconds": 2.508801,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:39:21.426188Z",
+     "ended_at": "2026-12-09T22:39:50.022436Z",
+     "duration_seconds": 28.596248,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "news_small_a",
+   "expected": 8,
+   "found_spans": 8,
+   "right_labels": 8,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "golden-news_small_a",
+    "run_id": "a56d7e1f-a3e6-4b04-a549-3243e8dee815",
+    "run_number": 2,
+    "status": "completed",
+    "size_bytes": 336,
+    "processed_count": 8,
+    "total_tokens": 8,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:44.889599Z",
+     "ended_at": "2026-12-09T22:38:47.265047Z",
+     "duration_seconds": 2.375448,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:39:18.626829Z",
+     "ended_at": "2026-12-09T22:39:27.296755Z",
+     "duration_seconds": 8.669926,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "news_small_b",
+   "expected": 8,
+   "found_spans": 8,
+   "right_labels": 8,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "golden-news_small_b",
+    "run_id": "2050d6cf-0a28-4ed3-adaf-7f843e833a91",
+    "run_number": 1,
+    "status": "completed",
+    "size_bytes": 342,
+    "processed_count": 8,
+    "total_tokens": 8,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:44.883437Z",
+     "ended_at": "2026-12-09T22:38:47.178705Z",
+     "duration_seconds": 2.295268,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:57.856826Z",
+     "ended_at": "2026-12-09T22:39:06.766340Z",
+     "duration_seconds": 8.909514,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "press_large_a",
+   "expected": 121,
+   "found_spans": 118,
+   "right_labels": 118,
+   "unexpected": 1,
+   "missed": 3,
+   "needs_review": 0,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "Moreno",
+     "got": "PERSON",
+     "at": 645
+    },
+    {
+     "kind": "missed",
+     "text": "Isabel Moreno",
+     "expected": "PERSON",
+     "at": 638
+    },
+    {
+     "kind": "missed",
+     "text": "Summit Outdoor",
+     "expected": "ORG",
+     "at": 1964
+    },
+    {
+     "kind": "missed",
+     "text": "Summit Outdoor",
+     "expected": "ORG",
+     "at": 2770
+    }
+   ],
+   "span_f1": 0.9833333333333333,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9833333333333333,
+   "status": {
+    "document_id": "golden-press_large_a",
+    "run_id": "f40ca722-5429-4a74-b766-81e3362e4a70",
+    "run_number": 1,
+    "status": "completed",
+    "size_bytes": 3743,
+    "processed_count": 119,
+    "total_tokens": 119,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:58.892862Z",
+     "ended_at": "2026-12-09T22:39:02.530866Z",
+     "duration_seconds": 3.638004,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:40:00.727749Z",
+     "ended_at": "2026-12-09T22:41:10.178863Z",
+     "duration_seconds": 69.451114,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "press_medium_a",
+   "expected": 38,
+   "found_spans": 37,
+   "right_labels": 37,
+   "unexpected": 1,
+   "missed": 1,
+   "needs_review": 0,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "Moreno",
+     "got": "PERSON",
+     "at": 646
+    },
+    {
+     "kind": "missed",
+     "text": "Isabel Moreno",
+     "expected": "PERSON",
+     "at": 639
+    }
+   ],
+   "span_f1": 0.9736842105263158,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9736842105263158,
+   "status": {
+    "document_id": "golden-press_medium_a",
+    "run_id": "28cf03d9-c2a3-49c4-9861-37c551916b5f",
+    "run_number": 1,
+    "status": "completed",
+    "size_bytes": 1197,
+    "processed_count": 38,
+    "total_tokens": 38,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:58.924248Z",
+     "ended_at": "2026-12-09T22:39:02.143042Z",
+     "duration_seconds": 3.218794,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:39:38.116051Z",
+     "ended_at": "2026-12-09T22:40:08.809213Z",
+     "duration_seconds": 30.693162,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "press_medium_b",
+   "expected": 38,
+   "found_spans": 38,
+   "right_labels": 38,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "golden-press_medium_b",
+    "run_id": "cdb8b9bb-84a4-4921-abea-30a58d7c9655",
+    "run_number": 1,
+    "status": "completed",
+    "size_bytes": 1195,
+    "processed_count": 38,
+    "total_tokens": 38,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:38:58.937116Z",
+     "ended_at": "2026-12-09T22:39:02.103816Z",
+     "duration_seconds": 3.1667,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:39:37.097803Z",
+     "ended_at": "2026-12-09T22:40:06.914971Z",
+     "duration_seconds": 29.817168,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "press_small_a",
+   "expected": 8,
+   "found_spans": 8,
+   "right_labels": 8,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "golden-press_small_a",
+    "run_id": "108a055f-5eac-42a4-b211-24708bb74852",
+    "run_number": 2,
+    "status": "completed",
+    "size_bytes": 307,
+    "processed_count": 8,
+    "total_tokens": 8,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:39:14.521875Z",
+     "ended_at": "2026-12-09T22:39:17.006280Z",
+     "duration_seconds": 2.484405,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:40:12.588862Z",
+     "ended_at": "2026-12-09T22:40:27.093334Z",
+     "duration_seconds": 14.504472,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "wikipedia_large_a",
+   "expected": 233,
+   "found_spans": 215,
+   "right_labels": 210,
+   "unexpected": 11,
+   "missed": 18,
+   "needs_review": 22,
+   "errors": [
+    {
+     "kind": "wrong_label",
+     "text": "Neve Tzedek",
+     "expected": "GPE",
+     "got": "UNKNOWN",
+     "at": 1894
+    },
+    {
+     "kind": "wrong_label",
+     "text": "White City",
+     "expected": "LOC",
+     "got": "UNKNOWN",
+     "at": 2737
+    },
+    {
+     "kind": "wrong_label",
+     "text": "Museum of Art",
+     "expected": "FAC",
+     "got": "UNKNOWN",
+     "at": 3012
+    },
+    {
+     "kind": "wrong_label",
+     "text": "Neve Tzedek",
+     "expected": "GPE",
+     "got": "UNKNOWN",
+     "at": 5838
+    },
+    {
+     "kind": "wrong_label",
+     "text": "Neve Shalom",
+     "expected": "GPE",
+     "got": "UNKNOWN",
+     "at": 5983
+    },
+    {
+     "kind": "unexpected",
+     "text": "Yafo Municipality",
+     "got": "ORG",
+     "at": 563
+    },
+    {
+     "kind": "unexpected",
+     "text": "beta+",
+     "got": "UNKNOWN",
+     "at": 669
+    },
+    {
+     "kind": "unexpected",
+     "text": "House Estate'",
+     "got": "UNKNOWN",
+     "at": 1295
+    },
+    {
+     "kind": "unexpected",
+     "text": "Jerusalem",
+     "got": "GPE",
+     "at": 1527
+    },
+    {
+     "kind": "unexpected",
+     "text": "Nazi",
+     "got": "NORP",
+     "at": 2199
+    },
+    {
+     "kind": "unexpected",
+     "text": "Germany",
+     "got": "GPE",
+     "at": 2204
+    },
+    {
+     "kind": "unexpected",
+     "text": "UNESCO World Heritage Site",
+     "got": "UNKNOWN",
+     "at": 2762
+    },
+    {
+     "kind": "unexpected",
+     "text": "Jews",
+     "got": "NORP",
+     "at": 5878
+    },
+    {
+     "kind": "unexpected",
+     "text": "Hebrew urban centre",
+     "got": "UNKNOWN",
+     "at": 6428
+    },
+    {
+     "kind": "unexpected",
+     "text": "Homestead",
+     "got": "UNKNOWN",
+     "at": 8119
+    },
+    {
+     "kind": "unexpected",
+     "text": "United States Consul Garrels",
+     "got": "PERSON",
+     "at": 8860
+    },
+    {
+     "kind": "missed",
+     "text": "Tel Aviv-Yafo Municipality",
+     "expected": "ORG",
+     "at": 554
+    },
+    {
+     "kind": "missed",
+     "text": "Mutasarrifate of Jerusalem",
+     "expected": "GPE",
+     "at": 1510
+    },
+    {
+     "kind": "missed",
+     "text": "Nazi Germany",
+     "expected": "GPE",
+     "at": 2199
+    },
+    {
+     "kind": "missed",
+     "text": "UNESCO",
+     "expected": "ORG",
+     "at": 2762
+    },
+    {
+     "kind": "missed",
+     "text": "Yarkon Park",
+     "expected": "LOC",
+     "at": 3027
+    },
+    {
+     "kind": "missed",
+     "text": "Sokolow",
+     "expected": "PERSON",
+     "at": 3211
+    },
+    {
+     "kind": "missed",
+     "text": "Ezekiel",
+     "expected": "WORK_OF_ART",
+     "at": 3301
+    },
+    {
+     "kind": "missed",
+     "text": "Odesa",
+     "expected": "GPE",
+     "at": 4281
+    },
+    {
+     "kind": "missed",
+     "text": "Bronze Age",
+     "expected": "DATE",
+     "at": 5006
+    },
+    {
+     "kind": "missed",
+     "text": "Israelites",
+     "expected": "NORP",
+     "at": 5169
+    },
+    {
+     "kind": "missed",
+     "text": "Ptolemies",
+     "expected": "NORP",
+     "at": 5228
+    },
+    {
+     "kind": "missed",
+     "text": "Ayyubids",
+     "expected": "NORP",
+     "at": 5323
+    },
+    {
+     "kind": "missed",
+     "text": "Tell Qasile",
+     "expected": "LOC",
+     "at": 5550
+    },
+    {
+     "kind": "missed",
+     "text": "Mizrahi Jews",
+     "expected": "NORP",
+     "at": 5870
+    },
+    {
+     "kind": "missed",
+     "text": "Hebrew",
+     "expected": "NORP",
+     "at": 6428
+    },
+    {
+     "kind": "missed",
+     "text": "2",
+     "expected": "CARDINAL",
+     "at": 8272
+    },
+    {
+     "kind": "missed",
+     "text": "United States",
+     "expected": "GPE",
+     "at": 8860
+    },
+    {
+     "kind": "missed",
+     "text": "Garrels",
+     "expected": "PERSON",
+     "at": 8881
+    }
+   ],
+   "span_f1": 0.9368191721132898,
+   "label_accuracy": 0.9767441860465116,
+   "strict_f1": 0.9150326797385621,
+   "status": {
+    "document_id": "golden-wikipedia_large_a",
+    "run_id": "69bc3375-b5d0-4c70-be05-c52b8e6affa6",
+    "run_number": 1,
+    "status": "completed",
+    "size_bytes": 9042,
+    "processed_count": 257,
+    "total_tokens": 257,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:39:14.521828Z",
+     "ended_at": "2026-12-09T22:39:17.799864Z",
+     "duration_seconds": 3.278036,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:40:17.631582Z",
+     "ended_at": "2026-12-09T22:46:59.277591Z",
+     "duration_seconds": 401.646009,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "wikipedia_medium_a",
+   "expected": 60,
+   "found_spans": 58,
+   "right_labels": 58,
+   "unexpected": 0,
+   "missed": 2,
+   "needs_review": 8,
+   "errors": [
+    {
+     "kind": "missed",
+     "text": "Pierre",
+     "expected": "PERSON",
+     "at": 1362
+    },
+    {
+     "kind": "missed",
+     "text": "Haute-Savoie",
+     "expected": "GPE",
+     "at": 2139
+    }
+   ],
+   "span_f1": 0.9830508474576272,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9830508474576272,
+   "status": {
+    "document_id": "golden-wikipedia_medium_a",
+    "run_id": "d1e1ffea-9ea0-45f8-a059-de602ae6b934",
+    "run_number": 1,
+    "status": "completed",
+    "size_bytes": 2420,
+    "processed_count": 68,
+    "total_tokens": 68,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:39:15.140959Z",
+     "ended_at": "2026-12-09T22:39:17.731806Z",
+     "duration_seconds": 2.590847,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:40:14.428403Z",
+     "ended_at": "2026-12-09T22:41:46.363026Z",
+     "duration_seconds": 91.934623,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "wikipedia_small_a",
+   "expected": 15,
+   "found_spans": 14,
+   "right_labels": 13,
+   "unexpected": 1,
+   "missed": 1,
+   "needs_review": 2,
+   "errors": [
+    {
+     "kind": "wrong_label",
+     "text": "Champ de Mars",
+     "expected": "LOC",
+     "got": "UNKNOWN",
+     "at": 122
+    },
+    {
+     "kind": "unexpected",
+     "text": "World",
+     "got": "EVENT",
+     "at": 403
+    },
+    {
+     "kind": "missed",
+     "text": "World's Fair",
+     "expected": "EVENT",
+     "at": 403
+    }
+   ],
+   "span_f1": 0.9333333333333333,
+   "label_accuracy": 0.9285714285714286,
+   "strict_f1": 0.8666666666666667,
+   "status": {
+    "document_id": "golden-wikipedia_small_a",
+    "run_id": "167062f7-b0d1-4401-90db-9ace5eb82429",
+    "run_number": 2,
+    "status": "completed",
+    "size_bytes": 765,
+    "processed_count": 19,
+    "total_tokens": 19,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:39:30.900789Z",
+     "ended_at": "2026-12-09T22:39:32.648871Z",
+     "duration_seconds": 1.748082,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-09T22:40:37.259396Z",
+     "ended_at": "2026-12-09T22:41:13.683460Z",
+     "duration_seconds": 36.424064,
+     "last_error": null
+    }
+   }
+  }
+ ]
+}

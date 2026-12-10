@@ -1,0 +1,6085 @@
+[
+ {
+  "document": "01_enc_ada_lovelace",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Augusta Ada King, Countess of Lovelace (née Byron; 10 December 1815 – 27 November 1852), also known as Ada Lovelace, was an English mathematician and writer chiefly known for work on Charles Babbage's proposed mechanical general-purpose computer, the analytical engine. She was the first to recognise the machine had applications beyond pure calculation. Lovelace is often considered the first computer programmer. Lovelace was the only legitimate child of poet Lord Byron and reformer Anne Isabella Milbanke. Lord Byron separated from his wife a month after Ada was born, and died when she was eight. Although often ill in childhood, Lovelace pursued her studies assiduously. She married William King in 1835. King was a Baron, and was created Viscount Ockham and 1st Earl of Lovelace in 1838. The name Lovelace was chosen because Ada was descended from the extinct Baron Lovelaces. The title given to her husband thus made Ada the Countess of Lovelace. Lovelace's educational and social exploits brought her into contact with scientists such as Andrew Crosse, Charles Babbage, David Brewster, Charles Wheatstone and Michael Faraday, and the author Charles Dickens, contacts which she used to further her education. Lovelace described her approach as \"poetical science\" and herself as an \"Analyst (& Metaphysician)\". At age 18, Lovelace's mathematical talents led her to a long working relationship and friendship with fellow British mathematician Charles Babbage.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Augusta Ada King",
+     "type": "PERSON",
+     "char_start": 0,
+     "char_end": 16
+    },
+    {
+     "text": "Lovelace",
+     "type": "GPE",
+     "char_start": 30,
+     "char_end": 38,
+     "alt_types": [
+      "LOC",
+      "PERSON"
+     ],
+     "optional": true
+    },
+    {
+     "text": "Byron",
+     "type": "PERSON",
+     "char_start": 44,
+     "char_end": 49
+    },
+    {
+     "text": "10 December 1815",
+     "type": "DATE",
+     "char_start": 51,
+     "char_end": 67
+    },
+    {
+     "text": "27 November 1852",
+     "type": "DATE",
+     "char_start": 70,
+     "char_end": 86
+    },
+    {
+     "text": "Ada Lovelace",
+     "type": "PERSON",
+     "char_start": 103,
+     "char_end": 115
+    },
+    {
+     "text": "English",
+     "type": "NORP",
+     "char_start": 124,
+     "char_end": 131
+    },
+    {
+     "text": "Charles Babbage",
+     "type": "PERSON",
+     "char_start": 183,
+     "char_end": 198
+    },
+    {
+     "text": "analytical engine",
+     "type": "PRODUCT",
+     "char_start": 251,
+     "char_end": 268,
+     "optional": true
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 282,
+     "char_end": 287
+    },
+    {
+     "text": "Lovelace",
+     "type": "PERSON",
+     "char_start": 355,
+     "char_end": 363
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 388,
+     "char_end": 393
+    },
+    {
+     "text": "Lovelace",
+     "type": "PERSON",
+     "char_start": 415,
+     "char_end": 423
+    },
+    {
+     "text": "Lord Byron",
+     "type": "PERSON",
+     "char_start": 462,
+     "char_end": 472
+    },
+    {
+     "text": "Anne Isabella Milbanke",
+     "type": "PERSON",
+     "char_start": 486,
+     "char_end": 508
+    },
+    {
+     "text": "Lord Byron",
+     "type": "PERSON",
+     "char_start": 510,
+     "char_end": 520
+    },
+    {
+     "text": "a month",
+     "type": "DATE",
+     "char_start": 545,
+     "char_end": 552,
+     "optional": true
+    },
+    {
+     "text": "Ada",
+     "type": "PERSON",
+     "char_start": 559,
+     "char_end": 562
+    },
+    {
+     "text": "eight",
+     "type": "CARDINAL",
+     "char_start": 595,
+     "char_end": 600,
+     "alt_types": [
+      "DATE"
+     ]
+    },
+    {
+     "text": "Lovelace",
+     "type": "PERSON",
+     "char_start": 635,
+     "char_end": 643
+    },
+    {
+     "text": "William King",
+     "type": "PERSON",
+     "char_start": 689,
+     "char_end": 701
+    },
+    {
+     "text": "1835",
+     "type": "DATE",
+     "char_start": 705,
+     "char_end": 709
+    },
+    {
+     "text": "King",
+     "type": "PERSON",
+     "char_start": 711,
+     "char_end": 715
+    },
+    {
+     "text": "Ockham",
+     "type": "GPE",
+     "char_start": 754,
+     "char_end": 760,
+     "alt_types": [
+      "LOC",
+      "PERSON"
+     ],
+     "optional": true
+    },
+    {
+     "text": "1st",
+     "type": "ORDINAL",
+     "char_start": 765,
+     "char_end": 768
+    },
+    {
+     "text": "Lovelace",
+     "type": "GPE",
+     "char_start": 777,
+     "char_end": 785,
+     "alt_types": [
+      "LOC",
+      "PERSON"
+     ],
+     "optional": true
+    },
+    {
+     "text": "1838",
+     "type": "DATE",
+     "char_start": 789,
+     "char_end": 793
+    },
+    {
+     "text": "Lovelace",
+     "type": "PERSON",
+     "char_start": 804,
+     "char_end": 812,
+     "alt_types": [
+      "GPE"
+     ],
+     "optional": true
+    },
+    {
+     "text": "Ada",
+     "type": "PERSON",
+     "char_start": 832,
+     "char_end": 835
+    },
+    {
+     "text": "Lovelaces",
+     "type": "PERSON",
+     "char_start": 873,
+     "char_end": 882,
+     "alt_types": [
+      "NORP"
+     ],
+     "optional": true
+    },
+    {
+     "text": "Ada",
+     "type": "PERSON",
+     "char_start": 925,
+     "char_end": 928
+    },
+    {
+     "text": "Lovelace",
+     "type": "GPE",
+     "char_start": 945,
+     "char_end": 953,
+     "alt_types": [
+      "LOC",
+      "PERSON"
+     ],
+     "optional": true
+    },
+    {
+     "text": "Lovelace",
+     "type": "PERSON",
+     "char_start": 955,
+     "char_end": 963
+    },
+    {
+     "text": "Andrew Crosse",
+     "type": "PERSON",
+     "char_start": 1047,
+     "char_end": 1060
+    },
+    {
+     "text": "Charles Babbage",
+     "type": "PERSON",
+     "char_start": 1062,
+     "char_end": 1077
+    },
+    {
+     "text": "David Brewster",
+     "type": "PERSON",
+     "char_start": 1079,
+     "char_end": 1093
+    },
+    {
+     "text": "Charles Wheatstone",
+     "type": "PERSON",
+     "char_start": 1095,
+     "char_end": 1113
+    },
+    {
+     "text": "Michael Faraday",
+     "type": "PERSON",
+     "char_start": 1118,
+     "char_end": 1133
+    },
+    {
+     "text": "Charles Dickens",
+     "type": "PERSON",
+     "char_start": 1150,
+     "char_end": 1165
+    },
+    {
+     "text": "Lovelace",
+     "type": "PERSON",
+     "char_start": 1217,
+     "char_end": 1225
+    },
+    {
+     "text": "18",
+     "type": "CARDINAL",
+     "char_start": 1325,
+     "char_end": 1327,
+     "alt_types": [
+      "DATE"
+     ]
+    },
+    {
+     "text": "Lovelace",
+     "type": "PERSON",
+     "char_start": 1329,
+     "char_end": 1337
+    },
+    {
+     "text": "British",
+     "type": "NORP",
+     "char_start": 1427,
+     "char_end": 1434
+    },
+    {
+     "text": "Charles Babbage",
+     "type": "PERSON",
+     "char_start": 1449,
+     "char_end": 1464
+    }
+   ]
+  }
+ },
+ {
+  "document": "02_news_scherzer",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Monday, March 2, 2026\n\nMajor League Baseball pitcher Max Scherzer signed a full contract with the Toronto Blue Jays, with the team confirming the agreement on February 26, 2026. The agreement, according to USA Today's Bob Nightengale, will be a salary of US$3 million with incentives up to US$10 million. Scherzer had five wins and five losses and an earned run average of 5.19 for seventeen starts and 85 innings played last year for the Blue Jays. Scherzer is an eight-time All-star pitcher. His eight-year-old daughter Brooke wrote a letter on December 15 to the Blue Jays hoping they would accept him back. Scherzer had played for the Blue Jays in 2025 on a one-year contract. Scherzer's wife, Erica May-Scherzer, posted the letter from Brooke on Instagram.\n\n== Sources == Max Scherzer’s 8-year-old daughter sent handwritten note to Blue Jays hoping for Toronto return — AP News, February 27, 2026 Associated Press. Scherzer’s 8-year-old daughter wrote handwritten note to Blue Jays hoping for Toronto return — News Tribune, February 27, 2026 Jayesh Pagar. Blue Jays Officially Reveal Terms of Max Scherzer's Incentive-Based Contract — Sports Illustrated, February 26, 2026 Keegan Matheson. Scherzer reaches agreement on deal to return to Blue Jays — MLB.com, February 26, 2026 Veteran pitcher Max Scherzer confirms he is returning to the Blue Jays — CBC News, February 25, 2026\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Monday, March 2, 2026",
+     "type": "DATE",
+     "char_start": 0,
+     "char_end": 21
+    },
+    {
+     "text": "Major League Baseball",
+     "type": "ORG",
+     "char_start": 23,
+     "char_end": 44
+    },
+    {
+     "text": "Max Scherzer",
+     "type": "PERSON",
+     "char_start": 53,
+     "char_end": 65
+    },
+    {
+     "text": "Toronto Blue Jays",
+     "type": "ORG",
+     "char_start": 98,
+     "char_end": 115
+    },
+    {
+     "text": "February 26, 2026",
+     "type": "DATE",
+     "char_start": 159,
+     "char_end": 176
+    },
+    {
+     "text": "USA Today",
+     "type": "ORG",
+     "char_start": 206,
+     "char_end": 215,
+     "alt_types": [
+      "WORK_OF_ART"
+     ]
+    },
+    {
+     "text": "Bob Nightengale",
+     "type": "PERSON",
+     "char_start": 218,
+     "char_end": 233
+    },
+    {
+     "text": "US$3 million",
+     "type": "MONEY",
+     "char_start": 255,
+     "char_end": 267
+    },
+    {
+     "text": "US$10 million",
+     "type": "MONEY",
+     "char_start": 290,
+     "char_end": 303
+    },
+    {
+     "text": "Scherzer",
+     "type": "PERSON",
+     "char_start": 305,
+     "char_end": 313
+    },
+    {
+     "text": "five",
+     "type": "CARDINAL",
+     "char_start": 318,
+     "char_end": 322
+    },
+    {
+     "text": "five",
+     "type": "CARDINAL",
+     "char_start": 332,
+     "char_end": 336
+    },
+    {
+     "text": "5.19",
+     "type": "CARDINAL",
+     "char_start": 373,
+     "char_end": 377
+    },
+    {
+     "text": "seventeen",
+     "type": "CARDINAL",
+     "char_start": 382,
+     "char_end": 391
+    },
+    {
+     "text": "85",
+     "type": "CARDINAL",
+     "char_start": 403,
+     "char_end": 405,
+     "alt_types": [
+      "QUANTITY"
+     ]
+    },
+    {
+     "text": "last year",
+     "type": "DATE",
+     "char_start": 421,
+     "char_end": 430
+    },
+    {
+     "text": "Blue Jays",
+     "type": "ORG",
+     "char_start": 439,
+     "char_end": 448
+    },
+    {
+     "text": "Scherzer",
+     "type": "PERSON",
+     "char_start": 450,
+     "char_end": 458
+    },
+    {
+     "text": "eight",
+     "type": "CARDINAL",
+     "char_start": 465,
+     "char_end": 470
+    },
+    {
+     "text": "All-star",
+     "type": "EVENT",
+     "char_start": 476,
+     "char_end": 484,
+     "optional": true
+    },
+    {
+     "text": "eight-year-old",
+     "type": "DATE",
+     "char_start": 498,
+     "char_end": 512,
+     "alt_types": [
+      "CARDINAL",
+      "QUANTITY"
+     ]
+    },
+    {
+     "text": "Brooke",
+     "type": "PERSON",
+     "char_start": 522,
+     "char_end": 528
+    },
+    {
+     "text": "December 15",
+     "type": "DATE",
+     "char_start": 547,
+     "char_end": 558
+    },
+    {
+     "text": "Blue Jays",
+     "type": "ORG",
+     "char_start": 566,
+     "char_end": 575
+    },
+    {
+     "text": "Scherzer",
+     "type": "PERSON",
+     "char_start": 611,
+     "char_end": 619
+    },
+    {
+     "text": "Blue Jays",
+     "type": "ORG",
+     "char_start": 639,
+     "char_end": 648
+    },
+    {
+     "text": "2025",
+     "type": "DATE",
+     "char_start": 652,
+     "char_end": 656
+    },
+    {
+     "text": "one-year",
+     "type": "DATE",
+     "char_start": 662,
+     "char_end": 670,
+     "alt_types": [
+      "CARDINAL",
+      "QUANTITY"
+     ]
+    },
+    {
+     "text": "Scherzer",
+     "type": "PERSON",
+     "char_start": 681,
+     "char_end": 689
+    },
+    {
+     "text": "Erica May-Scherzer",
+     "type": "PERSON",
+     "char_start": 698,
+     "char_end": 716
+    },
+    {
+     "text": "Brooke",
+     "type": "PERSON",
+     "char_start": 741,
+     "char_end": 747
+    },
+    {
+     "text": "Instagram",
+     "type": "ORG",
+     "char_start": 751,
+     "char_end": 760,
+     "alt_types": [
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "Max Scherzer",
+     "type": "PERSON",
+     "char_start": 777,
+     "char_end": 789
+    },
+    {
+     "text": "8-year-old",
+     "type": "DATE",
+     "char_start": 792,
+     "char_end": 802,
+     "alt_types": [
+      "CARDINAL",
+      "QUANTITY"
+     ]
+    },
+    {
+     "text": "Blue Jays",
+     "type": "ORG",
+     "char_start": 837,
+     "char_end": 846
+    },
+    {
+     "text": "Toronto",
+     "type": "GPE",
+     "char_start": 858,
+     "char_end": 865,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "AP News",
+     "type": "ORG",
+     "char_start": 875,
+     "char_end": 882
+    },
+    {
+     "text": "February 27, 2026",
+     "type": "DATE",
+     "char_start": 884,
+     "char_end": 901
+    },
+    {
+     "text": "Associated Press",
+     "type": "ORG",
+     "char_start": 902,
+     "char_end": 918
+    },
+    {
+     "text": "Scherzer",
+     "type": "PERSON",
+     "char_start": 920,
+     "char_end": 928
+    },
+    {
+     "text": "8-year-old",
+     "type": "DATE",
+     "char_start": 931,
+     "char_end": 941,
+     "alt_types": [
+      "CARDINAL",
+      "QUANTITY"
+     ]
+    },
+    {
+     "text": "Blue Jays",
+     "type": "ORG",
+     "char_start": 977,
+     "char_end": 986
+    },
+    {
+     "text": "Toronto",
+     "type": "GPE",
+     "char_start": 998,
+     "char_end": 1005,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "News Tribune",
+     "type": "ORG",
+     "char_start": 1015,
+     "char_end": 1027
+    },
+    {
+     "text": "February 27, 2026",
+     "type": "DATE",
+     "char_start": 1029,
+     "char_end": 1046
+    },
+    {
+     "text": "Jayesh Pagar",
+     "type": "PERSON",
+     "char_start": 1047,
+     "char_end": 1059
+    },
+    {
+     "text": "Blue Jays",
+     "type": "ORG",
+     "char_start": 1061,
+     "char_end": 1070
+    },
+    {
+     "text": "Max Scherzer",
+     "type": "PERSON",
+     "char_start": 1098,
+     "char_end": 1110
+    },
+    {
+     "text": "Sports Illustrated",
+     "type": "ORG",
+     "char_start": 1140,
+     "char_end": 1158,
+     "alt_types": [
+      "WORK_OF_ART"
+     ]
+    },
+    {
+     "text": "February 26, 2026",
+     "type": "DATE",
+     "char_start": 1160,
+     "char_end": 1177
+    },
+    {
+     "text": "Keegan Matheson",
+     "type": "PERSON",
+     "char_start": 1178,
+     "char_end": 1193
+    },
+    {
+     "text": "Scherzer",
+     "type": "PERSON",
+     "char_start": 1195,
+     "char_end": 1203
+    },
+    {
+     "text": "Blue Jays",
+     "type": "ORG",
+     "char_start": 1243,
+     "char_end": 1252
+    },
+    {
+     "text": "MLB.com",
+     "type": "ORG",
+     "char_start": 1255,
+     "char_end": 1262
+    },
+    {
+     "text": "February 26, 2026",
+     "type": "DATE",
+     "char_start": 1264,
+     "char_end": 1281
+    },
+    {
+     "text": "Max Scherzer",
+     "type": "PERSON",
+     "char_start": 1298,
+     "char_end": 1310
+    },
+    {
+     "text": "Blue Jays",
+     "type": "ORG",
+     "char_start": 1343,
+     "char_end": 1352
+    },
+    {
+     "text": "CBC News",
+     "type": "ORG",
+     "char_start": 1355,
+     "char_end": 1363
+    },
+    {
+     "text": "February 25, 2026",
+     "type": "DATE",
+     "char_start": 1365,
+     "char_end": 1382
+    }
+   ]
+  }
+ },
+ {
+  "document": "03_travel_lisbon",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Lisbon (Portuguese: Lisboa) is the capital of Portugal on seven hills at the wide mouth of the river Tagus (Tejo) where it meets the Atlantic Ocean. There are 545,000 residents in the city and 3.0 million in the Lisbon Region (2024). Lisbon has a thriving mix of Portugal's rich history and vivid contemporary culture, and enchants travellers with its white bleached limestone buildings, intimate alleyways, and an easy going charm that makes it a popular year round destination. Greater Lisbon comprises many other splendid tourist destinations such as the UNESCO World Heritage Site of Sintra, the seaside resorts of Estoril, Cascais, world class museums, or Almada famous for its hilltop Cristo Rei statue, all of which are connected with Lisbon by excellent public transportation links.\n\n== Districts ==\n\n== Understand ==\n\nLisbon is built on seven hills, so getting around Lisbon can be a workout. Many slopes and few really flat areas is one of Lisbon's trademarks. This is also a city of enchanting contrasts: The elegant squares, broad avenues, monumental buildings and rectangular layout of the lower areas quickly gives way to the hilly, narrow, winding, unpredictable and cramped streets of districts such as Alfama and Bairro Alto. The elegant dining rooms and smart rooftop bars of expensive hotels seems like a different world compared to the excellent restaurants disguised behind an inconspicuous façade in a modest Bairro Alto street.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Lisbon",
+     "type": "GPE",
+     "char_start": 0,
+     "char_end": 6
+    },
+    {
+     "text": "Portuguese",
+     "type": "LANGUAGE",
+     "char_start": 8,
+     "char_end": 18
+    },
+    {
+     "text": "Lisboa",
+     "type": "GPE",
+     "char_start": 20,
+     "char_end": 26
+    },
+    {
+     "text": "Portugal",
+     "type": "GPE",
+     "char_start": 46,
+     "char_end": 54
+    },
+    {
+     "text": "seven",
+     "type": "CARDINAL",
+     "char_start": 58,
+     "char_end": 63
+    },
+    {
+     "text": "Tagus",
+     "type": "LOC",
+     "char_start": 101,
+     "char_end": 106
+    },
+    {
+     "text": "Tejo",
+     "type": "LOC",
+     "char_start": 108,
+     "char_end": 112
+    },
+    {
+     "text": "Atlantic Ocean",
+     "type": "LOC",
+     "char_start": 133,
+     "char_end": 147
+    },
+    {
+     "text": "545,000",
+     "type": "CARDINAL",
+     "char_start": 159,
+     "char_end": 166
+    },
+    {
+     "text": "3.0 million",
+     "type": "CARDINAL",
+     "char_start": 193,
+     "char_end": 204
+    },
+    {
+     "text": "Lisbon Region",
+     "type": "LOC",
+     "char_start": 212,
+     "char_end": 225,
+     "alt_types": [
+      "GPE"
+     ]
+    },
+    {
+     "text": "2024",
+     "type": "DATE",
+     "char_start": 227,
+     "char_end": 231
+    },
+    {
+     "text": "Lisbon",
+     "type": "GPE",
+     "char_start": 234,
+     "char_end": 240
+    },
+    {
+     "text": "Portugal",
+     "type": "GPE",
+     "char_start": 263,
+     "char_end": 271
+    },
+    {
+     "text": "Greater Lisbon",
+     "type": "LOC",
+     "char_start": 480,
+     "char_end": 494,
+     "alt_types": [
+      "GPE"
+     ]
+    },
+    {
+     "text": "UNESCO",
+     "type": "ORG",
+     "char_start": 558,
+     "char_end": 564
+    },
+    {
+     "text": "Sintra",
+     "type": "GPE",
+     "char_start": 588,
+     "char_end": 594,
+     "alt_types": [
+      "LOC"
+     ]
+    },
+    {
+     "text": "Estoril",
+     "type": "GPE",
+     "char_start": 619,
+     "char_end": 626,
+     "alt_types": [
+      "LOC"
+     ]
+    },
+    {
+     "text": "Cascais",
+     "type": "GPE",
+     "char_start": 628,
+     "char_end": 635,
+     "alt_types": [
+      "LOC"
+     ]
+    },
+    {
+     "text": "Almada",
+     "type": "GPE",
+     "char_start": 661,
+     "char_end": 667,
+     "alt_types": [
+      "LOC"
+     ]
+    },
+    {
+     "text": "Cristo Rei",
+     "type": "FAC",
+     "char_start": 691,
+     "char_end": 701,
+     "alt_types": [
+      "WORK_OF_ART"
+     ]
+    },
+    {
+     "text": "Lisbon",
+     "type": "GPE",
+     "char_start": 742,
+     "char_end": 748
+    },
+    {
+     "text": "Lisbon",
+     "type": "GPE",
+     "char_start": 827,
+     "char_end": 833
+    },
+    {
+     "text": "seven",
+     "type": "CARDINAL",
+     "char_start": 846,
+     "char_end": 851
+    },
+    {
+     "text": "Lisbon",
+     "type": "GPE",
+     "char_start": 877,
+     "char_end": 883
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 943,
+     "char_end": 946,
+     "optional": true
+    },
+    {
+     "text": "Lisbon",
+     "type": "GPE",
+     "char_start": 950,
+     "char_end": 956
+    },
+    {
+     "text": "Alfama",
+     "type": "LOC",
+     "char_start": 1219,
+     "char_end": 1225,
+     "alt_types": [
+      "GPE"
+     ]
+    },
+    {
+     "text": "Bairro Alto",
+     "type": "LOC",
+     "char_start": 1230,
+     "char_end": 1241,
+     "alt_types": [
+      "GPE"
+     ]
+    },
+    {
+     "text": "Bairro Alto",
+     "type": "LOC",
+     "char_start": 1431,
+     "char_end": 1442,
+     "alt_types": [
+      "GPE"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "document": "04_lit_eighty_days",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Mr. Phileas Fogg lived, in 1872, at No. 7, Saville Row, Burlington Gardens, the house in which Sheridan died in 1814. He was one of the most noticeable members of the Reform Club, though he seemed always to avoid attracting attention; an enigmatical personage, about whom little was known, except that he was a polished man of the world. People said that he resembled Byron—at least that his head was Byronic; but he was a bearded, tranquil Byron, who might live on a thousand years without growing old.\n\nCertainly an Englishman, it was more doubtful whether Phileas Fogg was a Londoner. He was never seen on ’Change, nor at the Bank, nor in the counting-rooms of the “City”; no ships ever came into London docks of which he was the owner; he had no public employment; he had never been entered at any of the Inns of Court, either at the Temple, or Lincoln’s Inn, or Gray’s Inn; nor had his voice ever resounded in the Court of Chancery, or in the Exchequer, or the Queen’s Bench, or the Ecclesiastical Courts. He certainly was not a manufacturer; nor was he a merchant or a gentleman farmer. His name was strange to the scientific and learned societies, and he never was known to take part in the sage deliberations of the Royal Institution or the London Institution, the Artisan’s Association, or the Institution of Arts and Sciences.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Phileas Fogg",
+     "type": "PERSON",
+     "char_start": 4,
+     "char_end": 16
+    },
+    {
+     "text": "1872",
+     "type": "DATE",
+     "char_start": 27,
+     "char_end": 31
+    },
+    {
+     "text": "No. 7, Saville Row, Burlington Gardens",
+     "type": "ADDRESS",
+     "char_start": 36,
+     "char_end": 74,
+     "alt_types": [
+      "FAC"
+     ]
+    },
+    {
+     "text": "Sheridan",
+     "type": "PERSON",
+     "char_start": 95,
+     "char_end": 103
+    },
+    {
+     "text": "1814",
+     "type": "DATE",
+     "char_start": 112,
+     "char_end": 116
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 125,
+     "char_end": 128,
+     "optional": true
+    },
+    {
+     "text": "Reform Club",
+     "type": "ORG",
+     "char_start": 167,
+     "char_end": 178,
+     "alt_types": [
+      "FAC"
+     ]
+    },
+    {
+     "text": "Byron",
+     "type": "PERSON",
+     "char_start": 368,
+     "char_end": 373
+    },
+    {
+     "text": "Byronic",
+     "type": "NORP",
+     "char_start": 401,
+     "char_end": 408,
+     "alt_types": [
+      "PERSON"
+     ],
+     "optional": true
+    },
+    {
+     "text": "Byron",
+     "type": "PERSON",
+     "char_start": 441,
+     "char_end": 446
+    },
+    {
+     "text": "a thousand years",
+     "type": "DATE",
+     "char_start": 466,
+     "char_end": 482,
+     "alt_types": [
+      "QUANTITY",
+      "CARDINAL"
+     ]
+    },
+    {
+     "text": "Englishman",
+     "type": "NORP",
+     "char_start": 518,
+     "char_end": 528
+    },
+    {
+     "text": "Phileas Fogg",
+     "type": "PERSON",
+     "char_start": 559,
+     "char_end": 571
+    },
+    {
+     "text": "Londoner",
+     "type": "NORP",
+     "char_start": 578,
+     "char_end": 586
+    },
+    {
+     "text": "Change",
+     "type": "ORG",
+     "char_start": 610,
+     "char_end": 616,
+     "alt_types": [
+      "FAC"
+     ],
+     "optional": true
+    },
+    {
+     "text": "Bank",
+     "type": "ORG",
+     "char_start": 629,
+     "char_end": 633,
+     "alt_types": [
+      "FAC"
+     ],
+     "optional": true
+    },
+    {
+     "text": "City",
+     "type": "LOC",
+     "char_start": 669,
+     "char_end": 673,
+     "alt_types": [
+      "GPE"
+     ],
+     "optional": true
+    },
+    {
+     "text": "London",
+     "type": "GPE",
+     "char_start": 700,
+     "char_end": 706
+    },
+    {
+     "text": "Inns of Court",
+     "type": "ORG",
+     "char_start": 809,
+     "char_end": 822,
+     "alt_types": [
+      "FAC"
+     ]
+    },
+    {
+     "text": "Temple",
+     "type": "ORG",
+     "char_start": 838,
+     "char_end": 844,
+     "alt_types": [
+      "FAC"
+     ]
+    },
+    {
+     "text": "Lincoln’s Inn",
+     "type": "ORG",
+     "char_start": 849,
+     "char_end": 862,
+     "alt_types": [
+      "FAC"
+     ]
+    },
+    {
+     "text": "Gray’s Inn",
+     "type": "ORG",
+     "char_start": 867,
+     "char_end": 877,
+     "alt_types": [
+      "FAC"
+     ]
+    },
+    {
+     "text": "Court of Chancery",
+     "type": "ORG",
+     "char_start": 919,
+     "char_end": 936
+    },
+    {
+     "text": "Exchequer",
+     "type": "ORG",
+     "char_start": 948,
+     "char_end": 957
+    },
+    {
+     "text": "Queen’s Bench",
+     "type": "ORG",
+     "char_start": 966,
+     "char_end": 979
+    },
+    {
+     "text": "Ecclesiastical Courts",
+     "type": "ORG",
+     "char_start": 988,
+     "char_end": 1009
+    },
+    {
+     "text": "Royal Institution",
+     "type": "ORG",
+     "char_start": 1224,
+     "char_end": 1241
+    },
+    {
+     "text": "London Institution",
+     "type": "ORG",
+     "char_start": 1249,
+     "char_end": 1267
+    },
+    {
+     "text": "Artisan’s Association",
+     "type": "ORG",
+     "char_start": 1273,
+     "char_end": 1294
+    },
+    {
+     "text": "Institution of Arts and Sciences",
+     "type": "ORG",
+     "char_start": 1303,
+     "char_end": 1335
+    }
+   ]
+  }
+ },
+ {
+  "document": "05_sci_attention",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Attention Is All You Need\n\nBy Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin. Submitted on 2017-06-12.\n\nThe dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Attention Is All You Need",
+     "type": "WORK_OF_ART",
+     "char_start": 0,
+     "char_end": 25
+    },
+    {
+     "text": "Ashish Vaswani",
+     "type": "PERSON",
+     "char_start": 30,
+     "char_end": 44
+    },
+    {
+     "text": "Noam Shazeer",
+     "type": "PERSON",
+     "char_start": 46,
+     "char_end": 58
+    },
+    {
+     "text": "Niki Parmar",
+     "type": "PERSON",
+     "char_start": 60,
+     "char_end": 71
+    },
+    {
+     "text": "Jakob Uszkoreit",
+     "type": "PERSON",
+     "char_start": 73,
+     "char_end": 88
+    },
+    {
+     "text": "Llion Jones",
+     "type": "PERSON",
+     "char_start": 90,
+     "char_end": 101
+    },
+    {
+     "text": "Aidan N. Gomez",
+     "type": "PERSON",
+     "char_start": 103,
+     "char_end": 117
+    },
+    {
+     "text": "Lukasz Kaiser",
+     "type": "PERSON",
+     "char_start": 119,
+     "char_end": 132
+    },
+    {
+     "text": "Illia Polosukhin",
+     "type": "PERSON",
+     "char_start": 134,
+     "char_end": 150
+    },
+    {
+     "text": "2017-06-12",
+     "type": "DATE",
+     "char_start": 165,
+     "char_end": 175
+    },
+    {
+     "text": "Transformer",
+     "type": "PRODUCT",
+     "char_start": 467,
+     "char_end": 478
+    },
+    {
+     "text": "two",
+     "type": "CARDINAL",
+     "char_start": 587,
+     "char_end": 590
+    },
+    {
+     "text": "28.4",
+     "type": "CARDINAL",
+     "char_start": 760,
+     "char_end": 764,
+     "alt_types": [
+      "QUANTITY"
+     ]
+    },
+    {
+     "text": "BLEU",
+     "type": "PRODUCT",
+     "char_start": 765,
+     "char_end": 769,
+     "alt_types": [
+      "ORG"
+     ],
+     "optional": true
+    },
+    {
+     "text": "WMT 2014",
+     "type": "EVENT",
+     "char_start": 777,
+     "char_end": 785,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "English",
+     "type": "LANGUAGE",
+     "char_start": 786,
+     "char_end": 793
+    },
+    {
+     "text": "German",
+     "type": "LANGUAGE",
+     "char_start": 797,
+     "char_end": 803
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 892,
+     "char_end": 893,
+     "alt_types": [
+      "QUANTITY"
+     ]
+    },
+    {
+     "text": "BLEU",
+     "type": "PRODUCT",
+     "char_start": 894,
+     "char_end": 898,
+     "alt_types": [
+      "ORG"
+     ],
+     "optional": true
+    },
+    {
+     "text": "WMT 2014",
+     "type": "EVENT",
+     "char_start": 907,
+     "char_end": 915,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "English",
+     "type": "LANGUAGE",
+     "char_start": 916,
+     "char_end": 923
+    },
+    {
+     "text": "French",
+     "type": "LANGUAGE",
+     "char_start": 927,
+     "char_end": 933
+    },
+    {
+     "text": "BLEU",
+     "type": "PRODUCT",
+     "char_start": 1010,
+     "char_end": 1014,
+     "alt_types": [
+      "ORG"
+     ],
+     "optional": true
+    },
+    {
+     "text": "41.8",
+     "type": "CARDINAL",
+     "char_start": 1024,
+     "char_end": 1028
+    },
+    {
+     "text": "3.5 days",
+     "type": "DATE",
+     "char_start": 1048,
+     "char_end": 1056,
+     "alt_types": [
+      "QUANTITY"
+     ]
+    },
+    {
+     "text": "eight",
+     "type": "CARDINAL",
+     "char_start": 1060,
+     "char_end": 1065
+    },
+    {
+     "text": "Transformer",
+     "type": "PRODUCT",
+     "char_start": 1168,
+     "char_end": 1179
+    },
+    {
+     "text": "English",
+     "type": "LANGUAGE",
+     "char_start": 1243,
+     "char_end": 1250
+    }
+   ]
+  }
+ },
+ {
+  "document": "06_gov_register_a",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Open Meeting: Community Development Advisory Board\n\nAgency: Treasury Department, Community Development Financial Institutions Fund. Published 2024-01-02.\n\nThis notice announces an open meeting of the Community Development Advisory Board (the Advisory Board), which provides advice to the Director of the Community Development Financial Institutions Fund (CDFI Fund). This meeting will be conducted virtually. A link to view the meeting will be posted under the date of the meeting at www.cdfifund.gov/cdab.\n\nACTION: Notice of open meeting.\n\nSUMMARY:\n\nThis notice announces an open meeting of the Community Development Advisory Board (the Advisory Board), which provides advice to the Director of the Community Development Financial Institutions Fund (CDFI Fund). This meeting will be conducted virtually. A link to view the meeting will be posted under the date of the meeting at www.cdfifund.gov/cdab.\n\nDATES: The meeting will be held from 2:00 p.m. to 4:00 p.m. Eastern Time on Wednesday, January 17, 2024.\n\nSubmission of Written Statements:\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Community Development Advisory Board",
+     "type": "ORG",
+     "char_start": 14,
+     "char_end": 50
+    },
+    {
+     "text": "Treasury Department",
+     "type": "ORG",
+     "char_start": 60,
+     "char_end": 79
+    },
+    {
+     "text": "Community Development Financial Institutions Fund",
+     "type": "ORG",
+     "char_start": 81,
+     "char_end": 130
+    },
+    {
+     "text": "2024-01-02",
+     "type": "DATE",
+     "char_start": 142,
+     "char_end": 152
+    },
+    {
+     "text": "Community Development Advisory Board",
+     "type": "ORG",
+     "char_start": 200,
+     "char_end": 236
+    },
+    {
+     "text": "Advisory Board",
+     "type": "ORG",
+     "char_start": 242,
+     "char_end": 256
+    },
+    {
+     "text": "Community Development Financial Institutions Fund",
+     "type": "ORG",
+     "char_start": 304,
+     "char_end": 353
+    },
+    {
+     "text": "CDFI Fund",
+     "type": "ORG",
+     "char_start": 355,
+     "char_end": 364
+    },
+    {
+     "text": "Community Development Advisory Board",
+     "type": "ORG",
+     "char_start": 596,
+     "char_end": 632
+    },
+    {
+     "text": "Advisory Board",
+     "type": "ORG",
+     "char_start": 638,
+     "char_end": 652
+    },
+    {
+     "text": "Community Development Financial Institutions Fund",
+     "type": "ORG",
+     "char_start": 700,
+     "char_end": 749
+    },
+    {
+     "text": "CDFI Fund",
+     "type": "ORG",
+     "char_start": 751,
+     "char_end": 760
+    },
+    {
+     "text": "2:00 p.m.",
+     "type": "TIME",
+     "char_start": 941,
+     "char_end": 950
+    },
+    {
+     "text": "4:00 p.m.",
+     "type": "TIME",
+     "char_start": 954,
+     "char_end": 963
+    },
+    {
+     "text": "Eastern Time",
+     "type": "TIME",
+     "char_start": 964,
+     "char_end": 976,
+     "alt_types": [
+      "LOC"
+     ],
+     "optional": true
+    },
+    {
+     "text": "Wednesday, January 17, 2024",
+     "type": "DATE",
+     "char_start": 980,
+     "char_end": 1007
+    }
+   ]
+  }
+ },
+ {
+  "document": "07_tech_requests_history",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "2.32.0 (2024-05-20) -------------------\n\n**Security** - Fixed an issue where setting `verify=False` on the first request from a Session will cause subsequent requests to the _same origin_ to also ignore cert verification, regardless of the value of `verify`. (https://github.com/psf/requests/security/advisories/GHSA-9wx4-h78v-vm56)\n\n**Improvements** - `verify=True` now reuses a global SSLContext which should improve request time variance between first and subsequent requests. It should also minimize certificate load time on Windows systems when using a Python version built with OpenSSL 3.x. (#6667) - Requests now supports optional use of character detection (`chardet` or `charset_normalizer`) when repackaged or vendored. This enables `pip` and other projects to minimize their vendoring surface area. The `Response.text()` and `apparent_encoding` APIs will default to `utf-8` if neither library is present. (#6702)\n\n**Bugfixes** - Fixed bug in length detection where emoji length was incorrectly calculated in the request content-length. (#6589) - Fixed deserialization bug in JSONDecodeError. (#6629) - Fixed bug where an extra leading `/` (path separator) could lead urllib3 to unnecessarily reparse the request URI.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "2.32.0",
+     "type": "CARDINAL",
+     "char_start": 0,
+     "char_end": 6,
+     "alt_types": [
+      "PRODUCT"
+     ],
+     "optional": true
+    },
+    {
+     "text": "2024-05-20",
+     "type": "DATE",
+     "char_start": 8,
+     "char_end": 18
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 107,
+     "char_end": 112
+    },
+    {
+     "text": "Session",
+     "type": "PRODUCT",
+     "char_start": 128,
+     "char_end": 135,
+     "optional": true
+    },
+    {
+     "text": "github.com",
+     "type": "ORG",
+     "char_start": 268,
+     "char_end": 278,
+     "optional": true
+    },
+    {
+     "text": "GHSA-9wx4-h78v-vm56",
+     "type": "PRODUCT",
+     "char_start": 312,
+     "char_end": 331,
+     "alt_types": [
+      "CARDINAL"
+     ],
+     "optional": true
+    },
+    {
+     "text": "SSLContext",
+     "type": "PRODUCT",
+     "char_start": 387,
+     "char_end": 397,
+     "optional": true
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 449,
+     "char_end": 454
+    },
+    {
+     "text": "Windows",
+     "type": "PRODUCT",
+     "char_start": 529,
+     "char_end": 536
+    },
+    {
+     "text": "Python",
+     "type": "PRODUCT",
+     "char_start": 558,
+     "char_end": 564,
+     "alt_types": [
+      "LANGUAGE"
+     ]
+    },
+    {
+     "text": "OpenSSL",
+     "type": "PRODUCT",
+     "char_start": 584,
+     "char_end": 591
+    },
+    {
+     "text": "3.x",
+     "type": "CARDINAL",
+     "char_start": 592,
+     "char_end": 595,
+     "alt_types": [
+      "PRODUCT"
+     ],
+     "optional": true
+    },
+    {
+     "text": "6667",
+     "type": "CARDINAL",
+     "char_start": 599,
+     "char_end": 603,
+     "optional": true
+    },
+    {
+     "text": "Requests",
+     "type": "PRODUCT",
+     "char_start": 607,
+     "char_end": 615
+    },
+    {
+     "text": "chardet",
+     "type": "PRODUCT",
+     "char_start": 667,
+     "char_end": 674
+    },
+    {
+     "text": "charset_normalizer",
+     "type": "PRODUCT",
+     "char_start": 680,
+     "char_end": 698
+    },
+    {
+     "text": "pip",
+     "type": "PRODUCT",
+     "char_start": 744,
+     "char_end": 747
+    },
+    {
+     "text": "utf-8",
+     "type": "PRODUCT",
+     "char_start": 878,
+     "char_end": 883,
+     "optional": true
+    },
+    {
+     "text": "6702",
+     "type": "CARDINAL",
+     "char_start": 918,
+     "char_end": 922,
+     "optional": true
+    },
+    {
+     "text": "6589",
+     "type": "CARDINAL",
+     "char_start": 1049,
+     "char_end": 1053,
+     "optional": true
+    },
+    {
+     "text": "JSONDecodeError",
+     "type": "PRODUCT",
+     "char_start": 1086,
+     "char_end": 1101,
+     "optional": true
+    },
+    {
+     "text": "6629",
+     "type": "CARDINAL",
+     "char_start": 1105,
+     "char_end": 1109,
+     "optional": true
+    },
+    {
+     "text": "urllib3",
+     "type": "PRODUCT",
+     "char_start": 1178,
+     "char_end": 1185
+    }
+   ]
+  }
+ },
+ {
+  "document": "08_enc_toyota",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Toyota Motor Corporation (Japanese: トヨタ自動車株式会社, Hepburn: Toyota Jidōsha kabushiki gaisha; IPA: [toꜜjota], English: , commonly known as simply Toyota) is a Japanese multinational automotive manufacturer headquartered in Toyota City, Aichi, Japan. Founded in 1937 by Kiichiro Toyoda, Toyota is the largest automobile manufacturer in the world, producing about 10 million vehicles per year. The company was founded as a spinoff of Toyota Industries, a machine maker started by Sakichi Toyoda, Kiichiro's father. Both companies are now part of the Toyota Group, one of the largest conglomerates in the world. While still a department of Toyota Industries, the company developed its first product, the Type A engine, in 1934 and its first passenger car in 1936, the Toyota AA. In the 1960s, Toyota took advantage of the rapidly growing Japanese economy to sell cars to a growing middle-class, leading to the development of the Toyota Corolla, which became the best-selling automobile of all time. The booming economy also funded an international expansion that allowed Toyota to grow into one of the largest automakers in the world, the largest company in Japan and the ninth-largest company in the world by revenue, as of December 2020. Toyota was the world's first automobile manufacturer to produce more than 10 million vehicles per year, a record set in 2012, when it also reported the production of its 200 millionth vehicle. By September 2023, total production reached 300 million vehicles.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Toyota Motor Corporation",
+     "type": "ORG",
+     "char_start": 0,
+     "char_end": 24
+    },
+    {
+     "text": "Japanese",
+     "type": "LANGUAGE",
+     "char_start": 26,
+     "char_end": 34
+    },
+    {
+     "text": "トヨタ自動車株式会社",
+     "type": "ORG",
+     "char_start": 36,
+     "char_end": 46
+    },
+    {
+     "text": "Hepburn",
+     "type": "PERSON",
+     "char_start": 48,
+     "char_end": 55,
+     "alt_types": [
+      "PRODUCT"
+     ],
+     "optional": true
+    },
+    {
+     "text": "Toyota Jidōsha kabushiki gaisha",
+     "type": "ORG",
+     "char_start": 57,
+     "char_end": 88
+    },
+    {
+     "text": "IPA",
+     "type": "ORG",
+     "char_start": 90,
+     "char_end": 93,
+     "optional": true
+    },
+    {
+     "text": "English",
+     "type": "LANGUAGE",
+     "char_start": 106,
+     "char_end": 113
+    },
+    {
+     "text": "Toyota",
+     "type": "ORG",
+     "char_start": 142,
+     "char_end": 148
+    },
+    {
+     "text": "Japanese",
+     "type": "NORP",
+     "char_start": 155,
+     "char_end": 163
+    },
+    {
+     "text": "Toyota City",
+     "type": "GPE",
+     "char_start": 219,
+     "char_end": 230
+    },
+    {
+     "text": "Aichi",
+     "type": "GPE",
+     "char_start": 232,
+     "char_end": 237
+    },
+    {
+     "text": "Japan",
+     "type": "GPE",
+     "char_start": 239,
+     "char_end": 244
+    },
+    {
+     "text": "1937",
+     "type": "DATE",
+     "char_start": 257,
+     "char_end": 261
+    },
+    {
+     "text": "Kiichiro Toyoda",
+     "type": "PERSON",
+     "char_start": 265,
+     "char_end": 280
+    },
+    {
+     "text": "Toyota",
+     "type": "ORG",
+     "char_start": 282,
+     "char_end": 288
+    },
+    {
+     "text": "10 million",
+     "type": "CARDINAL",
+     "char_start": 358,
+     "char_end": 368
+    },
+    {
+     "text": "Toyota Industries",
+     "type": "ORG",
+     "char_start": 428,
+     "char_end": 445
+    },
+    {
+     "text": "Sakichi Toyoda",
+     "type": "PERSON",
+     "char_start": 474,
+     "char_end": 488
+    },
+    {
+     "text": "Kiichiro",
+     "type": "PERSON",
+     "char_start": 490,
+     "char_end": 498
+    },
+    {
+     "text": "Toyota Group",
+     "type": "ORG",
+     "char_start": 544,
+     "char_end": 556
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 558,
+     "char_end": 561,
+     "optional": true
+    },
+    {
+     "text": "Toyota Industries",
+     "type": "ORG",
+     "char_start": 633,
+     "char_end": 650
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 678,
+     "char_end": 683
+    },
+    {
+     "text": "Type A",
+     "type": "PRODUCT",
+     "char_start": 697,
+     "char_end": 703
+    },
+    {
+     "text": "1934",
+     "type": "DATE",
+     "char_start": 715,
+     "char_end": 719
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 728,
+     "char_end": 733
+    },
+    {
+     "text": "1936",
+     "type": "DATE",
+     "char_start": 751,
+     "char_end": 755
+    },
+    {
+     "text": "Toyota AA",
+     "type": "PRODUCT",
+     "char_start": 761,
+     "char_end": 770
+    },
+    {
+     "text": "1960s",
+     "type": "DATE",
+     "char_start": 779,
+     "char_end": 784
+    },
+    {
+     "text": "Toyota",
+     "type": "ORG",
+     "char_start": 786,
+     "char_end": 792
+    },
+    {
+     "text": "Japanese",
+     "type": "NORP",
+     "char_start": 831,
+     "char_end": 839
+    },
+    {
+     "text": "Toyota Corolla",
+     "type": "PRODUCT",
+     "char_start": 922,
+     "char_end": 936
+    },
+    {
+     "text": "Toyota",
+     "type": "ORG",
+     "char_start": 1064,
+     "char_end": 1070
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 1084,
+     "char_end": 1087,
+     "optional": true
+    },
+    {
+     "text": "Japan",
+     "type": "GPE",
+     "char_start": 1151,
+     "char_end": 1156
+    },
+    {
+     "text": "ninth",
+     "type": "ORDINAL",
+     "char_start": 1165,
+     "char_end": 1170
+    },
+    {
+     "text": "December 2020",
+     "type": "DATE",
+     "char_start": 1218,
+     "char_end": 1231
+    },
+    {
+     "text": "Toyota",
+     "type": "ORG",
+     "char_start": 1233,
+     "char_end": 1239
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 1256,
+     "char_end": 1261
+    },
+    {
+     "text": "10 million",
+     "type": "CARDINAL",
+     "char_start": 1307,
+     "char_end": 1317
+    },
+    {
+     "text": "2012",
+     "type": "DATE",
+     "char_start": 1353,
+     "char_end": 1357
+    },
+    {
+     "text": "200 millionth",
+     "type": "ORDINAL",
+     "char_start": 1403,
+     "char_end": 1416
+    },
+    {
+     "text": "September 2023",
+     "type": "DATE",
+     "char_start": 1429,
+     "char_end": 1443
+    },
+    {
+     "text": "300 million",
+     "type": "CARDINAL",
+     "char_start": 1470,
+     "char_end": 1481
+    }
+   ]
+  }
+ },
+ {
+  "document": "09_news_manchester_byelection",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Monday, March 2, 2026\n\nThe Green Party of England and Wales candidate Hannah Spencer has been declared the winner of Thursday's by-election in Gorton and Denton, a parliamentary constituency in Manchester, which was triggered following the resignation of the previous Labour MP Andrew Gwynne. The election marks the first parliamentary by-election won by a Green Party candidate, and the first Green Party election win in the North of England. Spencer will become the fifth current Green Party MP, with just under 41% of the vote, a lead of 12% on the second-place candidate, Matt Goodwin of Reform UK, who received just under 29% of the vote. The election was highly anticipated as a test of confidence for the current Labour government, which has seen numerous high-profile scandals over past months. The Labour candidate received 25% of the vote, dropping 25% from the 50% won at the 2024 general election. The seat was previously regarded as the sixth safest seat for the party in Britain, and had not been lost by a Labour Party candidate since 1931. Mayor of Greater Manchester Andy Burnham had applied to stand as the party's candidate, but was blocked by its National Executive Committee over a worry that Labour would lose the resulting by-election for Mayor, and amid fears he would mount a leadership challenge against Prime Minister Keir Starmer.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Monday, March 2, 2026",
+     "type": "DATE",
+     "char_start": 0,
+     "char_end": 21
+    },
+    {
+     "text": "Green Party of England and Wales",
+     "type": "ORG",
+     "char_start": 27,
+     "char_end": 59
+    },
+    {
+     "text": "Hannah Spencer",
+     "type": "PERSON",
+     "char_start": 70,
+     "char_end": 84
+    },
+    {
+     "text": "Thursday",
+     "type": "DATE",
+     "char_start": 117,
+     "char_end": 125
+    },
+    {
+     "text": "Gorton and Denton",
+     "type": "GPE",
+     "char_start": 143,
+     "char_end": 160,
+     "alt_types": [
+      "LOC"
+     ]
+    },
+    {
+     "text": "Manchester",
+     "type": "GPE",
+     "char_start": 194,
+     "char_end": 204
+    },
+    {
+     "text": "Labour",
+     "type": "ORG",
+     "char_start": 268,
+     "char_end": 274,
+     "alt_types": [
+      "NORP"
+     ]
+    },
+    {
+     "text": "Andrew Gwynne",
+     "type": "PERSON",
+     "char_start": 278,
+     "char_end": 291
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 316,
+     "char_end": 321
+    },
+    {
+     "text": "Green Party",
+     "type": "ORG",
+     "char_start": 357,
+     "char_end": 368
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 388,
+     "char_end": 393
+    },
+    {
+     "text": "Green Party",
+     "type": "ORG",
+     "char_start": 394,
+     "char_end": 405
+    },
+    {
+     "text": "North of England",
+     "type": "LOC",
+     "char_start": 426,
+     "char_end": 442
+    },
+    {
+     "text": "Spencer",
+     "type": "PERSON",
+     "char_start": 444,
+     "char_end": 451
+    },
+    {
+     "text": "fifth",
+     "type": "ORDINAL",
+     "char_start": 468,
+     "char_end": 473
+    },
+    {
+     "text": "Green Party",
+     "type": "ORG",
+     "char_start": 482,
+     "char_end": 493
+    },
+    {
+     "text": "41%",
+     "type": "PERCENT",
+     "char_start": 514,
+     "char_end": 517
+    },
+    {
+     "text": "12%",
+     "type": "PERCENT",
+     "char_start": 541,
+     "char_end": 544
+    },
+    {
+     "text": "second",
+     "type": "ORDINAL",
+     "char_start": 552,
+     "char_end": 558
+    },
+    {
+     "text": "Matt Goodwin",
+     "type": "PERSON",
+     "char_start": 576,
+     "char_end": 588
+    },
+    {
+     "text": "Reform UK",
+     "type": "ORG",
+     "char_start": 592,
+     "char_end": 601
+    },
+    {
+     "text": "29%",
+     "type": "PERCENT",
+     "char_start": 627,
+     "char_end": 630
+    },
+    {
+     "text": "Labour",
+     "type": "ORG",
+     "char_start": 720,
+     "char_end": 726,
+     "alt_types": [
+      "NORP"
+     ]
+    },
+    {
+     "text": "Labour",
+     "type": "ORG",
+     "char_start": 807,
+     "char_end": 813,
+     "alt_types": [
+      "NORP"
+     ]
+    },
+    {
+     "text": "25%",
+     "type": "PERCENT",
+     "char_start": 833,
+     "char_end": 836
+    },
+    {
+     "text": "25%",
+     "type": "PERCENT",
+     "char_start": 859,
+     "char_end": 862
+    },
+    {
+     "text": "50%",
+     "type": "PERCENT",
+     "char_start": 872,
+     "char_end": 875
+    },
+    {
+     "text": "2024 general election",
+     "type": "EVENT",
+     "char_start": 887,
+     "char_end": 908,
+     "alt_types": [
+      "DATE"
+     ]
+    },
+    {
+     "text": "sixth",
+     "type": "ORDINAL",
+     "char_start": 950,
+     "char_end": 955
+    },
+    {
+     "text": "Britain",
+     "type": "GPE",
+     "char_start": 985,
+     "char_end": 992,
+     "alt_types": [
+      "LOC"
+     ]
+    },
+    {
+     "text": "Labour Party",
+     "type": "ORG",
+     "char_start": 1021,
+     "char_end": 1033
+    },
+    {
+     "text": "1931",
+     "type": "DATE",
+     "char_start": 1050,
+     "char_end": 1054
+    },
+    {
+     "text": "Greater Manchester",
+     "type": "GPE",
+     "char_start": 1065,
+     "char_end": 1083,
+     "alt_types": [
+      "LOC"
+     ]
+    },
+    {
+     "text": "Andy Burnham",
+     "type": "PERSON",
+     "char_start": 1084,
+     "char_end": 1096
+    },
+    {
+     "text": "National Executive Committee",
+     "type": "ORG",
+     "char_start": 1167,
+     "char_end": 1195
+    },
+    {
+     "text": "Labour",
+     "type": "ORG",
+     "char_start": 1214,
+     "char_end": 1220
+    },
+    {
+     "text": "Keir Starmer",
+     "type": "PERSON",
+     "char_start": 1345,
+     "char_end": 1357
+    }
+   ]
+  }
+ },
+ {
+  "document": "10_lit_franklin",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Josiah, my father, married young, and carried his wife with three children into New England, about 1682. The conventicles having been forbidden by law, and frequently disturbed, induced some considerable men of his acquaintance to remove to that country, and he was prevailed with to accompany them thither, where they expected to enjoy their mode of religion with freedom. By the same wife he had four children more born there, and by a second wife ten more, in all seventeen; of which I remember thirteen sitting at one time at his table, who all grew up to be men and women, and married; I was the youngest son, and the youngest child but two, and was born in Boston, New England.[10] My mother, the second wife, was Abiah Folger, daughter of Peter Folger, one of the first settlers of New England, of whom honorable mention is made by Cotton Mather,[11] in his church history of that country, entitled _Magnalia Christi Americana_, as \"_a godly, learned Englishman_,\" if I remember the words rightly. I have heard that he wrote sundry small occasional pieces, but only one of them was printed, which I saw now many years since. It was written in 1675, in the home-spun verse of that time and people, and addressed to those then concerned in the government there.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Josiah",
+     "type": "PERSON",
+     "char_start": 0,
+     "char_end": 6
+    },
+    {
+     "text": "three",
+     "type": "CARDINAL",
+     "char_start": 60,
+     "char_end": 65
+    },
+    {
+     "text": "New England",
+     "type": "LOC",
+     "char_start": 80,
+     "char_end": 91,
+     "alt_types": [
+      "GPE"
+     ]
+    },
+    {
+     "text": "1682",
+     "type": "DATE",
+     "char_start": 99,
+     "char_end": 103
+    },
+    {
+     "text": "four",
+     "type": "CARDINAL",
+     "char_start": 398,
+     "char_end": 402
+    },
+    {
+     "text": "second",
+     "type": "ORDINAL",
+     "char_start": 438,
+     "char_end": 444
+    },
+    {
+     "text": "ten",
+     "type": "CARDINAL",
+     "char_start": 450,
+     "char_end": 453
+    },
+    {
+     "text": "seventeen",
+     "type": "CARDINAL",
+     "char_start": 467,
+     "char_end": 476
+    },
+    {
+     "text": "thirteen",
+     "type": "CARDINAL",
+     "char_start": 498,
+     "char_end": 506
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 518,
+     "char_end": 521,
+     "optional": true
+    },
+    {
+     "text": "two",
+     "type": "CARDINAL",
+     "char_start": 642,
+     "char_end": 645
+    },
+    {
+     "text": "Boston",
+     "type": "GPE",
+     "char_start": 663,
+     "char_end": 669
+    },
+    {
+     "text": "New England",
+     "type": "LOC",
+     "char_start": 671,
+     "char_end": 682,
+     "alt_types": [
+      "GPE"
+     ]
+    },
+    {
+     "text": "10",
+     "type": "CARDINAL",
+     "char_start": 684,
+     "char_end": 686,
+     "optional": true
+    },
+    {
+     "text": "second",
+     "type": "ORDINAL",
+     "char_start": 703,
+     "char_end": 709
+    },
+    {
+     "text": "Abiah Folger",
+     "type": "PERSON",
+     "char_start": 720,
+     "char_end": 732
+    },
+    {
+     "text": "Peter Folger",
+     "type": "PERSON",
+     "char_start": 746,
+     "char_end": 758
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 760,
+     "char_end": 763,
+     "optional": true
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 771,
+     "char_end": 776
+    },
+    {
+     "text": "New England",
+     "type": "LOC",
+     "char_start": 789,
+     "char_end": 800,
+     "alt_types": [
+      "GPE"
+     ]
+    },
+    {
+     "text": "Cotton Mather",
+     "type": "PERSON",
+     "char_start": 839,
+     "char_end": 852
+    },
+    {
+     "text": "11",
+     "type": "CARDINAL",
+     "char_start": 854,
+     "char_end": 856,
+     "optional": true
+    },
+    {
+     "text": "Magnalia Christi Americana",
+     "type": "WORK_OF_ART",
+     "char_start": 907,
+     "char_end": 933
+    },
+    {
+     "text": "Englishman",
+     "type": "NORP",
+     "char_start": 958,
+     "char_end": 968
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 1073,
+     "char_end": 1076,
+     "optional": true
+    },
+    {
+     "text": "1675",
+     "type": "DATE",
+     "char_start": 1150,
+     "char_end": 1154
+    }
+   ]
+  }
+ },
+ {
+  "document": "11_enc_lake_baikal",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Lake Baikal is a rift lake and the deepest lake in the world. It is situated in southern Siberia, Russia, between the federal subjects of Irkutsk Oblast to the northwest and the Republic of Buryatia to the southeast. At 31,722 km2 (12,248 sq mi)—slightly larger than Belgium—Lake Baikal is the world's seventh-largest lake by surface area, as well as the second-largest lake in Eurasia after the Caspian Sea. However, because it is also the deepest lake, with a maximum depth of 1,642 metres (5,387 feet), Lake Baikal is the world's largest freshwater lake by volume, containing 23,615.39 km3 (5,670 cu mi) of water or 22–23% of the world's fresh surface water, more than all of the North American Great Lakes combined. It is also the world's oldest lake at 25–30 million years, and among the clearest. It is estimated that the lake contains around 19% of the unfrozen fresh water on the planet. Lake Baikal is home to thousands of species of plants and animals, many of them endemic to the region. It is also home to Buryat tribes, who raise goats, camels, cattle, sheep, and horses, on the eastern side of the lake within Buryatia, where the mean temperature varies from a winter minimum of −19 °C (−2 °F) to a summer maximum of 14 °C (57 °F). The region to the east of Lake Baikal is referred to as Transbaikalia or as the Transbaikal, and the loosely defined region around the lake itself is sometimes known as Baikalia. UNESCO declared Baikal a World Heritage Site in 1996.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Lake Baikal",
+     "type": "LOC",
+     "char_start": 0,
+     "char_end": 11
+    },
+    {
+     "text": "Siberia",
+     "type": "LOC",
+     "char_start": 89,
+     "char_end": 96
+    },
+    {
+     "text": "Russia",
+     "type": "GPE",
+     "char_start": 98,
+     "char_end": 104
+    },
+    {
+     "text": "Irkutsk Oblast",
+     "type": "GPE",
+     "char_start": 138,
+     "char_end": 152
+    },
+    {
+     "text": "Republic of Buryatia",
+     "type": "GPE",
+     "char_start": 178,
+     "char_end": 198
+    },
+    {
+     "text": "31,722 km2",
+     "type": "QUANTITY",
+     "char_start": 220,
+     "char_end": 230
+    },
+    {
+     "text": "12,248 sq mi",
+     "type": "QUANTITY",
+     "char_start": 232,
+     "char_end": 244
+    },
+    {
+     "text": "Belgium",
+     "type": "GPE",
+     "char_start": 267,
+     "char_end": 274
+    },
+    {
+     "text": "Lake Baikal",
+     "type": "LOC",
+     "char_start": 275,
+     "char_end": 286
+    },
+    {
+     "text": "seventh",
+     "type": "ORDINAL",
+     "char_start": 302,
+     "char_end": 309
+    },
+    {
+     "text": "second",
+     "type": "ORDINAL",
+     "char_start": 355,
+     "char_end": 361
+    },
+    {
+     "text": "Eurasia",
+     "type": "LOC",
+     "char_start": 378,
+     "char_end": 385
+    },
+    {
+     "text": "Caspian Sea",
+     "type": "LOC",
+     "char_start": 396,
+     "char_end": 407
+    },
+    {
+     "text": "1,642 metres",
+     "type": "QUANTITY",
+     "char_start": 479,
+     "char_end": 491
+    },
+    {
+     "text": "5,387 feet",
+     "type": "QUANTITY",
+     "char_start": 493,
+     "char_end": 503
+    },
+    {
+     "text": "Lake Baikal",
+     "type": "LOC",
+     "char_start": 506,
+     "char_end": 517
+    },
+    {
+     "text": "23,615.39 km3",
+     "type": "QUANTITY",
+     "char_start": 579,
+     "char_end": 592
+    },
+    {
+     "text": "5,670 cu mi",
+     "type": "QUANTITY",
+     "char_start": 594,
+     "char_end": 605
+    },
+    {
+     "text": "22",
+     "type": "PERCENT",
+     "char_start": 619,
+     "char_end": 621,
+     "alt_types": [
+      "CARDINAL"
+     ]
+    },
+    {
+     "text": "23%",
+     "type": "PERCENT",
+     "char_start": 622,
+     "char_end": 625
+    },
+    {
+     "text": "North American",
+     "type": "NORP",
+     "char_start": 683,
+     "char_end": 697,
+     "alt_types": [
+      "LOC"
+     ]
+    },
+    {
+     "text": "Great Lakes",
+     "type": "LOC",
+     "char_start": 698,
+     "char_end": 709
+    },
+    {
+     "text": "25",
+     "type": "CARDINAL",
+     "char_start": 758,
+     "char_end": 760,
+     "alt_types": [
+      "DATE",
+      "QUANTITY"
+     ]
+    },
+    {
+     "text": "30 million years",
+     "type": "DATE",
+     "char_start": 761,
+     "char_end": 777,
+     "alt_types": [
+      "QUANTITY"
+     ]
+    },
+    {
+     "text": "19%",
+     "type": "PERCENT",
+     "char_start": 849,
+     "char_end": 852
+    },
+    {
+     "text": "Lake Baikal",
+     "type": "LOC",
+     "char_start": 896,
+     "char_end": 907
+    },
+    {
+     "text": "thousands",
+     "type": "CARDINAL",
+     "char_start": 919,
+     "char_end": 928,
+     "optional": true
+    },
+    {
+     "text": "Buryat",
+     "type": "NORP",
+     "char_start": 1018,
+     "char_end": 1024
+    },
+    {
+     "text": "Buryatia",
+     "type": "GPE",
+     "char_start": 1124,
+     "char_end": 1132
+    },
+    {
+     "text": "winter",
+     "type": "DATE",
+     "char_start": 1175,
+     "char_end": 1181,
+     "optional": true
+    },
+    {
+     "text": "−19 °C",
+     "type": "QUANTITY",
+     "char_start": 1193,
+     "char_end": 1199
+    },
+    {
+     "text": "−2 °F",
+     "type": "QUANTITY",
+     "char_start": 1201,
+     "char_end": 1206
+    },
+    {
+     "text": "summer",
+     "type": "DATE",
+     "char_start": 1213,
+     "char_end": 1219,
+     "optional": true
+    },
+    {
+     "text": "14 °C",
+     "type": "QUANTITY",
+     "char_start": 1231,
+     "char_end": 1236
+    },
+    {
+     "text": "57 °F",
+     "type": "QUANTITY",
+     "char_start": 1238,
+     "char_end": 1243
+    },
+    {
+     "text": "Lake Baikal",
+     "type": "LOC",
+     "char_start": 1272,
+     "char_end": 1283
+    },
+    {
+     "text": "Transbaikalia",
+     "type": "LOC",
+     "char_start": 1302,
+     "char_end": 1315
+    },
+    {
+     "text": "Transbaikal",
+     "type": "LOC",
+     "char_start": 1326,
+     "char_end": 1337
+    },
+    {
+     "text": "Baikalia",
+     "type": "LOC",
+     "char_start": 1415,
+     "char_end": 1423
+    },
+    {
+     "text": "UNESCO",
+     "type": "ORG",
+     "char_start": 1425,
+     "char_end": 1431
+    },
+    {
+     "text": "Baikal",
+     "type": "LOC",
+     "char_start": 1441,
+     "char_end": 1447
+    },
+    {
+     "text": "1996",
+     "type": "DATE",
+     "char_start": 1473,
+     "char_end": 1477
+    }
+   ]
+  }
+ },
+ {
+  "document": "12_news_okinawa_boats",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Monday, March 16, 2026\n\nOn Monday, two boats carrying 21 people total capsized at Henoko Bay, Nago, a U.S. military base relocation site in Okinawa Prefecture, Japan. Officials said all of the passengers went into the water, and the captain of one of the boats and a female passenger perished. Additionally, two others were hurt; their injuries were not life threatening. Rescuers aided people in the water. The Japanese Coast Guard (JCG) said 18 of those who were on the boats were classmates from a high school in Kyoto. The boats were named the Heiwa Maru and the Fukutsu, carrying ten and eight students onboard, respectively. The JCG stated that the case is under investigation.\n\n== Sources == 2 dead, including teen girl, after boats carrying students capsize near site of new U.S. military base in Japan — CBS News, AFP, March 16, 2026 Mari Yamaguchi. 2 dead after 2 boats carrying students capsize off US base construction site in southern Japan — ABC News, AP, March 16, 2026\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Monday, March 16, 2026",
+     "type": "DATE",
+     "char_start": 0,
+     "char_end": 22
+    },
+    {
+     "text": "Monday",
+     "type": "DATE",
+     "char_start": 27,
+     "char_end": 33
+    },
+    {
+     "text": "two",
+     "type": "CARDINAL",
+     "char_start": 35,
+     "char_end": 38
+    },
+    {
+     "text": "21",
+     "type": "CARDINAL",
+     "char_start": 54,
+     "char_end": 56
+    },
+    {
+     "text": "Henoko Bay",
+     "type": "LOC",
+     "char_start": 82,
+     "char_end": 92
+    },
+    {
+     "text": "Nago",
+     "type": "GPE",
+     "char_start": 94,
+     "char_end": 98
+    },
+    {
+     "text": "U.S.",
+     "type": "GPE",
+     "char_start": 102,
+     "char_end": 106
+    },
+    {
+     "text": "Okinawa Prefecture",
+     "type": "GPE",
+     "char_start": 140,
+     "char_end": 158
+    },
+    {
+     "text": "Japan",
+     "type": "GPE",
+     "char_start": 160,
+     "char_end": 165
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 244,
+     "char_end": 247,
+     "optional": true
+    },
+    {
+     "text": "two",
+     "type": "CARDINAL",
+     "char_start": 308,
+     "char_end": 311
+    },
+    {
+     "text": "Japanese Coast Guard",
+     "type": "ORG",
+     "char_start": 412,
+     "char_end": 432
+    },
+    {
+     "text": "JCG",
+     "type": "ORG",
+     "char_start": 434,
+     "char_end": 437
+    },
+    {
+     "text": "18",
+     "type": "CARDINAL",
+     "char_start": 444,
+     "char_end": 446
+    },
+    {
+     "text": "Kyoto",
+     "type": "GPE",
+     "char_start": 516,
+     "char_end": 521
+    },
+    {
+     "text": "Heiwa Maru",
+     "type": "PRODUCT",
+     "char_start": 548,
+     "char_end": 558
+    },
+    {
+     "text": "Fukutsu",
+     "type": "PRODUCT",
+     "char_start": 567,
+     "char_end": 574
+    },
+    {
+     "text": "ten",
+     "type": "CARDINAL",
+     "char_start": 585,
+     "char_end": 588
+    },
+    {
+     "text": "eight",
+     "type": "CARDINAL",
+     "char_start": 593,
+     "char_end": 598
+    },
+    {
+     "text": "JCG",
+     "type": "ORG",
+     "char_start": 635,
+     "char_end": 638
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 699,
+     "char_end": 700
+    },
+    {
+     "text": "U.S.",
+     "type": "GPE",
+     "char_start": 783,
+     "char_end": 787
+    },
+    {
+     "text": "Japan",
+     "type": "GPE",
+     "char_start": 805,
+     "char_end": 810
+    },
+    {
+     "text": "CBS News",
+     "type": "ORG",
+     "char_start": 813,
+     "char_end": 821
+    },
+    {
+     "text": "AFP",
+     "type": "ORG",
+     "char_start": 823,
+     "char_end": 826
+    },
+    {
+     "text": "March 16, 2026",
+     "type": "DATE",
+     "char_start": 828,
+     "char_end": 842
+    },
+    {
+     "text": "Mari Yamaguchi",
+     "type": "PERSON",
+     "char_start": 843,
+     "char_end": 857
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 859,
+     "char_end": 860
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 872,
+     "char_end": 873
+    },
+    {
+     "text": "US",
+     "type": "GPE",
+     "char_start": 910,
+     "char_end": 912
+    },
+    {
+     "text": "Japan",
+     "type": "GPE",
+     "char_start": 948,
+     "char_end": 953
+    },
+    {
+     "text": "ABC News",
+     "type": "ORG",
+     "char_start": 956,
+     "char_end": 964
+    },
+    {
+     "text": "AP",
+     "type": "ORG",
+     "char_start": 966,
+     "char_end": 968
+    },
+    {
+     "text": "March 16, 2026",
+     "type": "DATE",
+     "char_start": 970,
+     "char_end": 984
+    }
+   ]
+  }
+ },
+ {
+  "document": "13_travel_kyoto",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Kyōto (京都) was the capital of Japan for over a millennium, and carries a reputation as the nation's most beautiful city and its cultural capital - even the national government's Agency for Cultural Affairs moved there in 2023. However, visitors may be surprised by how much work they will have to do to see Kyoto's beautiful side. Most first impressions of the city will be of the urban sprawl of central Kyoto, around the ultra-modern glass-and-steel train station, which is itself an example of a city steeped in tradition colliding with the modern world. Nonetheless, the persistent visitor will soon discover Kyoto's hidden beauty in the temples and parks which ring the city center, and find that the city has much more to offer than immediately meets the eye. The city has a multi-lingual Official Travel Guide site.\n\n== Districts ==\n\nThough dwarfed in size by other major Japanese cities, Kyoto is vast in terms of its rich cultural heritage - the material endowment of over a thousand years as the country's imperial capital. The city's numerous palaces, shrines, temples and other landmarks are spread out over the following districts:\n\n== Understand == Nestled among the mountains of the Kansai region of Western Honshu, Kyoto was the capital of Japan and the residence of the Emperor from 794 until the Meiji Restoration of 1868, when the capital was moved to Tokyo.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Kyōto",
+     "type": "GPE",
+     "char_start": 0,
+     "char_end": 5
+    },
+    {
+     "text": "京都",
+     "type": "GPE",
+     "char_start": 7,
+     "char_end": 9
+    },
+    {
+     "text": "Japan",
+     "type": "GPE",
+     "char_start": 30,
+     "char_end": 35
+    },
+    {
+     "text": "a millennium",
+     "type": "DATE",
+     "char_start": 45,
+     "char_end": 57,
+     "optional": true
+    },
+    {
+     "text": "Agency for Cultural Affairs",
+     "type": "ORG",
+     "char_start": 178,
+     "char_end": 205
+    },
+    {
+     "text": "2023",
+     "type": "DATE",
+     "char_start": 221,
+     "char_end": 225
+    },
+    {
+     "text": "Kyoto",
+     "type": "GPE",
+     "char_start": 307,
+     "char_end": 312
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 336,
+     "char_end": 341,
+     "optional": true
+    },
+    {
+     "text": "Kyoto",
+     "type": "GPE",
+     "char_start": 405,
+     "char_end": 410
+    },
+    {
+     "text": "Kyoto",
+     "type": "GPE",
+     "char_start": 613,
+     "char_end": 618
+    },
+    {
+     "text": "Official Travel Guide",
+     "type": "WORK_OF_ART",
+     "char_start": 795,
+     "char_end": 816,
+     "optional": true
+    },
+    {
+     "text": "Japanese",
+     "type": "NORP",
+     "char_start": 879,
+     "char_end": 887
+    },
+    {
+     "text": "Kyoto",
+     "type": "GPE",
+     "char_start": 896,
+     "char_end": 901
+    },
+    {
+     "text": "a thousand years",
+     "type": "DATE",
+     "char_start": 982,
+     "char_end": 998,
+     "alt_types": [
+      "QUANTITY",
+      "CARDINAL"
+     ]
+    },
+    {
+     "text": "Kansai",
+     "type": "LOC",
+     "char_start": 1198,
+     "char_end": 1204
+    },
+    {
+     "text": "Western Honshu",
+     "type": "LOC",
+     "char_start": 1215,
+     "char_end": 1229
+    },
+    {
+     "text": "Kyoto",
+     "type": "GPE",
+     "char_start": 1231,
+     "char_end": 1236
+    },
+    {
+     "text": "Japan",
+     "type": "GPE",
+     "char_start": 1256,
+     "char_end": 1261
+    },
+    {
+     "text": "794",
+     "type": "DATE",
+     "char_start": 1300,
+     "char_end": 1303
+    },
+    {
+     "text": "Meiji Restoration",
+     "type": "EVENT",
+     "char_start": 1314,
+     "char_end": 1331
+    },
+    {
+     "text": "1868",
+     "type": "DATE",
+     "char_start": 1335,
+     "char_end": 1339
+    },
+    {
+     "text": "Tokyo",
+     "type": "GPE",
+     "char_start": 1371,
+     "char_end": 1376
+    }
+   ]
+  }
+ },
+ {
+  "document": "14_sci_resnet",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Deep Residual Learning for Image Recognition\n\nBy Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun. Submitted on 2015-12-10.\n\nDeeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions. We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth. On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers---8x deeper than VGG nets but still having lower complexity. An ensemble of these residual nets achieves 3.57% error on the ImageNet test set. This result won the 1st place on the ILSVRC 2015 classification task. We also present analysis on CIFAR-10 with 100 and 1000 layers. The depth of representations is of central importance for many visual recognition tasks. Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset. Deep residual nets are foundations of our submissions to ILSVRC &amp; COCO 2015 competitions, where we also won the 1st places on the tasks of ImageNet detection, ImageNet localization, COCO detection, and COCO segmentation.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Deep Residual Learning for Image Recognition",
+     "type": "WORK_OF_ART",
+     "char_start": 0,
+     "char_end": 44
+    },
+    {
+     "text": "Kaiming He",
+     "type": "PERSON",
+     "char_start": 49,
+     "char_end": 59
+    },
+    {
+     "text": "Xiangyu Zhang",
+     "type": "PERSON",
+     "char_start": 61,
+     "char_end": 74
+    },
+    {
+     "text": "Shaoqing Ren",
+     "type": "PERSON",
+     "char_start": 76,
+     "char_end": 88
+    },
+    {
+     "text": "Jian Sun",
+     "type": "PERSON",
+     "char_start": 90,
+     "char_end": 98
+    },
+    {
+     "text": "2015-12-10",
+     "type": "DATE",
+     "char_start": 113,
+     "char_end": 123
+    },
+    {
+     "text": "ImageNet",
+     "type": "PRODUCT",
+     "char_start": 627,
+     "char_end": 635,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "152",
+     "type": "CARDINAL",
+     "char_start": 692,
+     "char_end": 695
+    },
+    {
+     "text": "8x",
+     "type": "CARDINAL",
+     "char_start": 705,
+     "char_end": 707
+    },
+    {
+     "text": "VGG",
+     "type": "PRODUCT",
+     "char_start": 720,
+     "char_end": 723,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "3.57%",
+     "type": "PERCENT",
+     "char_start": 808,
+     "char_end": 813
+    },
+    {
+     "text": "ImageNet",
+     "type": "PRODUCT",
+     "char_start": 827,
+     "char_end": 835,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "1st",
+     "type": "ORDINAL",
+     "char_start": 866,
+     "char_end": 869
+    },
+    {
+     "text": "ILSVRC 2015",
+     "type": "EVENT",
+     "char_start": 883,
+     "char_end": 894,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "CIFAR-10",
+     "type": "PRODUCT",
+     "char_start": 944,
+     "char_end": 952,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "100",
+     "type": "CARDINAL",
+     "char_start": 958,
+     "char_end": 961
+    },
+    {
+     "text": "1000",
+     "type": "CARDINAL",
+     "char_start": 966,
+     "char_end": 970
+    },
+    {
+     "text": "28%",
+     "type": "PERCENT",
+     "char_start": 1130,
+     "char_end": 1133
+    },
+    {
+     "text": "COCO",
+     "type": "PRODUCT",
+     "char_start": 1162,
+     "char_end": 1166,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "ILSVRC",
+     "type": "EVENT",
+     "char_start": 1250,
+     "char_end": 1256,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "COCO 2015",
+     "type": "EVENT",
+     "char_start": 1263,
+     "char_end": 1272,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "1st",
+     "type": "ORDINAL",
+     "char_start": 1309,
+     "char_end": 1312
+    },
+    {
+     "text": "ImageNet",
+     "type": "PRODUCT",
+     "char_start": 1336,
+     "char_end": 1344,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "ImageNet",
+     "type": "PRODUCT",
+     "char_start": 1356,
+     "char_end": 1364,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "COCO",
+     "type": "PRODUCT",
+     "char_start": 1379,
+     "char_end": 1383,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "COCO",
+     "type": "PRODUCT",
+     "char_start": 1399,
+     "char_end": 1403,
+     "alt_types": [
+      "ORG"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "document": "15_gov_register_b",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Applications for Amendments to Facility Operating Licenses Involving Proposed No Significant Hazards Considerations and Containing Sensitive Unclassified Non-Safeguards Information and Order Imposing Procedures for Access to Sensitive Unclassified Non-Safeguards Information\n\nAgency: Nuclear Regulatory Commission. Published 2024-01-02.\n\nThe U.S. Nuclear Regulatory Commission (NRC) received and is considering approval of two amendment requests. The amendment requests are for Millstone Power Station, Unit 3 and Watts Bar Nuclear Plant, Units 1 and 2. For each amendment request, the NRC proposes to determine that it involves no significant hazards consideration (NSHC). Because each amendment request contains sensitive unclassified non- safeguards information (SUNSI), an order imposes procedures to obtain access to SUNSI for contention preparation by persons who file a hearing request or petition for leave to intervene.\n\nany other reviewing officers) will consider and resolve requests for access to SUNSI, and motions for protective orders, in a timely fashion in order to minimize any unnecessary delays in identifying those petitioners who have standing and who have propounded contentions meeting the specificity and basis requirements in 10 CFR part 2. The attachment to this Order summarizes the general target schedule for processing and resolving requests under these procedures.\n\nIt is so ordered.\n\nDated: December 22, 2023. For the Nuclear Regulatory Commission\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Nuclear Regulatory Commission",
+     "type": "ORG",
+     "char_start": 284,
+     "char_end": 313
+    },
+    {
+     "text": "2024-01-02",
+     "type": "DATE",
+     "char_start": 325,
+     "char_end": 335
+    },
+    {
+     "text": "U.S. Nuclear Regulatory Commission",
+     "type": "ORG",
+     "char_start": 342,
+     "char_end": 376
+    },
+    {
+     "text": "NRC",
+     "type": "ORG",
+     "char_start": 378,
+     "char_end": 381
+    },
+    {
+     "text": "two",
+     "type": "CARDINAL",
+     "char_start": 423,
+     "char_end": 426
+    },
+    {
+     "text": "Millstone Power Station",
+     "type": "FAC",
+     "char_start": 478,
+     "char_end": 501
+    },
+    {
+     "text": "3",
+     "type": "CARDINAL",
+     "char_start": 508,
+     "char_end": 509,
+     "alt_types": [
+      "FAC"
+     ],
+     "optional": true
+    },
+    {
+     "text": "Watts Bar Nuclear Plant",
+     "type": "FAC",
+     "char_start": 514,
+     "char_end": 537
+    },
+    {
+     "text": "1",
+     "type": "CARDINAL",
+     "char_start": 545,
+     "char_end": 546,
+     "alt_types": [
+      "FAC"
+     ],
+     "optional": true
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 551,
+     "char_end": 552,
+     "alt_types": [
+      "FAC"
+     ],
+     "optional": true
+    },
+    {
+     "text": "NRC",
+     "type": "ORG",
+     "char_start": 586,
+     "char_end": 589
+    },
+    {
+     "text": "10 CFR part 2",
+     "type": "LAW",
+     "char_start": 1252,
+     "char_end": 1265
+    },
+    {
+     "text": "December 22, 2023",
+     "type": "DATE",
+     "char_start": 1424,
+     "char_end": 1441
+    },
+    {
+     "text": "Nuclear Regulatory Commission",
+     "type": "ORG",
+     "char_start": 1451,
+     "char_end": 1480
+    }
+   ]
+  }
+ },
+ {
+  "document": "16_enc_apollo_11",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Apollo 11 (July 16–24, 1969) was the American spaceflight that first landed humans on the Moon, and the fifth crewed mission of NASA's Apollo program. The mission was crewed by Commander Neil Armstrong, Command Module Pilot Michael Collins, and Lunar Module Pilot Edwin \"Buzz\" Aldrin, all of whom were on their second and final spaceflight. Launched atop a Saturn V rocket from Kennedy Space Center in Florida on July 16 at 13:32 UTC, the Apollo spacecraft consisted of three parts: the command module (CM), which housed the three astronauts and was the only part to return to Earth; the service module (SM), which provided propulsion, electrical power, oxygen, and water to the command module; and the Lunar Module (LM). The LM itself consisted of two stages: a descent stage with the engine for landing on the Moon, and an ascent stage containing a cabin for two astronauts and the engine to return them to lunar orbit. After a three-day transit, Armstrong and Aldrin descended to the surface aboard the LM Eagle, landing in the Sea of Tranquility (Mare Tranquillitatis) on July 20 at 20:17 UTC while Collins remained in lunar orbit aboard the CM Columbia. Armstrong became the first human to walk on the Moon approximately six hours after landing.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Apollo 11",
+     "type": "EVENT",
+     "char_start": 0,
+     "char_end": 9,
+     "alt_types": [
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "July 16–24, 1969",
+     "type": "DATE",
+     "char_start": 11,
+     "char_end": 27
+    },
+    {
+     "text": "American",
+     "type": "NORP",
+     "char_start": 37,
+     "char_end": 45
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 63,
+     "char_end": 68,
+     "optional": true
+    },
+    {
+     "text": "Moon",
+     "type": "LOC",
+     "char_start": 90,
+     "char_end": 94
+    },
+    {
+     "text": "fifth",
+     "type": "ORDINAL",
+     "char_start": 104,
+     "char_end": 109
+    },
+    {
+     "text": "NASA",
+     "type": "ORG",
+     "char_start": 128,
+     "char_end": 132
+    },
+    {
+     "text": "Apollo program",
+     "type": "EVENT",
+     "char_start": 135,
+     "char_end": 149,
+     "alt_types": [
+      "ORG",
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "Neil Armstrong",
+     "type": "PERSON",
+     "char_start": 187,
+     "char_end": 201
+    },
+    {
+     "text": "Michael Collins",
+     "type": "PERSON",
+     "char_start": 224,
+     "char_end": 239
+    },
+    {
+     "text": "Edwin \"Buzz\" Aldrin",
+     "type": "PERSON",
+     "char_start": 264,
+     "char_end": 283
+    },
+    {
+     "text": "second",
+     "type": "ORDINAL",
+     "char_start": 311,
+     "char_end": 317
+    },
+    {
+     "text": "Saturn V",
+     "type": "PRODUCT",
+     "char_start": 357,
+     "char_end": 365
+    },
+    {
+     "text": "Kennedy Space Center",
+     "type": "FAC",
+     "char_start": 378,
+     "char_end": 398,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "Florida",
+     "type": "GPE",
+     "char_start": 402,
+     "char_end": 409
+    },
+    {
+     "text": "July 16",
+     "type": "DATE",
+     "char_start": 413,
+     "char_end": 420
+    },
+    {
+     "text": "13:32 UTC",
+     "type": "TIME",
+     "char_start": 424,
+     "char_end": 433
+    },
+    {
+     "text": "Apollo",
+     "type": "PRODUCT",
+     "char_start": 439,
+     "char_end": 445,
+     "alt_types": [
+      "EVENT"
+     ]
+    },
+    {
+     "text": "three",
+     "type": "CARDINAL",
+     "char_start": 470,
+     "char_end": 475
+    },
+    {
+     "text": "CM",
+     "type": "PRODUCT",
+     "char_start": 503,
+     "char_end": 505,
+     "optional": true
+    },
+    {
+     "text": "three",
+     "type": "CARDINAL",
+     "char_start": 525,
+     "char_end": 530
+    },
+    {
+     "text": "Earth",
+     "type": "LOC",
+     "char_start": 577,
+     "char_end": 582
+    },
+    {
+     "text": "SM",
+     "type": "PRODUCT",
+     "char_start": 604,
+     "char_end": 606,
+     "optional": true
+    },
+    {
+     "text": "Lunar Module",
+     "type": "PRODUCT",
+     "char_start": 703,
+     "char_end": 715,
+     "optional": true
+    },
+    {
+     "text": "LM",
+     "type": "PRODUCT",
+     "char_start": 717,
+     "char_end": 719,
+     "optional": true
+    },
+    {
+     "text": "LM",
+     "type": "PRODUCT",
+     "char_start": 726,
+     "char_end": 728,
+     "optional": true
+    },
+    {
+     "text": "two",
+     "type": "CARDINAL",
+     "char_start": 749,
+     "char_end": 752
+    },
+    {
+     "text": "Moon",
+     "type": "LOC",
+     "char_start": 812,
+     "char_end": 816
+    },
+    {
+     "text": "two",
+     "type": "CARDINAL",
+     "char_start": 861,
+     "char_end": 864
+    },
+    {
+     "text": "three-day",
+     "type": "DATE",
+     "char_start": 930,
+     "char_end": 939
+    },
+    {
+     "text": "Armstrong",
+     "type": "PERSON",
+     "char_start": 949,
+     "char_end": 958
+    },
+    {
+     "text": "Aldrin",
+     "type": "PERSON",
+     "char_start": 963,
+     "char_end": 969
+    },
+    {
+     "text": "LM",
+     "type": "PRODUCT",
+     "char_start": 1006,
+     "char_end": 1008,
+     "optional": true
+    },
+    {
+     "text": "Eagle",
+     "type": "PRODUCT",
+     "char_start": 1009,
+     "char_end": 1014
+    },
+    {
+     "text": "Sea of Tranquility",
+     "type": "LOC",
+     "char_start": 1031,
+     "char_end": 1049
+    },
+    {
+     "text": "Mare Tranquillitatis",
+     "type": "LOC",
+     "char_start": 1051,
+     "char_end": 1071
+    },
+    {
+     "text": "July 20",
+     "type": "DATE",
+     "char_start": 1076,
+     "char_end": 1083
+    },
+    {
+     "text": "20:17 UTC",
+     "type": "TIME",
+     "char_start": 1087,
+     "char_end": 1096
+    },
+    {
+     "text": "Collins",
+     "type": "PERSON",
+     "char_start": 1103,
+     "char_end": 1110
+    },
+    {
+     "text": "CM",
+     "type": "PRODUCT",
+     "char_start": 1146,
+     "char_end": 1148,
+     "optional": true
+    },
+    {
+     "text": "Columbia",
+     "type": "PRODUCT",
+     "char_start": 1149,
+     "char_end": 1157
+    },
+    {
+     "text": "Armstrong",
+     "type": "PERSON",
+     "char_start": 1159,
+     "char_end": 1168
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 1180,
+     "char_end": 1185
+    },
+    {
+     "text": "Moon",
+     "type": "LOC",
+     "char_start": 1207,
+     "char_end": 1211
+    },
+    {
+     "text": "six hours",
+     "type": "TIME",
+     "char_start": 1226,
+     "char_end": 1235
+    }
+   ]
+  }
+ },
+ {
+  "document": "17_news_moreton_bay",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Monday, March 9, 2026\n\nThis past Friday, Justice Paul Smith of the Supreme Court of Queensland ruled that the City of Moreton Bay Council, immediately north of Brisbane, Australia, acted unlawfully when it removed several homeless people camping in public parks last year. The court concluded the Council breached the law by providing insufficient time for the homeless people to find alternative accommodation and by disposing of their personal belongings without consent. In the judgement, Justice Smith said the Council made \"errors of law\" finding that the Council's seizure and disposal of the property of eight homeless people at Eddie Hyland Park — including their tents and other personal belongings — without consent in April and May last year violated human rights. Although the eviction involved eight campers at the park, the legal case was brought by eleven applicants who said they were affected by the Council's enforcement actions. The judgement noted that the Council would still be allowed to remove campers from public parks provided this was done \"lawfully\". On Friday, the Council published a statement noting that eight homeless people had taken the Council to court and linking to the Supreme Court judgement. In that statement Council stated it would continue enforcing its ban on camping on public land. Responsibility for providing shelter to homeless people rested with the Queensland state government according to the Council.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Monday, March 9, 2026",
+     "type": "DATE",
+     "char_start": 0,
+     "char_end": 21
+    },
+    {
+     "text": "past Friday",
+     "type": "DATE",
+     "char_start": 28,
+     "char_end": 39
+    },
+    {
+     "text": "Paul Smith",
+     "type": "PERSON",
+     "char_start": 49,
+     "char_end": 59
+    },
+    {
+     "text": "Supreme Court of Queensland",
+     "type": "ORG",
+     "char_start": 67,
+     "char_end": 94
+    },
+    {
+     "text": "City of Moreton Bay Council",
+     "type": "ORG",
+     "char_start": 110,
+     "char_end": 137
+    },
+    {
+     "text": "Brisbane",
+     "type": "GPE",
+     "char_start": 160,
+     "char_end": 168
+    },
+    {
+     "text": "Australia",
+     "type": "GPE",
+     "char_start": 170,
+     "char_end": 179
+    },
+    {
+     "text": "last year",
+     "type": "DATE",
+     "char_start": 262,
+     "char_end": 271
+    },
+    {
+     "text": "Council",
+     "type": "ORG",
+     "char_start": 297,
+     "char_end": 304,
+     "optional": true
+    },
+    {
+     "text": "Smith",
+     "type": "PERSON",
+     "char_start": 500,
+     "char_end": 505
+    },
+    {
+     "text": "Council",
+     "type": "ORG",
+     "char_start": 515,
+     "char_end": 522,
+     "optional": true
+    },
+    {
+     "text": "Council",
+     "type": "ORG",
+     "char_start": 561,
+     "char_end": 568,
+     "optional": true
+    },
+    {
+     "text": "eight",
+     "type": "CARDINAL",
+     "char_start": 611,
+     "char_end": 616
+    },
+    {
+     "text": "Eddie Hyland Park",
+     "type": "FAC",
+     "char_start": 636,
+     "char_end": 653,
+     "alt_types": [
+      "LOC"
+     ]
+    },
+    {
+     "text": "April",
+     "type": "DATE",
+     "char_start": 729,
+     "char_end": 734
+    },
+    {
+     "text": "May last year",
+     "type": "DATE",
+     "char_start": 739,
+     "char_end": 752
+    },
+    {
+     "text": "eight",
+     "type": "CARDINAL",
+     "char_start": 807,
+     "char_end": 812
+    },
+    {
+     "text": "eleven",
+     "type": "CARDINAL",
+     "char_start": 864,
+     "char_end": 870
+    },
+    {
+     "text": "Council",
+     "type": "ORG",
+     "char_start": 917,
+     "char_end": 924,
+     "optional": true
+    },
+    {
+     "text": "Council",
+     "type": "ORG",
+     "char_start": 977,
+     "char_end": 984,
+     "optional": true
+    },
+    {
+     "text": "Friday",
+     "type": "DATE",
+     "char_start": 1082,
+     "char_end": 1088
+    },
+    {
+     "text": "Council",
+     "type": "ORG",
+     "char_start": 1094,
+     "char_end": 1101,
+     "optional": true
+    },
+    {
+     "text": "eight",
+     "type": "CARDINAL",
+     "char_start": 1136,
+     "char_end": 1141
+    },
+    {
+     "text": "Council",
+     "type": "ORG",
+     "char_start": 1172,
+     "char_end": 1179,
+     "optional": true
+    },
+    {
+     "text": "Supreme Court",
+     "type": "ORG",
+     "char_start": 1208,
+     "char_end": 1221
+    },
+    {
+     "text": "Council",
+     "type": "ORG",
+     "char_start": 1251,
+     "char_end": 1258,
+     "optional": true
+    },
+    {
+     "text": "Queensland",
+     "type": "GPE",
+     "char_start": 1401,
+     "char_end": 1411,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "Council",
+     "type": "ORG",
+     "char_start": 1446,
+     "char_end": 1453,
+     "optional": true
+    }
+   ]
+  }
+ },
+ {
+  "document": "18_lit_moby_dick",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation. Whenever I find myself growing grim about the mouth; whenever it is a damp, drizzly November in my soul; whenever I find myself involuntarily pausing before coffin warehouses, and bringing up the rear of every funeral I meet; and especially whenever my hypos get such an upper hand of me, that it requires a strong moral principle to prevent me from deliberately stepping into the street, and methodically knocking people’s hats off—then, I account it high time to get to sea as soon as I can. This is my substitute for pistol and ball. With a philosophical flourish Cato throws himself upon his sword; I quietly take to the ship. There is nothing surprising in this. If they but knew it, almost all men in their degree, some time or other, cherish very nearly the same feelings towards the ocean with me.\n\nThere now is your insular city of the Manhattoes, belted round by wharves as Indian isles by coral reefs—commerce surrounds it with her surf. Right and left, the streets take you waterward. Its extreme downtown is the battery, where that noble mole is washed by waves, and cooled by breezes, which a few hours previous were out of sight of land. Look at the crowds of water-gazers there.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Some years ago",
+     "type": "DATE",
+     "char_start": 0,
+     "char_end": 14,
+     "optional": true
+    },
+    {
+     "text": "November",
+     "type": "DATE",
+     "char_start": 369,
+     "char_end": 377
+    },
+    {
+     "text": "Cato",
+     "type": "PERSON",
+     "char_start": 852,
+     "char_end": 856
+    },
+    {
+     "text": "Manhattoes",
+     "type": "NORP",
+     "char_start": 1130,
+     "char_end": 1140,
+     "alt_types": [
+      "GPE",
+      "LOC"
+     ]
+    },
+    {
+     "text": "Indian",
+     "type": "NORP",
+     "char_start": 1169,
+     "char_end": 1175,
+     "alt_types": [
+      "LOC"
+     ]
+    },
+    {
+     "text": "battery",
+     "type": "FAC",
+     "char_start": 1310,
+     "char_end": 1317,
+     "alt_types": [
+      "LOC"
+     ],
+     "optional": true
+    },
+    {
+     "text": "few hours",
+     "type": "TIME",
+     "char_start": 1392,
+     "char_end": 1401,
+     "optional": true
+    }
+   ]
+  }
+ },
+ {
+  "document": "19_tech_pep8",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "This document gives coding conventions for the Python code comprising the standard library in the main Python distribution. Please see the companion informational PEP describing :pep:`style guidelines for the C code in the C implementation of Python `.\n\nThis document and :pep:`257` (Docstring Conventions) were adapted from Guido's original Python Style Guide essay, with some additions from Barry's style guide [2]_.\n\nThis style guide evolves over time as additional conventions are identified and past conventions are rendered obsolete by changes in the language itself.\n\nMany projects have their own coding style guidelines. In the event of any conflicts, such project-specific guides take precedence for that project.\n\nA Foolish Consistency is the Hobgoblin of Little Minds ======================================================\n\nOne of Guido's key insights is that code is read much more often than it is written. The guidelines provided here are intended to improve the readability of code and make it consistent across the wide spectrum of Python code. As :pep:`20` says, \"Readability counts\".\n\nA style guide is about consistency. Consistency with this style guide is important. Consistency within a project is more important. Consistency within one module or function is the most important.\n\nHowever, know when to be inconsistent -- sometimes style guide recommendations just aren't applicable. When in doubt, use your best judgment. Look at other examples and decide what looks best.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Python",
+     "type": "LANGUAGE",
+     "char_start": 47,
+     "char_end": 53,
+     "alt_types": [
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "Python",
+     "type": "LANGUAGE",
+     "char_start": 103,
+     "char_end": 109,
+     "alt_types": [
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "C",
+     "type": "LANGUAGE",
+     "char_start": 209,
+     "char_end": 210,
+     "alt_types": [
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "C",
+     "type": "LANGUAGE",
+     "char_start": 223,
+     "char_end": 224,
+     "alt_types": [
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "Python",
+     "type": "LANGUAGE",
+     "char_start": 243,
+     "char_end": 249,
+     "alt_types": [
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "257",
+     "type": "CARDINAL",
+     "char_start": 278,
+     "char_end": 281,
+     "optional": true
+    },
+    {
+     "text": "Docstring Conventions",
+     "type": "WORK_OF_ART",
+     "char_start": 284,
+     "char_end": 305
+    },
+    {
+     "text": "Guido",
+     "type": "PERSON",
+     "char_start": 325,
+     "char_end": 330
+    },
+    {
+     "text": "Python Style Guide",
+     "type": "WORK_OF_ART",
+     "char_start": 342,
+     "char_end": 360
+    },
+    {
+     "text": "Barry",
+     "type": "PERSON",
+     "char_start": 393,
+     "char_end": 398
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 414,
+     "char_end": 415,
+     "optional": true
+    },
+    {
+     "text": "A Foolish Consistency is the Hobgoblin of Little Minds",
+     "type": "WORK_OF_ART",
+     "char_start": 724,
+     "char_end": 778,
+     "optional": true
+    },
+    {
+     "text": "One",
+     "type": "CARDINAL",
+     "char_start": 835,
+     "char_end": 838,
+     "optional": true
+    },
+    {
+     "text": "Guido",
+     "type": "PERSON",
+     "char_start": 842,
+     "char_end": 847
+    },
+    {
+     "text": "Python",
+     "type": "LANGUAGE",
+     "char_start": 1048,
+     "char_end": 1054,
+     "alt_types": [
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "20",
+     "type": "CARDINAL",
+     "char_start": 1070,
+     "char_end": 1072,
+     "optional": true
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 1254,
+     "char_end": 1257,
+     "optional": true
+    }
+   ]
+  }
+ },
+ {
+  "document": "20_enc_world_cup_final",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "The final match of the 2022 FIFA World Cup, the 22nd edition of FIFA's competition for men's national football teams, was played at Lusail Stadium in Lusail, Qatar, on 18 December 2022 (Qatari National Day), and was contested by Argentina and defending champions France. With a record 1.5 billion people watching on television, the final became one of the most widely watched televised sporting events in history. The tournament was hosted by Qatar and was contested by 31 other teams who emerged victorious from the qualification phase, which was organised by the six FIFA confederations. The 32 teams competed in a group stage, from which 16 teams qualified for the knockout stage. In their route to the final, Argentina finished first in Group C, first losing to Saudi Arabia 2–1, and then defeating both Mexico and Poland 2–0. They then defeated Australia 2–1 in the round of 16, the Netherlands in the quarter-final through a tense penalty shoot-out after a 2–2 draw in extra time, and Croatia in the semi-final 3–0. France finished first in Group D with two wins and one loss (4–1 win over Australia, 2–1 win over Denmark, and a 1–0 loss to Tunisia). They defeated Poland 3–1 in the round of 16, England 2–1 in the quarter-final, and Morocco 2–0 in the semi-final. The final took place in front of 88,966 spectators and was refereed by Szymon Marciniak. Argentina took a 1–0 lead after Lionel Messi scored from a penalty kick in the 23rd minute.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "2022 FIFA World Cup",
+     "type": "EVENT",
+     "char_start": 23,
+     "char_end": 42
+    },
+    {
+     "text": "22nd",
+     "type": "ORDINAL",
+     "char_start": 48,
+     "char_end": 52
+    },
+    {
+     "text": "FIFA",
+     "type": "ORG",
+     "char_start": 64,
+     "char_end": 68
+    },
+    {
+     "text": "Lusail Stadium",
+     "type": "FAC",
+     "char_start": 132,
+     "char_end": 146
+    },
+    {
+     "text": "Lusail",
+     "type": "GPE",
+     "char_start": 150,
+     "char_end": 156
+    },
+    {
+     "text": "Qatar",
+     "type": "GPE",
+     "char_start": 158,
+     "char_end": 163
+    },
+    {
+     "text": "18 December 2022",
+     "type": "DATE",
+     "char_start": 168,
+     "char_end": 184
+    },
+    {
+     "text": "Qatari National Day",
+     "type": "EVENT",
+     "char_start": 186,
+     "char_end": 205,
+     "alt_types": [
+      "DATE"
+     ]
+    },
+    {
+     "text": "Argentina",
+     "type": "GPE",
+     "char_start": 229,
+     "char_end": 238,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "France",
+     "type": "GPE",
+     "char_start": 263,
+     "char_end": 269,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "1.5 billion",
+     "type": "CARDINAL",
+     "char_start": 285,
+     "char_end": 296
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 345,
+     "char_end": 348,
+     "optional": true
+    },
+    {
+     "text": "Qatar",
+     "type": "GPE",
+     "char_start": 443,
+     "char_end": 448
+    },
+    {
+     "text": "31",
+     "type": "CARDINAL",
+     "char_start": 470,
+     "char_end": 472
+    },
+    {
+     "text": "six",
+     "type": "CARDINAL",
+     "char_start": 565,
+     "char_end": 568
+    },
+    {
+     "text": "FIFA",
+     "type": "ORG",
+     "char_start": 569,
+     "char_end": 573
+    },
+    {
+     "text": "32",
+     "type": "CARDINAL",
+     "char_start": 594,
+     "char_end": 596
+    },
+    {
+     "text": "16",
+     "type": "CARDINAL",
+     "char_start": 641,
+     "char_end": 643
+    },
+    {
+     "text": "Argentina",
+     "type": "GPE",
+     "char_start": 713,
+     "char_end": 722,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 732,
+     "char_end": 737
+    },
+    {
+     "text": "Group C",
+     "type": "EVENT",
+     "char_start": 741,
+     "char_end": 748,
+     "alt_types": [
+      "ORG"
+     ],
+     "optional": true
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 750,
+     "char_end": 755,
+     "optional": true
+    },
+    {
+     "text": "Saudi Arabia",
+     "type": "GPE",
+     "char_start": 766,
+     "char_end": 778,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 779,
+     "char_end": 780
+    },
+    {
+     "text": "1",
+     "type": "CARDINAL",
+     "char_start": 781,
+     "char_end": 782
+    },
+    {
+     "text": "Mexico",
+     "type": "GPE",
+     "char_start": 808,
+     "char_end": 814,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "Poland",
+     "type": "GPE",
+     "char_start": 819,
+     "char_end": 825,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 826,
+     "char_end": 827
+    },
+    {
+     "text": "0",
+     "type": "CARDINAL",
+     "char_start": 828,
+     "char_end": 829
+    },
+    {
+     "text": "Australia",
+     "type": "GPE",
+     "char_start": 850,
+     "char_end": 859,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 860,
+     "char_end": 861
+    },
+    {
+     "text": "1",
+     "type": "CARDINAL",
+     "char_start": 862,
+     "char_end": 863
+    },
+    {
+     "text": "16",
+     "type": "CARDINAL",
+     "char_start": 880,
+     "char_end": 882
+    },
+    {
+     "text": "Netherlands",
+     "type": "GPE",
+     "char_start": 888,
+     "char_end": 899,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 963,
+     "char_end": 964
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 965,
+     "char_end": 966
+    },
+    {
+     "text": "Croatia",
+     "type": "GPE",
+     "char_start": 991,
+     "char_end": 998,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "3",
+     "type": "CARDINAL",
+     "char_start": 1017,
+     "char_end": 1018
+    },
+    {
+     "text": "0",
+     "type": "CARDINAL",
+     "char_start": 1019,
+     "char_end": 1020
+    },
+    {
+     "text": "France",
+     "type": "GPE",
+     "char_start": 1022,
+     "char_end": 1028,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 1038,
+     "char_end": 1043
+    },
+    {
+     "text": "Group D",
+     "type": "EVENT",
+     "char_start": 1047,
+     "char_end": 1054,
+     "alt_types": [
+      "ORG"
+     ],
+     "optional": true
+    },
+    {
+     "text": "two",
+     "type": "CARDINAL",
+     "char_start": 1060,
+     "char_end": 1063
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 1073,
+     "char_end": 1076
+    },
+    {
+     "text": "4",
+     "type": "CARDINAL",
+     "char_start": 1083,
+     "char_end": 1084
+    },
+    {
+     "text": "1",
+     "type": "CARDINAL",
+     "char_start": 1085,
+     "char_end": 1086
+    },
+    {
+     "text": "Australia",
+     "type": "GPE",
+     "char_start": 1096,
+     "char_end": 1105,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 1107,
+     "char_end": 1108
+    },
+    {
+     "text": "1",
+     "type": "CARDINAL",
+     "char_start": 1109,
+     "char_end": 1110
+    },
+    {
+     "text": "Denmark",
+     "type": "GPE",
+     "char_start": 1120,
+     "char_end": 1127,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "1",
+     "type": "CARDINAL",
+     "char_start": 1135,
+     "char_end": 1136
+    },
+    {
+     "text": "0",
+     "type": "CARDINAL",
+     "char_start": 1137,
+     "char_end": 1138
+    },
+    {
+     "text": "Tunisia",
+     "type": "GPE",
+     "char_start": 1147,
+     "char_end": 1154,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "Poland",
+     "type": "GPE",
+     "char_start": 1171,
+     "char_end": 1177,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "3",
+     "type": "CARDINAL",
+     "char_start": 1178,
+     "char_end": 1179
+    },
+    {
+     "text": "1",
+     "type": "CARDINAL",
+     "char_start": 1180,
+     "char_end": 1181
+    },
+    {
+     "text": "16",
+     "type": "CARDINAL",
+     "char_start": 1198,
+     "char_end": 1200
+    },
+    {
+     "text": "England",
+     "type": "GPE",
+     "char_start": 1202,
+     "char_end": 1209,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 1210,
+     "char_end": 1211
+    },
+    {
+     "text": "1",
+     "type": "CARDINAL",
+     "char_start": 1212,
+     "char_end": 1213
+    },
+    {
+     "text": "Morocco",
+     "type": "GPE",
+     "char_start": 1240,
+     "char_end": 1247,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "2",
+     "type": "CARDINAL",
+     "char_start": 1248,
+     "char_end": 1249
+    },
+    {
+     "text": "0",
+     "type": "CARDINAL",
+     "char_start": 1250,
+     "char_end": 1251
+    },
+    {
+     "text": "88,966",
+     "type": "CARDINAL",
+     "char_start": 1304,
+     "char_end": 1310
+    },
+    {
+     "text": "Szymon Marciniak",
+     "type": "PERSON",
+     "char_start": 1342,
+     "char_end": 1358
+    },
+    {
+     "text": "Argentina",
+     "type": "GPE",
+     "char_start": 1360,
+     "char_end": 1369,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "1",
+     "type": "CARDINAL",
+     "char_start": 1377,
+     "char_end": 1378
+    },
+    {
+     "text": "0",
+     "type": "CARDINAL",
+     "char_start": 1379,
+     "char_end": 1380
+    },
+    {
+     "text": "Lionel Messi",
+     "type": "PERSON",
+     "char_start": 1392,
+     "char_end": 1404
+    },
+    {
+     "text": "23rd",
+     "type": "ORDINAL",
+     "char_start": 1439,
+     "char_end": 1443,
+     "alt_types": [
+      "TIME"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "document": "21_news_bob_weir",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Thursday, January 15, 2026\n\nOn Saturday, the family of American musician and songwriter Bob Weir announced that he had died surrounded by loved ones. The former guitarist and vocalist of the rock band Grateful Dead was 78. His family announced his death via Instagram, noting that he had recently fought a cancer diagnosis but died due to \"underlying lung issues\". The announcement did not specify the date of Weir's death.\n\nWeir played rhythm guitar and sang with American psychedelic rock band the Grateful Dead for decades, and also wrote some of their songs, including the hit \"Sugar Magnolia\", a staple of Grateful Dead concerts. He also had a long solo career, making various groups with fellow Grateful Dead alumni, and playing live until months before his death. Weir was born Robert Hall Parber on October 16, 1947, in San Francisco, California, and grew up in the San Francisco Bay Area, spending some time going to school in Colorado, where he met future Grateful Dead member John Perry Barlow. Weir started playing guitar at age 13 and gravitated to a local bluegrass scene, where he first encountered Jerry Garcia playing banjo. On December 31, 1965, Garcia and Weir agreed to form their own group called Mother McCree's Uptown Jug Champions, which evolved into the Grateful Dead. Weir played rhythm guitar, and sang for the group, for decades.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Thursday, January 15, 2026",
+     "type": "DATE",
+     "char_start": 0,
+     "char_end": 26
+    },
+    {
+     "text": "Saturday",
+     "type": "DATE",
+     "char_start": 31,
+     "char_end": 39
+    },
+    {
+     "text": "American",
+     "type": "NORP",
+     "char_start": 55,
+     "char_end": 63
+    },
+    {
+     "text": "Bob Weir",
+     "type": "PERSON",
+     "char_start": 88,
+     "char_end": 96
+    },
+    {
+     "text": "Grateful Dead",
+     "type": "ORG",
+     "char_start": 201,
+     "char_end": 214
+    },
+    {
+     "text": "78",
+     "type": "CARDINAL",
+     "char_start": 219,
+     "char_end": 221,
+     "alt_types": [
+      "DATE"
+     ]
+    },
+    {
+     "text": "Instagram",
+     "type": "ORG",
+     "char_start": 258,
+     "char_end": 267,
+     "alt_types": [
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "Weir",
+     "type": "PERSON",
+     "char_start": 410,
+     "char_end": 414
+    },
+    {
+     "text": "Weir",
+     "type": "PERSON",
+     "char_start": 425,
+     "char_end": 429
+    },
+    {
+     "text": "American",
+     "type": "NORP",
+     "char_start": 465,
+     "char_end": 473
+    },
+    {
+     "text": "Grateful Dead",
+     "type": "ORG",
+     "char_start": 500,
+     "char_end": 513
+    },
+    {
+     "text": "decades",
+     "type": "DATE",
+     "char_start": 518,
+     "char_end": 525,
+     "optional": true
+    },
+    {
+     "text": "Sugar Magnolia",
+     "type": "WORK_OF_ART",
+     "char_start": 582,
+     "char_end": 596
+    },
+    {
+     "text": "Grateful Dead",
+     "type": "ORG",
+     "char_start": 611,
+     "char_end": 624
+    },
+    {
+     "text": "Grateful Dead",
+     "type": "ORG",
+     "char_start": 701,
+     "char_end": 714
+    },
+    {
+     "text": "months",
+     "type": "DATE",
+     "char_start": 746,
+     "char_end": 752,
+     "optional": true
+    },
+    {
+     "text": "Weir",
+     "type": "PERSON",
+     "char_start": 771,
+     "char_end": 775
+    },
+    {
+     "text": "Robert Hall Parber",
+     "type": "PERSON",
+     "char_start": 785,
+     "char_end": 803
+    },
+    {
+     "text": "October 16, 1947",
+     "type": "DATE",
+     "char_start": 807,
+     "char_end": 823
+    },
+    {
+     "text": "San Francisco",
+     "type": "GPE",
+     "char_start": 828,
+     "char_end": 841
+    },
+    {
+     "text": "California",
+     "type": "GPE",
+     "char_start": 843,
+     "char_end": 853
+    },
+    {
+     "text": "San Francisco Bay Area",
+     "type": "LOC",
+     "char_start": 874,
+     "char_end": 896
+    },
+    {
+     "text": "Colorado",
+     "type": "GPE",
+     "char_start": 936,
+     "char_end": 944
+    },
+    {
+     "text": "Grateful Dead",
+     "type": "ORG",
+     "char_start": 966,
+     "char_end": 979
+    },
+    {
+     "text": "John Perry Barlow",
+     "type": "PERSON",
+     "char_start": 987,
+     "char_end": 1004
+    },
+    {
+     "text": "Weir",
+     "type": "PERSON",
+     "char_start": 1006,
+     "char_end": 1010
+    },
+    {
+     "text": "13",
+     "type": "CARDINAL",
+     "char_start": 1041,
+     "char_end": 1043,
+     "alt_types": [
+      "DATE"
+     ]
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 1096,
+     "char_end": 1101,
+     "optional": true
+    },
+    {
+     "text": "Jerry Garcia",
+     "type": "PERSON",
+     "char_start": 1114,
+     "char_end": 1126
+    },
+    {
+     "text": "December 31, 1965",
+     "type": "DATE",
+     "char_start": 1145,
+     "char_end": 1162
+    },
+    {
+     "text": "Garcia",
+     "type": "PERSON",
+     "char_start": 1164,
+     "char_end": 1170
+    },
+    {
+     "text": "Weir",
+     "type": "PERSON",
+     "char_start": 1175,
+     "char_end": 1179
+    },
+    {
+     "text": "Mother McCree's Uptown Jug Champions",
+     "type": "ORG",
+     "char_start": 1218,
+     "char_end": 1254
+    },
+    {
+     "text": "Grateful Dead",
+     "type": "ORG",
+     "char_start": 1279,
+     "char_end": 1292
+    },
+    {
+     "text": "Weir",
+     "type": "PERSON",
+     "char_start": 1294,
+     "char_end": 1298
+    },
+    {
+     "text": "decades",
+     "type": "DATE",
+     "char_start": 1349,
+     "char_end": 1356,
+     "optional": true
+    }
+   ]
+  }
+ },
+ {
+  "document": "22_travel_nairobi",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Nairobi is the political, as well as financial and media capital of Kenya. A city of 4.8 million inhabitants (as of 2024), it's the largest and fastest growing city in the country and one of Africa's largest cities. Nairobi is at the Nairobi River, and at an altitude of 1,795 m (5,889 ft) above sea level, making it one of the highest national capitals in the world. While a transit point that most travellers to Kenya will pass through, it's certainly also worth taking a few days to experience this bustling metropolis.\n\n== Understand ==\n\n=== History === The word Nairobi is derived from a water hole known in Maasai as Enkare Nyorobi, which means \"cool waters\". Nairobi, which had been a swamp area, was founded in 1899 as a railway camp for the Uganda Railway. By 1905, the city had become the capital of Kenya (then the British East Africa Protectorate), supplanting Mombasa and Machakos, the previous capitals. With the spread of plagues in the early 1900s, the town was burnt down and had to be rebuilt. Having a railway helped it to grow rapidly, becoming the second largest city in Kenya behind Mombasa. Nairobi also grew due to administration and tourism businesses (mostly big game hunting). The British presence led to the creation of big hotels primarily for the British hunters. After independence, some descendants of the British settlers remained in Nairobi and obtained Kenyan citizenship, and today form Kenya's white community.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Nairobi",
+     "type": "GPE",
+     "char_start": 0,
+     "char_end": 7
+    },
+    {
+     "text": "Kenya",
+     "type": "GPE",
+     "char_start": 68,
+     "char_end": 73
+    },
+    {
+     "text": "4.8 million",
+     "type": "CARDINAL",
+     "char_start": 85,
+     "char_end": 96
+    },
+    {
+     "text": "2024",
+     "type": "DATE",
+     "char_start": 116,
+     "char_end": 120
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 184,
+     "char_end": 187,
+     "optional": true
+    },
+    {
+     "text": "Africa",
+     "type": "LOC",
+     "char_start": 191,
+     "char_end": 197
+    },
+    {
+     "text": "Nairobi",
+     "type": "GPE",
+     "char_start": 216,
+     "char_end": 223
+    },
+    {
+     "text": "Nairobi River",
+     "type": "LOC",
+     "char_start": 234,
+     "char_end": 247
+    },
+    {
+     "text": "1,795 m",
+     "type": "QUANTITY",
+     "char_start": 271,
+     "char_end": 278
+    },
+    {
+     "text": "5,889 ft",
+     "type": "QUANTITY",
+     "char_start": 280,
+     "char_end": 288
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 317,
+     "char_end": 320,
+     "optional": true
+    },
+    {
+     "text": "Kenya",
+     "type": "GPE",
+     "char_start": 414,
+     "char_end": 419
+    },
+    {
+     "text": "few days",
+     "type": "DATE",
+     "char_start": 474,
+     "char_end": 482,
+     "optional": true
+    },
+    {
+     "text": "Nairobi",
+     "type": "GPE",
+     "char_start": 567,
+     "char_end": 574
+    },
+    {
+     "text": "Maasai",
+     "type": "LANGUAGE",
+     "char_start": 613,
+     "char_end": 619,
+     "alt_types": [
+      "NORP"
+     ]
+    },
+    {
+     "text": "Enkare Nyorobi",
+     "type": "LOC",
+     "char_start": 623,
+     "char_end": 637
+    },
+    {
+     "text": "Nairobi",
+     "type": "GPE",
+     "char_start": 666,
+     "char_end": 673
+    },
+    {
+     "text": "1899",
+     "type": "DATE",
+     "char_start": 719,
+     "char_end": 723
+    },
+    {
+     "text": "Uganda Railway",
+     "type": "FAC",
+     "char_start": 750,
+     "char_end": 764,
+     "alt_types": [
+      "ORG"
+     ]
+    },
+    {
+     "text": "1905",
+     "type": "DATE",
+     "char_start": 769,
+     "char_end": 773
+    },
+    {
+     "text": "Kenya",
+     "type": "GPE",
+     "char_start": 810,
+     "char_end": 815
+    },
+    {
+     "text": "British East Africa Protectorate",
+     "type": "GPE",
+     "char_start": 826,
+     "char_end": 858
+    },
+    {
+     "text": "Mombasa",
+     "type": "GPE",
+     "char_start": 873,
+     "char_end": 880
+    },
+    {
+     "text": "Machakos",
+     "type": "GPE",
+     "char_start": 885,
+     "char_end": 893
+    },
+    {
+     "text": "early 1900s",
+     "type": "DATE",
+     "char_start": 952,
+     "char_end": 963
+    },
+    {
+     "text": "second",
+     "type": "ORDINAL",
+     "char_start": 1069,
+     "char_end": 1075
+    },
+    {
+     "text": "Kenya",
+     "type": "GPE",
+     "char_start": 1092,
+     "char_end": 1097
+    },
+    {
+     "text": "Mombasa",
+     "type": "GPE",
+     "char_start": 1105,
+     "char_end": 1112
+    },
+    {
+     "text": "Nairobi",
+     "type": "GPE",
+     "char_start": 1114,
+     "char_end": 1121
+    },
+    {
+     "text": "British",
+     "type": "NORP",
+     "char_start": 1208,
+     "char_end": 1215
+    },
+    {
+     "text": "British",
+     "type": "NORP",
+     "char_start": 1277,
+     "char_end": 1284
+    },
+    {
+     "text": "British",
+     "type": "NORP",
+     "char_start": 1338,
+     "char_end": 1345
+    },
+    {
+     "text": "Nairobi",
+     "type": "GPE",
+     "char_start": 1367,
+     "char_end": 1374
+    },
+    {
+     "text": "Kenyan",
+     "type": "NORP",
+     "char_start": 1388,
+     "char_end": 1394
+    },
+    {
+     "text": "Kenya",
+     "type": "GPE",
+     "char_start": 1423,
+     "char_end": 1428
+    }
+   ]
+  }
+ },
+ {
+  "document": "23_lit_federalist",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "AFTER an unequivocal experience of the inefficacy of the subsisting federal government, you are called upon to deliberate on a new Constitution for the United States of America. The subject speaks its own importance; comprehending in its consequences nothing less than the existence of the UNION, the safety and welfare of the parts of which it is composed, the fate of an empire in many respects the most interesting in the world. It has been frequently remarked that it seems to have been reserved to the people of this country, by their conduct and example, to decide the important question, whether societies of men are really capable or not of establishing good government from reflection and choice, or whether they are forever destined to depend for their political constitutions on accident and force. If there be any truth in the remark, the crisis at which we are arrived may with propriety be regarded as the era in which that decision is to be made; and a wrong election of the part we shall act may, in this view, deserve to be considered as the general misfortune of mankind.\n\nThis idea will add the inducements of philanthropy to those of patriotism, to heighten the solicitude which all considerate and good men must feel for the event. Happy will it be if our choice should be directed by a judicious estimate of our true interests, unperplexed and unbiased by considerations not connected with the public good.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Constitution",
+     "type": "LAW",
+     "char_start": 131,
+     "char_end": 143
+    },
+    {
+     "text": "United States of America",
+     "type": "GPE",
+     "char_start": 152,
+     "char_end": 176
+    },
+    {
+     "text": "UNION",
+     "type": "GPE",
+     "char_start": 290,
+     "char_end": 295,
+     "alt_types": [
+      "ORG"
+     ],
+     "optional": true
+    }
+   ]
+  }
+ },
+ {
+  "document": "24_enc_great_recession",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "The Great Recession was a period of contraction in economies around the world (particularly in the western world and associated countries) that occurred from late 2007 to mid-2009, overlapping with the closely related 2008 financial crisis. The scale and timing of the recession varied from country to country (see map). At the time, the International Monetary Fund (IMF) concluded that it was the most severe economic and financial meltdown since the Great Depression of the 1930s. The Great Recession was caused by many weaknesses that slowly developed in the global financial system, along with a series of concurrent and triggering events that began with the bursting of the United States housing bubble, which had formed in 2005 and lasted until 2012. When housing prices fell and homeowners began to abandon their mortgages, the value of mortgage-backed securities held by investment banks declined sharply in 2007–2008, causing several banks to collapse or be bailed out in September 2008. This 2007–2008 phase became known as the subprime mortgage crisis, referring to borrowers of lesser payment capacity as subprime debtors. The combination of banks being unable to provide funds to businesses (also known as the credit crunch) and homeowners forsaking or paying down their debts (rather than borrowing and spending) resulted in the Great Recession. In the U.S., the recession officially began in December 2007 and lasted until June 2009, thus extending over 19 months.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Great Recession",
+     "type": "EVENT",
+     "char_start": 4,
+     "char_end": 19
+    },
+    {
+     "text": "western world",
+     "type": "LOC",
+     "char_start": 99,
+     "char_end": 112,
+     "optional": true
+    },
+    {
+     "text": "late 2007",
+     "type": "DATE",
+     "char_start": 158,
+     "char_end": 167
+    },
+    {
+     "text": "mid-2009",
+     "type": "DATE",
+     "char_start": 171,
+     "char_end": 179
+    },
+    {
+     "text": "2008 financial crisis",
+     "type": "EVENT",
+     "char_start": 218,
+     "char_end": 239
+    },
+    {
+     "text": "International Monetary Fund",
+     "type": "ORG",
+     "char_start": 338,
+     "char_end": 365
+    },
+    {
+     "text": "IMF",
+     "type": "ORG",
+     "char_start": 367,
+     "char_end": 370
+    },
+    {
+     "text": "Great Depression",
+     "type": "EVENT",
+     "char_start": 452,
+     "char_end": 468
+    },
+    {
+     "text": "1930s",
+     "type": "DATE",
+     "char_start": 476,
+     "char_end": 481
+    },
+    {
+     "text": "Great Recession",
+     "type": "EVENT",
+     "char_start": 487,
+     "char_end": 502
+    },
+    {
+     "text": "United States",
+     "type": "GPE",
+     "char_start": 679,
+     "char_end": 692
+    },
+    {
+     "text": "2005",
+     "type": "DATE",
+     "char_start": 729,
+     "char_end": 733
+    },
+    {
+     "text": "2012",
+     "type": "DATE",
+     "char_start": 751,
+     "char_end": 755
+    },
+    {
+     "text": "2007",
+     "type": "DATE",
+     "char_start": 916,
+     "char_end": 920
+    },
+    {
+     "text": "2008",
+     "type": "DATE",
+     "char_start": 921,
+     "char_end": 925
+    },
+    {
+     "text": "September 2008",
+     "type": "DATE",
+     "char_start": 981,
+     "char_end": 995
+    },
+    {
+     "text": "2007",
+     "type": "DATE",
+     "char_start": 1002,
+     "char_end": 1006
+    },
+    {
+     "text": "2008",
+     "type": "DATE",
+     "char_start": 1007,
+     "char_end": 1011
+    },
+    {
+     "text": "subprime mortgage crisis",
+     "type": "EVENT",
+     "char_start": 1038,
+     "char_end": 1062,
+     "optional": true
+    },
+    {
+     "text": "Great Recession",
+     "type": "EVENT",
+     "char_start": 1343,
+     "char_end": 1358
+    },
+    {
+     "text": "U.S.",
+     "type": "GPE",
+     "char_start": 1367,
+     "char_end": 1371
+    },
+    {
+     "text": "December 2007",
+     "type": "DATE",
+     "char_start": 1407,
+     "char_end": 1420
+    },
+    {
+     "text": "June 2009",
+     "type": "DATE",
+     "char_start": 1438,
+     "char_end": 1447
+    },
+    {
+     "text": "19 months",
+     "type": "DATE",
+     "char_start": 1469,
+     "char_end": 1478
+    }
+   ]
+  }
+ },
+ {
+  "document": "25_sci_gpt3",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Language Models are Few-Shot Learners\n\nBy Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu, Clemens Winter, Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, Dario Amodei. Submitted on 2020-05-28.\n\nRecent work has demonstrated substantial gains on many NLP tasks and benchmarks by pre-training on a large corpus of text followed by fine-tuning on a specific task. While typically task-agnostic in architecture, this method still requires task-specific fine-tuning datasets of thousands or tens of thousands of examples. By contrast, humans can generally perform a new language task from only a few examples or from simple instructions - something which current NLP systems still largely struggle to do. Here we show that scaling up language models greatly improves task-agnostic, few-shot performance, sometimes even reaching competitiveness with prior state-of-the-art fine-tuning approaches. Specifically, we train GPT-3, an autoregressive language model with 175 billion parameters, 10x more than any previous non-sparse language model, and test its performance in the few-shot setting.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Language Models are Few-Shot Learners",
+     "type": "WORK_OF_ART",
+     "char_start": 0,
+     "char_end": 37
+    },
+    {
+     "text": "Tom B. Brown",
+     "type": "PERSON",
+     "char_start": 42,
+     "char_end": 54
+    },
+    {
+     "text": "Benjamin Mann",
+     "type": "PERSON",
+     "char_start": 56,
+     "char_end": 69
+    },
+    {
+     "text": "Nick Ryder",
+     "type": "PERSON",
+     "char_start": 71,
+     "char_end": 81
+    },
+    {
+     "text": "Melanie Subbiah",
+     "type": "PERSON",
+     "char_start": 83,
+     "char_end": 98
+    },
+    {
+     "text": "Jared Kaplan",
+     "type": "PERSON",
+     "char_start": 100,
+     "char_end": 112
+    },
+    {
+     "text": "Prafulla Dhariwal",
+     "type": "PERSON",
+     "char_start": 114,
+     "char_end": 131
+    },
+    {
+     "text": "Arvind Neelakantan",
+     "type": "PERSON",
+     "char_start": 133,
+     "char_end": 151
+    },
+    {
+     "text": "Pranav Shyam",
+     "type": "PERSON",
+     "char_start": 153,
+     "char_end": 165
+    },
+    {
+     "text": "Girish Sastry",
+     "type": "PERSON",
+     "char_start": 167,
+     "char_end": 180
+    },
+    {
+     "text": "Amanda Askell",
+     "type": "PERSON",
+     "char_start": 182,
+     "char_end": 195
+    },
+    {
+     "text": "Sandhini Agarwal",
+     "type": "PERSON",
+     "char_start": 197,
+     "char_end": 213
+    },
+    {
+     "text": "Ariel Herbert-Voss",
+     "type": "PERSON",
+     "char_start": 215,
+     "char_end": 233
+    },
+    {
+     "text": "Gretchen Krueger",
+     "type": "PERSON",
+     "char_start": 235,
+     "char_end": 251
+    },
+    {
+     "text": "Tom Henighan",
+     "type": "PERSON",
+     "char_start": 253,
+     "char_end": 265
+    },
+    {
+     "text": "Rewon Child",
+     "type": "PERSON",
+     "char_start": 267,
+     "char_end": 278
+    },
+    {
+     "text": "Aditya Ramesh",
+     "type": "PERSON",
+     "char_start": 280,
+     "char_end": 293
+    },
+    {
+     "text": "Daniel M. Ziegler",
+     "type": "PERSON",
+     "char_start": 295,
+     "char_end": 312
+    },
+    {
+     "text": "Jeffrey Wu",
+     "type": "PERSON",
+     "char_start": 314,
+     "char_end": 324
+    },
+    {
+     "text": "Clemens Winter",
+     "type": "PERSON",
+     "char_start": 326,
+     "char_end": 340
+    },
+    {
+     "text": "Christopher Hesse",
+     "type": "PERSON",
+     "char_start": 342,
+     "char_end": 359
+    },
+    {
+     "text": "Mark Chen",
+     "type": "PERSON",
+     "char_start": 361,
+     "char_end": 370
+    },
+    {
+     "text": "Eric Sigler",
+     "type": "PERSON",
+     "char_start": 372,
+     "char_end": 383
+    },
+    {
+     "text": "Mateusz Litwin",
+     "type": "PERSON",
+     "char_start": 385,
+     "char_end": 399
+    },
+    {
+     "text": "Scott Gray",
+     "type": "PERSON",
+     "char_start": 401,
+     "char_end": 411
+    },
+    {
+     "text": "Benjamin Chess",
+     "type": "PERSON",
+     "char_start": 413,
+     "char_end": 427
+    },
+    {
+     "text": "Jack Clark",
+     "type": "PERSON",
+     "char_start": 429,
+     "char_end": 439
+    },
+    {
+     "text": "Christopher Berner",
+     "type": "PERSON",
+     "char_start": 441,
+     "char_end": 459
+    },
+    {
+     "text": "Sam McCandlish",
+     "type": "PERSON",
+     "char_start": 461,
+     "char_end": 475
+    },
+    {
+     "text": "Alec Radford",
+     "type": "PERSON",
+     "char_start": 477,
+     "char_end": 489
+    },
+    {
+     "text": "Ilya Sutskever",
+     "type": "PERSON",
+     "char_start": 491,
+     "char_end": 505
+    },
+    {
+     "text": "Dario Amodei",
+     "type": "PERSON",
+     "char_start": 507,
+     "char_end": 519
+    },
+    {
+     "text": "2020-05-28",
+     "type": "DATE",
+     "char_start": 534,
+     "char_end": 544
+    },
+    {
+     "text": "thousands",
+     "type": "CARDINAL",
+     "char_start": 825,
+     "char_end": 834,
+     "optional": true
+    },
+    {
+     "text": "tens of thousands",
+     "type": "CARDINAL",
+     "char_start": 838,
+     "char_end": 855,
+     "optional": true
+    },
+    {
+     "text": "GPT-3",
+     "type": "PRODUCT",
+     "char_start": 1266,
+     "char_end": 1271
+    },
+    {
+     "text": "175 billion",
+     "type": "CARDINAL",
+     "char_start": 1311,
+     "char_end": 1322
+    },
+    {
+     "text": "10x",
+     "type": "CARDINAL",
+     "char_start": 1335,
+     "char_end": 1338
+    }
+   ]
+  }
+ },
+ {
+  "document": "26_gov_register_c",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Truck Leasing Task Force (TLTF); Notice of Public Meeting\n\nAgency: Transportation Department, Federal Motor Carrier Safety Administration. Published 2024-01-02.\n\nThis notice announces a meeting of the TLTF.\n\nACTION: Notice of public meeting.\n\nSUMMARY: This notice announces a meeting of the TLTF.\n\nDATES: The meeting will be held on Thursday, January 18, 2024, from 10 a.m. to 4:30 p.m. ET. Requests for accommodations for a disability must be received by Friday, January 12. Requests to submit written materials for consideration during the meeting must be received no later than Friday, January 12.\n\nADDRESSES:\n\nThe meeting will be held virtually for its entirety. Please register in advance of the meeting at www.fmcsa.dot.gov/tltf\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Truck Leasing Task Force",
+     "type": "ORG",
+     "char_start": 0,
+     "char_end": 24
+    },
+    {
+     "text": "TLTF",
+     "type": "ORG",
+     "char_start": 26,
+     "char_end": 30
+    },
+    {
+     "text": "Transportation Department",
+     "type": "ORG",
+     "char_start": 67,
+     "char_end": 92
+    },
+    {
+     "text": "Federal Motor Carrier Safety Administration",
+     "type": "ORG",
+     "char_start": 94,
+     "char_end": 137
+    },
+    {
+     "text": "2024-01-02",
+     "type": "DATE",
+     "char_start": 149,
+     "char_end": 159
+    },
+    {
+     "text": "TLTF",
+     "type": "ORG",
+     "char_start": 201,
+     "char_end": 205
+    },
+    {
+     "text": "TLTF",
+     "type": "ORG",
+     "char_start": 291,
+     "char_end": 295
+    },
+    {
+     "text": "Thursday, January 18, 2024",
+     "type": "DATE",
+     "char_start": 333,
+     "char_end": 359
+    },
+    {
+     "text": "10 a.m.",
+     "type": "TIME",
+     "char_start": 366,
+     "char_end": 373
+    },
+    {
+     "text": "4:30 p.m. ET",
+     "type": "TIME",
+     "char_start": 377,
+     "char_end": 389
+    },
+    {
+     "text": "Friday, January 12",
+     "type": "DATE",
+     "char_start": 456,
+     "char_end": 474
+    },
+    {
+     "text": "Friday, January 12",
+     "type": "DATE",
+     "char_start": 581,
+     "char_end": 599
+    }
+   ]
+  }
+ },
+ {
+  "document": "27_news_monta_ev",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Monday, March 9, 2026\n\nThe Danish firm Monta published a performance ranking of electric vehicle (EV) chargers on Wednesday. The firm analysed 260,000 EV chargers connected to its platform, which were located in Europe. In the publication, the firm showed the chargers ranked by their \"performance score\". The firm calculated this score metric from two parameters — the charger uptime, and the percent of charge sessions that went successful without hardware or software or user interruptions. The AC — slower chargers — and DC — fast chargers — ranking was provided in two separate tables. AC chargers performance was topped by a Mennekes EV charger, with performance score 94.65. Among DC chargers, five charger models by Alpitronic took the top spots, with performance score reaching 96.54. The Driven, an Australian news site, noted that '9 out of 10' of the top performing DC chargers from Monta's report were available for sale, and were in use — by Ampol AmpCharge and BP Pulse — in Australia. The firm noted the published results provided motivation for EV chargers to adopt these benchmarks in marketing, and further develop their products to increase performance and uptime. A volunteer Wikinews reporter reached out to Monta, and Monta has clarified that they also have some EV chargers on their platform in Asia, Oceania, and North America, however excluded them from the ranking due to small quantities.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Monday, March 9, 2026",
+     "type": "DATE",
+     "char_start": 0,
+     "char_end": 21
+    },
+    {
+     "text": "Danish",
+     "type": "NORP",
+     "char_start": 27,
+     "char_end": 33
+    },
+    {
+     "text": "Monta",
+     "type": "ORG",
+     "char_start": 39,
+     "char_end": 44
+    },
+    {
+     "text": "Wednesday",
+     "type": "DATE",
+     "char_start": 114,
+     "char_end": 123
+    },
+    {
+     "text": "260,000",
+     "type": "CARDINAL",
+     "char_start": 143,
+     "char_end": 150
+    },
+    {
+     "text": "Europe",
+     "type": "LOC",
+     "char_start": 212,
+     "char_end": 218
+    },
+    {
+     "text": "two",
+     "type": "CARDINAL",
+     "char_start": 349,
+     "char_end": 352
+    },
+    {
+     "text": "two",
+     "type": "CARDINAL",
+     "char_start": 570,
+     "char_end": 573
+    },
+    {
+     "text": "Mennekes",
+     "type": "ORG",
+     "char_start": 631,
+     "char_end": 639
+    },
+    {
+     "text": "94.65",
+     "type": "CARDINAL",
+     "char_start": 675,
+     "char_end": 680
+    },
+    {
+     "text": "five",
+     "type": "CARDINAL",
+     "char_start": 701,
+     "char_end": 705
+    },
+    {
+     "text": "Alpitronic",
+     "type": "ORG",
+     "char_start": 724,
+     "char_end": 734
+    },
+    {
+     "text": "96.54",
+     "type": "CARDINAL",
+     "char_start": 787,
+     "char_end": 792
+    },
+    {
+     "text": "The Driven",
+     "type": "ORG",
+     "char_start": 794,
+     "char_end": 804,
+     "alt_types": [
+      "WORK_OF_ART"
+     ]
+    },
+    {
+     "text": "Australian",
+     "type": "NORP",
+     "char_start": 809,
+     "char_end": 819
+    },
+    {
+     "text": "9",
+     "type": "CARDINAL",
+     "char_start": 843,
+     "char_end": 844
+    },
+    {
+     "text": "10",
+     "type": "CARDINAL",
+     "char_start": 852,
+     "char_end": 854
+    },
+    {
+     "text": "Monta",
+     "type": "ORG",
+     "char_start": 895,
+     "char_end": 900
+    },
+    {
+     "text": "Ampol AmpCharge",
+     "type": "ORG",
+     "char_start": 956,
+     "char_end": 971,
+     "alt_types": [
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "BP Pulse",
+     "type": "ORG",
+     "char_start": 976,
+     "char_end": 984,
+     "alt_types": [
+      "PRODUCT"
+     ]
+    },
+    {
+     "text": "Australia",
+     "type": "GPE",
+     "char_start": 990,
+     "char_end": 999
+    },
+    {
+     "text": "Wikinews",
+     "type": "ORG",
+     "char_start": 1197,
+     "char_end": 1205
+    },
+    {
+     "text": "Monta",
+     "type": "ORG",
+     "char_start": 1230,
+     "char_end": 1235
+    },
+    {
+     "text": "Monta",
+     "type": "ORG",
+     "char_start": 1241,
+     "char_end": 1246
+    },
+    {
+     "text": "Asia",
+     "type": "LOC",
+     "char_start": 1319,
+     "char_end": 1323
+    },
+    {
+     "text": "Oceania",
+     "type": "LOC",
+     "char_start": 1325,
+     "char_end": 1332
+    },
+    {
+     "text": "North America",
+     "type": "LOC",
+     "char_start": 1338,
+     "char_end": 1351
+    }
+   ]
+  }
+ },
+ {
+  "document": "28_enc_mandela",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Nelson Rolihlahla Mandela (18 July 1918 – 5 December 2013) was a South African anti-apartheid revolutionary, politician, and philanthropist who served as the first black and democratically elected president of South Africa from 1994 to 1999. His government focused on dismantling the legacy of apartheid by tackling institutionalised racism and fostering racial reconciliation. Ideologically an African nationalist and socialist, he served as president of the African National Congress (ANC) party from 1991 to 1997. A Xhosa, Mandela was born in Mvezo to the Thembu royal family. He studied law at the University of Fort Hare and the University of the Witwatersrand before working as a lawyer in Johannesburg. There he became involved in anti-colonial and African nationalist politics, joining the ANC in 1943 and co-founding its Youth League in 1944. After the National Party's white-only government established apartheid—a system of racial segregation that privileged whites—he and the ANC committed themselves to its overthrow. Mandela was appointed president of the ANC's Transvaal branch, rising to prominence for his involvement in the 1952 Defiance Campaign and the 1955 Congress of the People. He was repeatedly arrested for seditious activities and was unsuccessfully prosecuted in the 1956 Treason Trial. Influenced by Marxism, he secretly joined the South African Communist Party (SACP).\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Nelson Rolihlahla Mandela",
+     "type": "PERSON",
+     "char_start": 0,
+     "char_end": 25
+    },
+    {
+     "text": "18 July 1918",
+     "type": "DATE",
+     "char_start": 27,
+     "char_end": 39
+    },
+    {
+     "text": "5 December 2013",
+     "type": "DATE",
+     "char_start": 42,
+     "char_end": 57
+    },
+    {
+     "text": "South African",
+     "type": "NORP",
+     "char_start": 65,
+     "char_end": 78
+    },
+    {
+     "text": "first",
+     "type": "ORDINAL",
+     "char_start": 158,
+     "char_end": 163
+    },
+    {
+     "text": "South Africa",
+     "type": "GPE",
+     "char_start": 210,
+     "char_end": 222
+    },
+    {
+     "text": "1994",
+     "type": "DATE",
+     "char_start": 228,
+     "char_end": 232
+    },
+    {
+     "text": "1999",
+     "type": "DATE",
+     "char_start": 236,
+     "char_end": 240
+    },
+    {
+     "text": "African",
+     "type": "NORP",
+     "char_start": 395,
+     "char_end": 402
+    },
+    {
+     "text": "socialist",
+     "type": "NORP",
+     "char_start": 419,
+     "char_end": 428,
+     "optional": true
+    },
+    {
+     "text": "African National Congress",
+     "type": "ORG",
+     "char_start": 460,
+     "char_end": 485
+    },
+    {
+     "text": "ANC",
+     "type": "ORG",
+     "char_start": 487,
+     "char_end": 490
+    },
+    {
+     "text": "1991",
+     "type": "DATE",
+     "char_start": 503,
+     "char_end": 507
+    },
+    {
+     "text": "1997",
+     "type": "DATE",
+     "char_start": 511,
+     "char_end": 515
+    },
+    {
+     "text": "Xhosa",
+     "type": "NORP",
+     "char_start": 519,
+     "char_end": 524
+    },
+    {
+     "text": "Mandela",
+     "type": "PERSON",
+     "char_start": 526,
+     "char_end": 533
+    },
+    {
+     "text": "Mvezo",
+     "type": "GPE",
+     "char_start": 546,
+     "char_end": 551
+    },
+    {
+     "text": "Thembu",
+     "type": "NORP",
+     "char_start": 559,
+     "char_end": 565
+    },
+    {
+     "text": "University of Fort Hare",
+     "type": "ORG",
+     "char_start": 602,
+     "char_end": 625
+    },
+    {
+     "text": "University of the Witwatersrand",
+     "type": "ORG",
+     "char_start": 634,
+     "char_end": 665
+    },
+    {
+     "text": "Johannesburg",
+     "type": "GPE",
+     "char_start": 696,
+     "char_end": 708
+    },
+    {
+     "text": "African",
+     "type": "NORP",
+     "char_start": 756,
+     "char_end": 763
+    },
+    {
+     "text": "ANC",
+     "type": "ORG",
+     "char_start": 798,
+     "char_end": 801
+    },
+    {
+     "text": "1943",
+     "type": "DATE",
+     "char_start": 805,
+     "char_end": 809
+    },
+    {
+     "text": "Youth League",
+     "type": "ORG",
+     "char_start": 830,
+     "char_end": 842
+    },
+    {
+     "text": "1944",
+     "type": "DATE",
+     "char_start": 846,
+     "char_end": 850
+    },
+    {
+     "text": "National Party",
+     "type": "ORG",
+     "char_start": 862,
+     "char_end": 876
+    },
+    {
+     "text": "ANC",
+     "type": "ORG",
+     "char_start": 988,
+     "char_end": 991
+    },
+    {
+     "text": "Mandela",
+     "type": "PERSON",
+     "char_start": 1031,
+     "char_end": 1038
+    },
+    {
+     "text": "ANC",
+     "type": "ORG",
+     "char_start": 1070,
+     "char_end": 1073
+    },
+    {
+     "text": "Transvaal",
+     "type": "GPE",
+     "char_start": 1076,
+     "char_end": 1085,
+     "alt_types": [
+      "LOC"
+     ]
+    },
+    {
+     "text": "1952",
+     "type": "DATE",
+     "char_start": 1142,
+     "char_end": 1146
+    },
+    {
+     "text": "Defiance Campaign",
+     "type": "EVENT",
+     "char_start": 1147,
+     "char_end": 1164
+    },
+    {
+     "text": "1955",
+     "type": "DATE",
+     "char_start": 1173,
+     "char_end": 1177
+    },
+    {
+     "text": "Congress of the People",
+     "type": "EVENT",
+     "char_start": 1178,
+     "char_end": 1200
+    },
+    {
+     "text": "1956",
+     "type": "DATE",
+     "char_start": 1295,
+     "char_end": 1299
+    },
+    {
+     "text": "Treason Trial",
+     "type": "EVENT",
+     "char_start": 1300,
+     "char_end": 1313
+    },
+    {
+     "text": "Marxism",
+     "type": "NORP",
+     "char_start": 1329,
+     "char_end": 1336,
+     "optional": true
+    },
+    {
+     "text": "South African Communist Party",
+     "type": "ORG",
+     "char_start": 1361,
+     "char_end": 1390
+    },
+    {
+     "text": "SACP",
+     "type": "ORG",
+     "char_start": 1392,
+     "char_end": 1396
+    }
+   ]
+  }
+ },
+ {
+  "document": "29_tech_rfc9110",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "The Hypertext Transfer Protocol (HTTP) is a family of stateless, application-level, request/response protocols that share a generic interface, extensible semantics, and self-descriptive messages to enable flexible interaction with network-based hypertext information systems.\n\nHTTP hides the details of how a service is implemented by presenting a uniform interface to clients that is independent of the types of resources provided. Likewise, servers do not need to be aware of each client's purpose: a request can be considered in isolation rather than being associated with a specific type of client or a predetermined sequence of application steps. This allows general- purpose implementations to be used effectively in many different contexts, reduces interaction complexity, and enables independent evolution over time.\n\nHTTP is also designed for use as an intermediation protocol, wherein proxies and gateways can translate non-HTTP information systems into a more generic interface.\n\nOne consequence of this flexibility is that the protocol cannot be defined in terms of what occurs behind the interface. Instead, we are limited to defining the syntax of communication, the intent of received communication, and the expected behavior of recipients. If the communication is considered in isolation, then successful actions ought to be reflected in corresponding changes to the observable interface provided by servers.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Hypertext Transfer Protocol",
+     "type": "PRODUCT",
+     "char_start": 4,
+     "char_end": 31
+    },
+    {
+     "text": "HTTP",
+     "type": "PRODUCT",
+     "char_start": 33,
+     "char_end": 37
+    },
+    {
+     "text": "HTTP",
+     "type": "PRODUCT",
+     "char_start": 277,
+     "char_end": 281
+    },
+    {
+     "text": "HTTP",
+     "type": "PRODUCT",
+     "char_start": 826,
+     "char_end": 830
+    },
+    {
+     "text": "HTTP",
+     "type": "PRODUCT",
+     "char_start": 934,
+     "char_end": 938,
+     "optional": true
+    },
+    {
+     "text": "One",
+     "type": "CARDINAL",
+     "char_start": 991,
+     "char_end": 994,
+     "optional": true
+    }
+   ]
+  }
+ },
+ {
+  "document": "30_lit_pride_prejudice",
+  "dataset": "default",
+  "target_stage": "extraction",
+  "text": "Mr. Bennet was among the earliest of those who waited on Mr. Bingley. He had always intended to visit him, though to the last always assuring his wife that he should not go; and till the evening after the visit was paid she had no knowledge of it. It was then disclosed in the following manner. Observing his second daughter employed in trimming a hat, he suddenly addressed her with,--\n\n“I hope Mr. Bingley will like it, Lizzy.”\n\n“We are not in a way to know _what_ Mr. Bingley likes,” said her mother, resentfully, “since we are not to visit.”\n\n“But you forget, mamma,” said Elizabeth, “that we shall meet him at the assemblies, and that Mrs. Long has promised to introduce him.”\n\n“I do not believe Mrs. Long will do any such thing. She has two nieces of her own. She is a selfish, hypocritical woman, and I have no opinion of her.”\n\n“No more have I,” said Mr. Bennet; “and I am glad to find that you do not depend on her serving you.”\n\nMrs. Bennet deigned not to make any reply; but, unable to contain herself, began scolding one of her daughters.\n\n“Don’t keep coughing so, Kitty, for heaven’s sake! Have a little compassion on my nerves. You tear them to pieces.”\n\n“Kitty has no discretion in her coughs,” said her father; “she times them ill.”\n\n“I do not cough for my own amusement,” replied Kitty, fretfully. “When is your next ball to be, Lizzy?”\n\n“To-morrow fortnight.”\n\n“Ay, so it is,” cried her mother, “and Mrs.\n",
+  "expected": {
+   "entities": [
+    {
+     "text": "Bennet",
+     "type": "PERSON",
+     "char_start": 4,
+     "char_end": 10
+    },
+    {
+     "text": "Bingley",
+     "type": "PERSON",
+     "char_start": 61,
+     "char_end": 68
+    },
+    {
+     "text": "second",
+     "type": "ORDINAL",
+     "char_start": 309,
+     "char_end": 315
+    },
+    {
+     "text": "Bingley",
+     "type": "PERSON",
+     "char_start": 400,
+     "char_end": 407
+    },
+    {
+     "text": "Lizzy",
+     "type": "PERSON",
+     "char_start": 422,
+     "char_end": 427
+    },
+    {
+     "text": "Bingley",
+     "type": "PERSON",
+     "char_start": 471,
+     "char_end": 478
+    },
+    {
+     "text": "Elizabeth",
+     "type": "PERSON",
+     "char_start": 577,
+     "char_end": 586
+    },
+    {
+     "text": "Long",
+     "type": "PERSON",
+     "char_start": 645,
+     "char_end": 649
+    },
+    {
+     "text": "Long",
+     "type": "PERSON",
+     "char_start": 706,
+     "char_end": 710
+    },
+    {
+     "text": "two",
+     "type": "CARDINAL",
+     "char_start": 743,
+     "char_end": 746
+    },
+    {
+     "text": "Bennet",
+     "type": "PERSON",
+     "char_start": 863,
+     "char_end": 869
+    },
+    {
+     "text": "Bennet",
+     "type": "PERSON",
+     "char_start": 944,
+     "char_end": 950
+    },
+    {
+     "text": "one",
+     "type": "CARDINAL",
+     "char_start": 1029,
+     "char_end": 1032,
+     "optional": true
+    },
+    {
+     "text": "Kitty",
+     "type": "PERSON",
+     "char_start": 1077,
+     "char_end": 1082
+    },
+    {
+     "text": "Kitty",
+     "type": "PERSON",
+     "char_start": 1170,
+     "char_end": 1175
+    },
+    {
+     "text": "Kitty",
+     "type": "PERSON",
+     "char_start": 1297,
+     "char_end": 1302
+    },
+    {
+     "text": "Lizzy",
+     "type": "PERSON",
+     "char_start": 1346,
+     "char_end": 1351
+    },
+    {
+     "text": "To-morrow fortnight",
+     "type": "DATE",
+     "char_start": 1356,
+     "char_end": 1375
+    }
+   ]
+  }
+ }
+]

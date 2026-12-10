@@ -96,6 +96,8 @@ def public_routes(check: Checker, client: httpx.Client) -> None:
     check.call("GET", "/ui/app.css", 200)
     check.call("GET", "/ui/secret.txt", 404)
     check.call("GET", "/openapi.json", 200)
+    metrics = check.call("GET", "/ops/metrics", 200)
+    assert {"stages", "tokens", "llm"} <= set(metrics), sorted(metrics)
     check.call("GET", "/no-such-route", 404)
 
 
