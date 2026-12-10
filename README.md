@@ -147,6 +147,27 @@ The report, `eval_reports/<time>-<commit>-e2e-<prefix>.json`, records the follow
 
 `--no-judge` skips the judge step.
 
+## Reports
+
+- [Pipeline dashboard](https://claude.ai/artifact/T8x7TnPwns1agpCCuqUvrh): judge scores per
+  document and for the whole flow (commit b310b94), model tokens and time per document,
+  entities per document, the judge's findings, the log analysis, and the alerts below.
+- [Requirements coverage](https://claude.ai/artifact/LUEEiJTiRpfpRH9M791xbu): every
+  requirement of the assignment and where it is met.
+
+### Alerts
+
+An alert is on, and its dashboard card red, when its value crosses its threshold:
+
+| Alert | Threshold | Checked by |
+|---|---|---|
+| Critical log lines | 1 line or more | `make logs-check` (exit 1), dashboard |
+| Flow score (document judge) | below 0.90 (`JUDGE_CORRECT_FROM`) | `scripts/e2e_eval.py`, dashboard |
+| Documents correct | below 90% of documents | dashboard |
+
+The critical alert is on in the published run: it is the deliberately truncated request
+file of the replay demo, moved to `rejected/`, left there as an example.
+
 ## Quality evidence
 
 | What | Where | Result |

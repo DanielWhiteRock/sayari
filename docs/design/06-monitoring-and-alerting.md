@@ -74,6 +74,8 @@ flowchart LR
 | Cost per document | Above twice the weekly baseline | Escalation surge or bigger documents | Check tier mix and `size_bytes` |
 | Failed tokens | Any run completing with `failed_count > 0` | Retries exhausted | Retry the run |
 | Database | Connection pool above 80%, or `/health` failing | Too many workers or slow queries | Reduce concurrency; check slow queries |
+| Critical log line | 1 critical line or more in any process's log (`make logs-check`) | A failed job, an outage, a lost or rejected request | Read the line's event and ids in `criticals.csv` |
+| Documents correct | Fewer than 90% of documents at `JUDGE_CORRECT_FROM` or above | A rule, prompt or code change | Read the judge's findings of the documents that fell |
 | Correctness drop | Flow total below `JUDGE_CORRECT_FROM`, or any document correct at the previous commit now below it | A rule, prompt or code change | Read the judge's findings for that document; follow the loop in 10 |
 | Judge drift | Mean gap between judge score and annotation above 0.05 | The judge prompt or model changed, or the annotations are wrong | Read the disagreeing findings against the document |
 | Trace growth | `llm_traces` size above its budget | No retention | Apply retention |
