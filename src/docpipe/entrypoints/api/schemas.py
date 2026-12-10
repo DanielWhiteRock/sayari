@@ -21,9 +21,11 @@ class ProcessRequest(BaseModel):
 
     @field_validator("text")
     @classmethod
-    def no_nul_characters(cls, value: str) -> str:
+    def storable_text(cls, value: str) -> str:
         if "\x00" in value:
             raise ValueError("text must not contain NUL characters")
+        if any("\ud800" <= char <= "\udfff" for char in value):
+            raise ValueError("text must not contain unpaired surrogate characters")
         return value
 
 

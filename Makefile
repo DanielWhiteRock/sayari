@@ -13,7 +13,7 @@ layers:
 	uv run lint-imports
 
 limits:
-	uv run python scripts/check_limits.py --max-lines 400 --min-test-ratio 0.0
+	uv run python scripts/check_limits.py --max-lines 400 --min-test-ratio 0.70
 
 test:
 	uv run pytest

@@ -4,7 +4,6 @@ Every route needs the X-Admin-Token header. Drafts take effect only when an
 evaluation activates them.
 """
 
-import hmac
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
@@ -22,6 +21,7 @@ from docpipe.domain.config_models import NewTier, RulesetChanges
 from docpipe.domain.enums import ConfigStatus
 from docpipe.domain.errors import InvalidConfig
 from docpipe.domain.evaluation import EvalReport
+from docpipe.entrypoints.api.admin_gate import admin_denial
 from docpipe.entrypoints.api.deps import Uow
 from docpipe.entrypoints.api.schemas_admin import (
     EvaluationBody,
@@ -43,11 +43,9 @@ def require_admin(request: Request, x_admin_token: Annotated[str | None, Header(
     """503 when no admin token is configured, 401 unless the header matches it."""
     settings: Settings = request.app.state.settings
     configured = settings.admin_api_token.get_secret_value() if settings.admin_api_token else ""
-    if not configured:
-        raise HTTPException(503, "The admin API is disabled: ADMIN_API_TOKEN is not set.")
-    sent = (x_admin_token or "").encode()
-    if not hmac.compare_digest(sent, configured.encode()):
-        raise HTTPException(401, "A valid X-Admin-Token header is required.")
+    denial = admin_denial(configured, x_admin_token)
+    if denial is not None:
+        raise HTTPException(denial[0], denial[2])
 
 
 router = APIRouter(prefix="/admin", dependencies=[Depends(require_admin)])

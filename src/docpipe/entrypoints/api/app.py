@@ -12,6 +12,7 @@ from docpipe.entrypoints.api import (
     routes_tokens,
     routes_ui,
 )
+from docpipe.entrypoints.api.admin_gate import AdminGateMiddleware
 from docpipe.entrypoints.api.body_limit import BodyLimitMiddleware
 from docpipe.entrypoints.api.errors import install_error_handlers
 from docpipe.infrastructure.db.engine import create_engine_from
@@ -25,6 +26,9 @@ def create_app(settings: Settings) -> FastAPI:
     app = FastAPI(title="Document processing pipeline", version="0.1.0")
     app.state.settings = settings
     app.state.uow = SqlUnitOfWork(create_engine_from(settings))
+    token = settings.admin_api_token.get_secret_value() if settings.admin_api_token else ""
+    app.add_middleware(AdminGateMiddleware, token=token)
+    # Added last, so it runs first: the size limit covers every route, the admin ones too.
     app.add_middleware(BodyLimitMiddleware, max_bytes=settings.max_body_bytes)
     install_error_handlers(app)
     app.include_router(routes_documents.router)

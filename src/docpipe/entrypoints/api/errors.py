@@ -3,7 +3,7 @@
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from sqlalchemy.exc import InterfaceError, OperationalError
+from sqlalchemy.exc import DataError, InterfaceError, OperationalError
 from starlette.exceptions import HTTPException
 
 from docpipe.domain.errors import DocumentNotFound, InvalidConfig, TokenNotFound
@@ -63,6 +63,14 @@ async def on_database_down(_: Request, error: Exception) -> JSONResponse:
     )
 
 
+async def on_unstorable(_: Request, error: Exception) -> JSONResponse:
+    """A value the database or the encoder cannot hold: a NUL character, a lone surrogate,
+    a number beyond 64 bits. It is the caller's input that is wrong, not the service."""
+    get_logger().warning("unstorable input", **error_fields(error))
+    message = "The request holds a value that cannot be stored (bad character or number)."
+    return error_response(422, "validation_error", message)
+
+
 async def on_unexpected(_: Request, error: Exception) -> JSONResponse:
     get_logger().error("unhandled error", **error_fields(error))
     return error_response(500, "internal_error", "Unexpected error.")
@@ -76,4 +84,6 @@ def install_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(HTTPException, on_http)
     app.add_exception_handler(OperationalError, on_database_down)
     app.add_exception_handler(InterfaceError, on_database_down)
+    for unstorable in (DataError, UnicodeEncodeError, OverflowError):
+        app.add_exception_handler(unstorable, on_unstorable)
     app.add_exception_handler(Exception, on_unexpected)
