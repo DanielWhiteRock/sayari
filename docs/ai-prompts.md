@@ -173,3 +173,6 @@ audit, or the inbox that drives processing":)
 
 **22.**
 > copy replay and add a route to delete proccessed files from requests, if needed to add column to db to know where files came from you can
+
+**23.**
+> yes go a head
