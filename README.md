@@ -101,6 +101,34 @@ The gate scores the draft on the golden set (`seeds/golden_set.json`,
 the high-confidence band, an LLM judge's agreement, and no shrinking of the golden set
 against the saved baseline. Reports are written to `eval_reports/`.
 
+### Document judge (end-to-end runs)
+
+`scripts/e2e_eval.py` sends documents through `POST /process`. Once a document has been
+processed, one strong-model call (`--judge-model`, default `claude-opus-5-5`, prompt
+`seeds/document_judge_v1.md`) reads the whole text and every final token, and lists only
+the mistakes it finds:
+
+- a wrong category;
+- a token that is not an entity;
+- a wrong span;
+- a rejected token that is really an entity;
+- an entity that was never extracted.
+
+The score is the strict F1 computed from those mistakes, so every lost point points at a
+finding. A wrong label counts once as extra and once as missed. A document is **correct**
+when its score is at least 0.9.
+
+The report, `eval_reports/<time>-<commit>-e2e-<prefix>.json`, records the following:
+
+- for each document: the score, correctness, findings, and the judge's latency, input
+  tokens and output tokens;
+- for the whole flow: the total score;
+- calibration: how far the judge's score is from the annotation-based strict F1;
+- the git commit the run was made on. The commit ends in `-dirty` if tracked files had
+  changed.
+
+`--no-judge` skips the judge step.
+
 ## Quality evidence
 
 | What | Where | Result |

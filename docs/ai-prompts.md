@@ -122,3 +122,34 @@ approved before any code was written (see `docs/superpowers/specs/`).
   the classified entities), built from `eval_reports/e2e-*.json` and the `llm_calls` and
   `tokens` tables; and a requirement-by-requirement coverage document against the
   assignment PDF.
+
+**17.** (the ground-truth file attached again)
+> see ground truth check all entities were extracted and if not report root cause
+
+### Work done under prompt 17 (notes)
+
+- The attached file is the same as `data/golden/ground_truth.json`: 661 entities in 12
+  documents. Two of them, `business_large_a` and `business_large_b`, were never attached to
+  the session, so they were not in `data/golden/documents/` and were never evaluated.
+- The current extractor, run on all 12 (the two missing texts read from the user's own
+  copy), found 659 of 661 spans exactly. Both misses were "Isabel Moreno" at the start of a
+  sentence in the press documents: spaCy found only "Moreno", and the proper-noun step
+  grew the span to the capitalised run but then dropped any word that opens a sentence.
+  That rule was written for "Contact Laura Bianchi", where the opener is a verb.
+- Fixed test-first: a sentence-opening word is kept when the run is two words and the
+  model found the second one alone. 661 of 661 after the fix; held-out extraction
+  unchanged.
+
+**18.**
+> i also want to see in report now correctess field and score , a doc is correct only when score is above 0.9 .
+> so we need llm as a judge on all classification
+> that runs against the doc and verify
+> that all was extracted correctly,
+> also keep judge latency, input in input out , we can expect the size of the doc + prompts on input in as verifications
+>
+> and if correctness is less then 0.9
+>
+> lets fix root cause /goal our process and evals should meet llm as a judge required score , show scoring in report and flow total score . tagged by commit hash
+
+(Answer to the follow-up question "where should the judge run": evaluation only, not as a
+pipeline stage.)
