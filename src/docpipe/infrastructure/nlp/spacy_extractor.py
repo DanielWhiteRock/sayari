@@ -14,7 +14,7 @@ from docpipe.infrastructure.nlp.measurements import split_ranges, with_units
 from docpipe.infrastructure.nlp.name_joining import join_names
 from docpipe.infrastructure.nlp.name_propagation import propagate_names
 from docpipe.infrastructure.nlp.proper_nouns import CANDIDATE_LABEL, add_proper_nouns
-from docpipe.infrastructure.nlp.span_cleanup import clean_spans, without_role_title
+from docpipe.infrastructure.nlp.span_cleanup import clean_spans
 
 MODEL_NAME = "en_core_web_sm"
 UNUSED_PIPES = ["parser", "lemmatizer", "tagger", "attribute_ruler"]
@@ -72,17 +72,19 @@ class SpacyExtractor:
         return clean_spans(text, spans)
 
     def _ruler_spans(self, text: str) -> list[tuple[RawSpan, NlpConfidence]]:
-        """Every rule match, with the band of the pattern that produced it."""
+        """Every rule match, cleaned like a model span, with the band of its pattern.
+
+        A token can carry a citation mark ("England.[10") or a sentence-opening article,
+        so a match is trimmed the same way; each piece keeps the pattern's band.
+        """
         if self._ruler is None:
             return []
         doc = self._ruler(text)  # keep the Doc alive while its span group is read
         return [
-            (
-                without_role_title(
-                    text, RawSpan(start=span.start_char, end=end, label=span.label_)
-                ),
-                self._bands[int(span.id_)],
-            )
+            (piece, self._bands[int(span.id_)])
             for span in doc.spans[SPANS_KEY]
             if (end := end_without_period(text, span.start_char, span.end_char)) > span.start_char
+            for piece in clean_spans(
+                text, [RawSpan(start=span.start_char, end=end, label=span.label_)]
+            )
         ]

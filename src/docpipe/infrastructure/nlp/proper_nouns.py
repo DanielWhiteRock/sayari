@@ -47,6 +47,8 @@ NOT_EXTENDED = frozenset(
 # A nationality before a name describes it ("Israeli Mediterranean"): two entities.
 NOT_MERGED = NOT_EXTENDED | {"NORP", "LANGUAGE"}
 GLUE = "_/@\\"  # a word touching one of these is part of a URL, a path or an identifier
+# "non-HTTP", "anti-Nazi": a lower-case prefix and hyphen before a name are not part of it.
+HYPHEN_PREFIX = re.compile(r"[a-z]+-(?=[^\W\d_a-z])")
 NOT_NAMES = STOP_WORDS | frozenset(
     {
         "january", "february", "march", "april", "may", "june", "july", "august", "september",
@@ -94,7 +96,11 @@ def _runs(text: str) -> list[list[re.Match[str]]]:
     runs: list[list[re.Match[str]]] = []
     code = [(found.start(), found.end()) for found in CODE.finditer(text)]
     previous_end = -2
-    for word in WORD.finditer(text):
+    for found in WORD.finditer(text):
+        prefix = HYPHEN_PREFIX.match(found.group())
+        word = WORD.match(text, found.start() + prefix.end()) if prefix else found
+        if word is None:
+            continue
         glued = text[max(word.start() - 1, 0) : word.start()] + text[word.end() : word.end() + 1]
         follows = word.start() == previous_end + 1 and text[previous_end] == " "
         named = _is_name_word(word.group()) or (follows and SERIAL.fullmatch(word.group()))

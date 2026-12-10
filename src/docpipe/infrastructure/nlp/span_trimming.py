@@ -15,6 +15,7 @@ APPROXIMATOR = re.compile(
     r"^(?:more than|less than|fewer than|at least|at most|up to|as many as|as much as|"
     r"no later than|not later than|no earlier than|as of|as early as|as late as|prior to|"
     r"between|from|over|under|about|around|roughly|nearly|almost|approximately|some|early|late|mid|"
+    r"only|just|"
     r"age|aged|ages)\s+",
     re.IGNORECASE,
 )
@@ -30,6 +31,8 @@ ROLE_TITLE = re.compile(
     r"Chief Justice|Attorney General|Secretary General|First Minister|Foreign Minister|"
     r"Finance Minister|Deputy Prime Minister|CEO)\.?\s+(?=[^\W\d_a-z])"  # any capital
 )
+# A reStructuredText role before a number (":pep:`257`") is markup, not part of it.
+MARKUP_ROLE = re.compile(r"^:?[A-Za-z][\w-]*:`")
 FOOTNOTE = re.compile(r"[.,;:]?\[\w{0,4}\]?$|\s+&(?:amp;?)?$")  # or a dangling ampersand
 LABELLED_NUMBER = re.compile(r"^([A-Za-z]+)\.? (\d[\d-]*)$")
 QUOTES = "'\"\u2018\u2019\u201c\u201d"
@@ -110,7 +113,7 @@ def trim(text: str, span: RawSpan) -> RawSpan:
         changed = False
         skip = _article_end(text, start, end)
         if not skip and span.label in NUMERIC:
-            found = APPROXIMATOR.match(text[start:end])
+            found = APPROXIMATOR.match(text[start:end]) or MARKUP_ROLE.match(text[start:end])
             skip = found.end() if found else 0
         if skip:
             start += skip
