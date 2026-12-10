@@ -1,17 +1,22 @@
 """Token queries and traces."""
 
+from typing import Any
+
 from fastapi.testclient import TestClient
 
 from tests.integration.api.conftest import EXAMPLE, Process
+from tests.support.stack import QueryValue
 
 
-def items(client: TestClient, path: str = "/documents/doc-1/tokens", **params: object):  # type: ignore[no-untyped-def]
+def items(
+    client: TestClient, path: str = "/documents/doc-1/tokens", /, **params: QueryValue
+) -> Any:
     response = client.get(path, params=params)
     assert response.status_code == 200, response.text
     return response.json()
 
 
-def texts(client: TestClient, **params: object) -> list[str]:
+def texts(client: TestClient, **params: QueryValue) -> list[str]:
     return [item["text"] for item in items(client, **params)["items"]]
 
 

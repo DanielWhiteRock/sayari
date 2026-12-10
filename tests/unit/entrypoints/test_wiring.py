@@ -12,7 +12,7 @@ URL = "postgresql+psycopg://u:p@localhost/db"
 
 
 def settings(**values: object) -> Settings:
-    return Settings(_env_file=None, database_url=URL, **values)  # type: ignore[arg-type,call-arg]
+    return Settings(_env_file=None, database_url=URL, **values)  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize(

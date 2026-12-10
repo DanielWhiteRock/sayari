@@ -36,7 +36,7 @@ def test_values_are_read_from_the_environment(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setenv("LLM_PROVIDER", "stub")
     monkeypatch.setenv("LEASE_SECONDS", "3")
     monkeypatch.setenv("EXTRACTED_TYPES", "PERSON, ORG")
-    cfg = Settings(_env_file=None)  # type: ignore[call-arg]
+    cfg = Settings(_env_file=None)
     assert cfg.database_url == "postgresql+psycopg://env"
     assert cfg.llm_provider == "stub" and cfg.lease_seconds == 3
     assert cfg.extracted_types == frozenset({"PERSON", "ORG"})
@@ -50,7 +50,7 @@ def test_unknown_provider_is_rejected() -> None:
 def test_database_url_is_required(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("DATABASE_URL", raising=False)
     with pytest.raises(ValidationError):
-        Settings(_env_file=None)  # type: ignore[call-arg]
+        Settings(_env_file=None)
 
 
 def test_secrets_are_not_shown_in_repr() -> None:

@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from typing import cast
 from uuid import UUID
 
 import pytest
@@ -272,8 +273,9 @@ def test_a_failed_llm_call_is_counted_and_the_cases_climb_the_ladder(
         "prompt", prompt_draft(seeded), activate=False
     )
     operations = next(score for score in report.scores if score.name == "operations")
-    assert operations.details["valid_output_rate"] < 1.0
-    assert operations.details["resolved_at_tier"]["2"] > 0 and report.passed
+    assert cast(float, operations.details["valid_output_rate"]) < 1.0
+    resolved_at_tier = cast(dict[str, int], operations.details["resolved_at_tier"])
+    assert resolved_at_tier["2"] > 0 and report.passed
 
 
 def test_an_active_version_is_scored_but_never_activated_again(

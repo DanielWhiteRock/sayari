@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+from typing import cast
 from uuid import UUID, uuid4
 
 import pytest
@@ -54,7 +55,8 @@ def test_worker_cli_runs_a_job_end_to_end(seeded: SqlUnitOfWork, database_url: s
     assert worker(database_url, "classify", jobs[Stage.CLASSIFICATION].id).returncode == 0
     after = run_of(seeded, run_id)
     assert after.status is RunStatus.COMPLETED and after.processed_count == after.total_tokens
-    labels = dict(rows(seeded, "select text, classification from tokens"))  # type: ignore[arg-type]
+    pairs = rows(seeded, "select text, classification from tokens")
+    labels = dict(cast(list[tuple[str, str]], pairs))
     assert labels["Acme Corp"] == "COMPANY" and labels["$1,250.00"] == "MONEY"
 
 

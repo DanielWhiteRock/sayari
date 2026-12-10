@@ -1,15 +1,17 @@
 """Submitting a document: first run, same text, retry of failures, full rerun."""
 
 from concurrent.futures import ThreadPoolExecutor
+from typing import cast
 from uuid import UUID
 
 import pytest
-from sqlalchemy import text
+from sqlalchemy import Engine, text
 
 from docpipe.application.submission import SubmitAction, SubmitDocument
 from docpipe.domain.enums import JobStatus, RunStatus, Stage
 from docpipe.infrastructure.db.uow import SqlUnitOfWork
 from tests.support.db import add_job, add_llm_call, add_token
+from tests.support.db_extra import give_up_on_locks_quickly, wait_until_blocked
 from tests.support.fakes import FakeClock
 
 TEXT = "John Smith works at Acme Corp, located at 123 Main St."
@@ -139,7 +141,7 @@ def test_retry_resets_only_failed_tokens(submit: SubmitDocument, seeded: SqlUnit
     statuses = sorted(
         row
         for row in [
-            scalar(seeded, "select status from tokens where char_start = :s", s=start)
+            cast(str, scalar(seeded, "select status from tokens where char_start = :s", s=start))
             for start in (0, 20, 42)
         ]
     )
@@ -187,3 +189,27 @@ def test_job_statuses_use_enums(submit: SubmitDocument, seeded: SqlUnitOfWork) -
         job = tx.jobs.for_run(run.id)[0]
     assert job.stage is Stage.EXTRACTION and job.status is JobStatus.PENDING
     assert job.attempts == 0 and job.started_at is None and job.created_at is not None
+
+
+@pytest.mark.parametrize("force", [True, False], ids=["rerun", "retry"])
+def test_a_submission_waits_for_the_job_before_it_touches_the_run(
+    submit: SubmitDocument, seeded: SqlUnitOfWork, engine: Engine, force: bool
+) -> None:
+    """Workers lock the job, then tokens, then the run. A submission that took the run first
+    could deadlock with a worker, or requeue tokens a finishing worker never sees."""
+    run = submit.execute("doc-1", TEXT).run
+    with seeded.begin() as tx:
+        token = add_token(tx.connection, run.id, 0)
+        tx.connection.execute(text("update tokens set status='failed' where id=:i"), {"i": token})
+        tx.connection.execute(text("update runs set failed_count=1 where id=:i"), {"i": run.id})
+    with ThreadPoolExecutor(max_workers=1) as pool, seeded.begin() as worker:
+        worker.connection.execute(
+            text("select id from jobs where run_id=:r for update"), {"r": run.id}
+        )
+        waiting = pool.submit(submit.execute, "doc-1", TEXT, force)
+        wait_until_blocked(engine)
+        with engine.connect() as other:
+            give_up_on_locks_quickly(other)
+            other.execute(text("select id from runs where id=:i for update"), {"i": run.id})
+            other.execute(text("select id from tokens where run_id=:r for update"), {"r": run.id})
+    assert waiting.result(timeout=30).action in (SubmitAction.RERUN, SubmitAction.RETRY)

@@ -52,6 +52,11 @@ class SqlJobRepository:
         query = select(t.jobs).where(t.jobs.c.run_id == run_id).order_by(t.jobs.c.created_at)
         return [to_job(row) for row in self._conn.execute(query)]
 
+    def lock_for_run(self, run_id: UUID) -> list[JobRecord]:
+        """The run's jobs, locked until the transaction ends: no worker can commit meanwhile."""
+        query = select(t.jobs).where(t.jobs.c.run_id == run_id).order_by(t.jobs.c.created_at)
+        return [to_job(row) for row in self._conn.execute(query.with_for_update())]
+
     def cancel_unfinished(self, run_id: UUID, now: datetime) -> None:
         self._conn.execute(
             update(t.jobs)

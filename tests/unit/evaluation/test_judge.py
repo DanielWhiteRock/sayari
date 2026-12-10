@@ -1,6 +1,7 @@
 """The LLM judge."""
 
-from uuid import uuid4
+from typing import cast
+from uuid import UUID, uuid4
 
 import pytest
 
@@ -96,5 +97,7 @@ def test_judge_sample_is_capped_stable_and_skips_unanswered_cases() -> None:
     picked = judge_sample(everything, limit=4)
     assert len(picked) == 4 and all(item.result is not None for item in picked)
     assert picked == judge_sample(list(reversed(everything)), limit=4), "same cases every run"
-    assert [item.case.id for item in picked] == sorted(item.case.id for item in answered)[:4]
+    assert [item.case.id for item in picked] == sorted(
+        cast(UUID, item.case.id) for item in answered
+    )[:4]
     assert len(judge_sample(everything, limit=50)) == 10

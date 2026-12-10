@@ -1,12 +1,15 @@
 """The splitter must never lose, duplicate or move a character."""
 
+from typing import Literal
+
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from docpipe.application.splitting import BoundarySplitter
 
-ANY_TEXT = st.text(alphabet=st.characters(exclude_categories=("Cs",)), max_size=3000)
+SURROGATES: tuple[Literal["Cs"]] = ("Cs",)
+ANY_TEXT = st.text(alphabet=st.characters(exclude_categories=SURROGATES), max_size=3000)
 PROSE = st.lists(
     st.sampled_from(["Alpha beta. ", "Gamma!\n\n", "Delta?\f", "Été 🎉 naïve. ", "x", " ", "\n"]),
     max_size=200,

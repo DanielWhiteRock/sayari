@@ -1,11 +1,11 @@
 """Admin API: drafts of prompts, entity ruler patterns, the ladder, and golden cases."""
 
 from collections.abc import Callable, Iterator
-from typing import Any
+from typing import Any, cast
 
 import pytest
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 
 from docpipe.entrypoints.api.app import create_app
 from docpipe.infrastructure.db.uow import SqlUnitOfWork
@@ -210,7 +210,7 @@ def test_drafts_do_not_affect_a_new_run(
 
 
 def test_golden_set_upsert(admin: Admin, seeded: SqlUnitOfWork) -> None:
-    before = rows(seeded, "select count(*) from golden_set")[0][0]
+    before = cast(int, rows(seeded, "select count(*) from golden_set")[0][0])
     case = {
         "dataset": "default", "target_stage": "classification",
         "text": "Zurich Re insures the vessel.",

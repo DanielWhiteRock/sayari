@@ -155,7 +155,7 @@ def fill(world: World) -> None:
 
 def query(world: World, **filters: object) -> list[int]:
     with world.uow.begin() as tx:
-        page = tx.tokens.query(TokenFilter(document_id="doc-1", **filters))  # type: ignore[arg-type]
+        page = tx.tokens.query(TokenFilter(document_id="doc-1", **filters))
     return [item.char_start for item in page.items]
 
 

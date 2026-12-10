@@ -1,5 +1,7 @@
 """Deterministic scorers."""
 
+from typing import Any, cast
+
 import pytest
 
 from docpipe.application.evaluation.scorers import (
@@ -8,11 +10,17 @@ from docpipe.application.evaluation.scorers import (
     high_band_precision,
     operations,
 )
+from docpipe.domain.config_models import GoldenCase
 from docpipe.domain.entities import LlmUsage
 from docpipe.domain.enums import NlpConfidence
 from tests.support.evaluation import entity, extraction_case, outcome
 
 HIGH = NlpConfidence.HIGH
+
+
+def nested(value: object) -> dict[str, Any]:
+    """A nested part of a score's details, which are typed as plain objects."""
+    return cast(dict[str, Any], value)
 
 
 def test_extraction_f1_on_known_counts() -> None:
@@ -30,7 +38,7 @@ def test_extraction_f1_on_known_counts() -> None:
 def test_extraction_f1_reports_each_type() -> None:
     cases = [extraction_case([0, 1]), extraction_case([2, 3], "ORG")]
     outputs = [[entity(0), entity(1)], [entity(2, "ORG")]]
-    per_type = extraction_f1(cases, outputs, threshold=0.5).details["per_type"]
+    per_type = nested(extraction_f1(cases, outputs, threshold=0.5).details["per_type"])
     assert per_type["PERSON"] == {"recall": 1.0, "type_agreement": 1.0, "expected": 2}
     assert per_type["ORG"]["recall"] == 0.5
 
@@ -67,7 +75,7 @@ def test_classification_accuracy_and_confusion_matrix_counts() -> None:
     assert result.details["confusion"] == {
         "PERSON": {"PERSON": 2, "COMPANY": 1}, "COMPANY": {"COMPANY": 1}, "GPE": {"UNKNOWN": 1},
     }  # fmt: skip
-    per_category = result.details["per_category"]
+    per_category = nested(result.details["per_category"])
     assert per_category["PERSON"] == {"precision": 1.0, "recall": pytest.approx(2 / 3)}
     assert per_category["COMPANY"] == {"precision": 0.5, "recall": 1.0}
     assert per_category["GPE"] == {"precision": 0.0, "recall": 0.0}
@@ -88,14 +96,15 @@ def test_operations_reports_escalation_and_valid_output_rate() -> None:
     assert result.details["input_tokens"] == 1000 and result.details["mean_latency_ms"] == 225
 
 
-def with_expected(case, **changes):  # type: ignore[no-untyped-def]
+def with_expected(case: GoldenCase, **changes: object) -> GoldenCase:
     """The case with its first expected entity changed, or with case-level fields added."""
     expected = {**case.expected}
     entity_changes = {k: v for k, v in changes.items() if k in ("alt_types", "optional", "type")}
     if entity_changes:
+        entities = cast(list[dict[str, object]], expected["entities"])
         expected["entities"] = [
-            {**expected["entities"][0], **entity_changes},
-            *expected["entities"][1:],
+            {**entities[0], **entity_changes},
+            *entities[1:],
         ]
     if "annotated_types" in changes:
         expected["annotated_types"] = changes["annotated_types"]
@@ -149,7 +158,7 @@ def test_extraction_score_is_about_spans_and_reports_type_agreement_apart() -> N
     result = extraction_f1([case], [found], threshold=0.8)
     assert result.value == 1.0, "the span was found; the label is the classifier's to settle"
     assert result.details["type_agreement"] == 0.5
-    per_type = result.details["per_type"]["PERSON"]
+    per_type = nested(result.details["per_type"])["PERSON"]
     assert per_type["recall"] == 1.0 and per_type["type_agreement"] == 0.5
 
 

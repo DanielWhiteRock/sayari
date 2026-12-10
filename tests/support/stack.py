@@ -12,6 +12,7 @@ from typing import Any
 import httpx
 from sqlalchemy import Engine, text
 
+QueryValue = str | int | float | bool | None
 DOCUMENTS = Path(__file__).resolve().parents[2] / "data" / "documents"
 STACK_ENV = {
     "LLM_PROVIDER": "stub",
@@ -88,8 +89,8 @@ class Stack:
     def status(self, document_id: str) -> dict[str, Any]:
         return dict(self.http.get(f"/documents/{document_id}/status").json())
 
-    def tokens(self, document_id: str, **params: object) -> dict[str, Any]:
-        query = {"limit": 500, **params}
+    def tokens(self, document_id: str, **params: QueryValue) -> dict[str, Any]:
+        query: dict[str, QueryValue] = {"limit": 500, **params}
         response = self.http.get(f"/documents/{document_id}/tokens", params=query)
         assert response.status_code == 200, response.text
         return dict(response.json())

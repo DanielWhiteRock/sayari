@@ -48,21 +48,27 @@ class SubmitDocument:
         """One transaction, serialised per document by a row lock."""
         digest = text_sha256(text)
         with self._uow.begin() as tx:
-            current = self._lock_current_run(tx, document_id)
-            failed_job = current is not None and self._has_failed_job(tx, current)
+            current, failed_job = self._lock_current_run(tx, document_id)
             action = decide_submission(current, failed_job, digest, force)
             run = self._apply(tx, action, current, document_id, text, digest)
             return SubmitResult(run=run, action=action)
 
-    def _lock_current_run(self, tx: Transaction, document_id: str) -> RunRecord | None:
+    def _lock_current_run(
+        self, tx: Transaction, document_id: str
+    ) -> tuple[RunRecord | None, bool]:
+        """The document's current run and whether one of its jobs failed.
+
+        Locks the document, then the run's jobs, and only then reads the run: the workers'
+        order is job, tokens, run, so a worker either commits before this submission sees
+        the run or waits until it is done. Neither can deadlock or miss the other's work.
+        """
         tx.documents.create(document_id, self._clock.now())
         document = tx.documents.lock(document_id)
         if document is None or document.current_run_id is None:
-            return None
-        return tx.runs.get(document.current_run_id)
-
-    def _has_failed_job(self, tx: Transaction, run: RunRecord) -> bool:
-        return any(job.status is JobStatus.FAILED for job in tx.jobs.for_run(run.id))
+            return None, False
+        jobs = tx.jobs.lock_for_run(document.current_run_id)
+        failed_job = any(job.status is JobStatus.FAILED for job in jobs)
+        return tx.runs.get(document.current_run_id), failed_job
 
     def _apply(
         self,

@@ -16,7 +16,8 @@ from docpipe.domain.entities import DocumentPart, ExtractedEntity
 from docpipe.domain.enums import ConfigStatus, ContextScope, NlpConfidence, PromptKind, Stage
 from docpipe.domain.ports import Classifier, Extractor
 from docpipe.domain.records import JobRecord, RunRecord, TokenRecord
-from tests.support.app_extra import MemoryUnitOfWork, State
+from tests.support.app_extra import MemoryUnitOfWork
+from tests.support.app_state import State
 from tests.support.fakes import FakeClock, RecordingSleeper
 
 LEASE, MAX_ATTEMPTS, RETRY_BUDGET = 15, 3, 3

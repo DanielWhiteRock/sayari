@@ -3,7 +3,7 @@
 import json
 import subprocess
 from subprocess import CompletedProcess
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -60,7 +60,8 @@ def test_cli_returns_results_usage_and_latency() -> None:
     assert [item.token_id for item in response.results] == IDS
     usage = response.usage
     assert (usage.input_tokens, usage.output_tokens, usage.latency_ms) == (342, 184, 1930)
-    assert response.raw_request["argv"][0] == "claude" and "stdin" in response.raw_request
+    argv = cast(list[str], response.raw_request["argv"])
+    assert argv[0] == "claude" and "stdin" in response.raw_request
     assert response.raw_response["is_error"] is False
 
 
