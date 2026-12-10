@@ -3,7 +3,16 @@
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Column, ColumnElement, Connection, Float, Integer, case, func, select
+from sqlalchemy import (
+    BigInteger,
+    Column,
+    ColumnElement,
+    Connection,
+    Float,
+    case,
+    func,
+    select,
+)
 
 from docpipe.domain.enums import JobStatus, Stage
 from docpipe.domain.metrics import ModelMetrics, OpsMetrics, StageMetrics, TokenMetrics
@@ -57,8 +66,8 @@ def _models(conn: Connection) -> dict[str, ModelMetrics]:
             func.count().label("calls"),
             func.percentile_cont(0.5).within_group(calls.latency_ms).label("p50_latency_ms"),
             func.percentile_cont(0.95).within_group(calls.latency_ms).label("p95_latency_ms"),
-            func.sum(calls.input_tokens).cast(Integer).label("input_tokens"),
-            func.sum(calls.output_tokens).cast(Integer).label("output_tokens"),
+            func.sum(calls.input_tokens).cast(BigInteger).label("input_tokens"),
+            func.sum(calls.output_tokens).cast(BigInteger).label("output_tokens"),
         )
         .group_by(calls.model)
         .order_by(calls.model)

@@ -40,12 +40,14 @@ class SqlTokenRepository:
         self._conn = conn
 
     def insert_extracted(self, run_id: UUID, entities: Sequence[ExtractedEntity]) -> int:
-        """Insert new tokens; one already stored at the same offsets is left alone."""
+        """Insert new tokens and return how many; one already at its offsets is left alone."""
         inserted = 0
         for batch in batched(entities, INSERT_BATCH):
             rows = [new_token_row(run_id, entity) for entity in batch]
-            statement = pg_insert(t.tokens).values(rows).on_conflict_do_nothing()
-            inserted += self._conn.execute(statement).rowcount
+            statement = (
+                pg_insert(t.tokens).values(rows).on_conflict_do_nothing().returning(t.tokens.c.id)
+            )
+            inserted += len(self._conn.execute(statement).all())
         return inserted
 
     def count(self, run_id: UUID) -> int:

@@ -3,11 +3,21 @@
 from collections.abc import Sequence
 from uuid import UUID
 
-from sqlalchemy import Connection, func, insert, select
+from sqlalchemy import Connection, func, insert, select, text
 
 from docpipe.domain.config_models import NewTier, PromptVersion, RulerPattern
 from docpipe.domain.enums import ConfigStatus, PromptKind
 from docpipe.infrastructure.db import tables as t
+
+
+def lock_kind(conn: Connection, kind: str) -> None:
+    """Let one transaction at a time number or activate versions of a kind of configuration.
+
+    Without it two transactions both read the same "latest" state: two drafts get one
+    version number, or two versions end up active. The lock is released at commit or
+    rollback; the statements after it see what the previous holder committed.
+    """
+    conn.execute(text("SELECT pg_advisory_xact_lock(hashtext(:key))"), {"key": f"config:{kind}"})
 
 
 def max_prompt_version(conn: Connection, name: str) -> int:

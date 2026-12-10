@@ -138,12 +138,14 @@ class SqlConfigRepository:
     def create_prompt_draft(
         self, name: str, kind: PromptKind, template: str, created_by: str
     ) -> PromptVersion:
+        writer.lock_kind(self._conn, "prompt")
         version = writer.max_prompt_version(self._conn, name) + 1
         return writer.insert_prompt(
             self._conn, name, kind, version, template, ConfigStatus.DRAFT, created_by
         )
 
     def create_ruleset_draft(self, changes: RulesetChanges, created_by: str) -> Ruleset:
+        writer.lock_kind(self._conn, "ruleset")
         removed = set(changes.remove_ids)
         kept = [item for item in self.active_ruleset().patterns if item.id not in removed]
         version = writer.max_ruleset_version(self._conn) + 1
@@ -153,12 +155,14 @@ class SqlConfigRepository:
         return self.ruleset(version)
 
     def create_ladder_draft(self, tiers: Sequence[NewTier], created_by: str) -> Ladder:
+        writer.lock_kind(self._conn, "ladder")
         version = writer.max_ladder_version(self._conn) + 1
         Ladder(version=version, tiers=[Tier(**tier.model_dump()) for tier in tiers])
         writer.insert_ladder(self._conn, version, tiers, ConfigStatus.DRAFT)
         return self.ladder(version)
 
     def activate_prompt(self, prompt_id: UUID) -> None:
+        writer.lock_kind(self._conn, "prompt")
         target = self.prompt(prompt_id)
         prompts = t.prompts
         self._conn.execute(
@@ -169,6 +173,7 @@ class SqlConfigRepository:
         self._conn.execute(update(prompts).where(prompts.c.id == prompt_id).values(status=ACTIVE))
 
     def activate_ruleset(self, version: int) -> None:
+        writer.lock_kind(self._conn, "ruleset")
         patterns = t.entity_ruler_patterns
         exists = select(func.count()).where(patterns.c.ruleset_version == version)
         if self._conn.execute(exists).scalar_one() == 0:
@@ -181,6 +186,7 @@ class SqlConfigRepository:
         )
 
     def activate_ladder(self, version: int) -> None:
+        writer.lock_kind(self._conn, "ladder")
         self.ladder(version)
         tiers = t.escalation_tiers
         self._conn.execute(update(tiers).where(tiers.c.status == ACTIVE).values(status=RETIRED))
