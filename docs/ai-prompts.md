@@ -102,6 +102,6 @@ approved before any code was written (see `docs/superpowers/specs/`).
   versions 4 and 5 were gated on the real model (`eval_reports/`).
 - Test expansion: four agents wrote tests in parallel, one per layer, each told that
   padding is not acceptable and that a suspected bug must be reported as a strict xfail
-  rather than fixed. They reported 29 suspected bugs; 28 were fixed in the source against
+  rather than fixed. They reported 26 suspected bugs; 25 were fixed in the source against
   their failing tests and one was a naming convention, now pinned by a test.
 - A final independent agent reviewed the whole branch against the assignment PDF.
