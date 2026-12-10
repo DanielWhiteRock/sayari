@@ -1,5 +1,6 @@
 """API fixtures: an app on the test database and helpers to process a document in-process."""
 
+import tempfile
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
@@ -29,6 +30,8 @@ def make_settings(database_url: str, **overrides: object) -> Settings:
         "database_url": database_url,
         "llm_provider": "stub",
         "admin_api_token": ADMIN_TOKEN,
+        # Every app starts by replaying its request folder: never share one between tests.
+        "requests_dir": Path(tempfile.mkdtemp(prefix="requests-")),
     }
     return Settings(_env_file=None, **{**values, **overrides})  # type: ignore[arg-type]
 

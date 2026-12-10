@@ -3,8 +3,14 @@
 uvicorn --factory docpipe.entrypoints.api.app:create_app_from_env --port 8080
 """
 
-from fastapi import FastAPI
+import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
+from fastapi import FastAPI
+from sqlalchemy.exc import SQLAlchemyError
+
+from docpipe.application.request_replay import ReplayBody, ReplayRequests
 from docpipe.entrypoints.api import (
     routes_admin,
     routes_documents,
@@ -15,16 +21,40 @@ from docpipe.entrypoints.api import (
 from docpipe.entrypoints.api.admin_gate import AdminGateMiddleware
 from docpipe.entrypoints.api.body_limit import BodyLimitMiddleware
 from docpipe.entrypoints.api.errors import install_error_handlers
+from docpipe.entrypoints.api.schemas import ProcessRequest
 from docpipe.infrastructure.db.engine import create_engine_from
 from docpipe.infrastructure.db.uow import SqlUnitOfWork
-from docpipe.infrastructure.logging import configure_logging
+from docpipe.infrastructure.logging import configure_logging, error_fields
 from docpipe.infrastructure.request_files import RequestFileStore
 from docpipe.infrastructure.settings import Settings
+from docpipe.infrastructure.system import SystemClock
+
+log = logging.getLogger(__name__)
+
+
+def parse_request(raw: bytes) -> ReplayBody:
+    """A stored request, checked by the same rules as a request on the wire."""
+    body = ProcessRequest.model_validate_json(raw)
+    return ReplayBody(document_id=body.document_id, text=body.text, force=body.force)
+
+
+@asynccontextmanager
+async def replay_on_startup(app: FastAPI) -> AsyncIterator[None]:
+    """Before serving, submit the request files that never reached the database.
+
+    With the database down the API still starts; the files wait for the next start.
+    """
+    replay = ReplayRequests(app.state.uow, app.state.request_files, SystemClock(), parse_request)
+    try:
+        replay.execute()
+    except (SQLAlchemyError, OSError) as error:
+        log.critical("request replay failed", extra=error_fields(error))
+    yield
 
 
 def create_app(settings: Settings) -> FastAPI:
     """Build the app. No connection is opened until the first request needs one."""
-    app = FastAPI(title="Document processing pipeline", version="0.1.0")
+    app = FastAPI(title="Document processing pipeline", version="0.1.0", lifespan=replay_on_startup)
     app.state.settings = settings
     app.state.uow = SqlUnitOfWork(create_engine_from(settings))
     app.state.request_files = RequestFileStore(settings.requests_dir)

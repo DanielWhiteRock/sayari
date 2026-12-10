@@ -1,6 +1,8 @@
 """What the API decides before it ever needs the database: routing, validation, auth, the UI."""
 
+import tempfile
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 import structlog
@@ -17,6 +19,7 @@ ADMIN = {"X-Admin-Token": TOKEN}
 def settings(**overrides: object) -> Settings:
     values: dict[str, object] = {
         "database_url": DEAD_URL, "llm_provider": "stub", "admin_api_token": TOKEN,
+        "requests_dir": Path(tempfile.mkdtemp(prefix="requests-")),
     }  # fmt: skip
     return Settings(_env_file=None, **{**values, **overrides})  # type: ignore[arg-type]
 
