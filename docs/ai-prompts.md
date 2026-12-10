@@ -167,3 +167,9 @@ pipeline stage.)
 > so
 > if stopped mid request for some reason can continue as expected , all stages should have logs to
 > file for debugability and monitor for critical errors, logs should be analysed in artifact report
+
+(Answer to the follow-up question "should the request JSON file be a copy for replay and
+audit, or the inbox that drives processing":)
+
+**22.**
+> copy replay and add a route to delete proccessed files from requests, if needed to add column to db to know where files came from you can
