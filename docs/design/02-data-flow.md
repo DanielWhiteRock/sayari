@@ -27,7 +27,7 @@ flowchart TD
     M -->|confidence at or above threshold| N[Token classified]
     M -->|below threshold| O[tier + 1, stays pending]
     O --> G
-    O -->|past top tier| P[UNKNOWN, needs_review]
+    O -->|past top tier| P[needs_review with the top tier's best answer]
     H --> N
     N -->|classification, confidence, reasoning, processed_count + 1| DB
     P --> DB

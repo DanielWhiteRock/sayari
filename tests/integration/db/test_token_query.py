@@ -202,7 +202,7 @@ def test_a_token_changes_which_filters_find_it_as_it_is_processed(
     assert query(seeded, status="failed").total == 1
     with seeded.begin() as tx:
         tx.tokens.reset_failed(run_id)
-        tx.tokens.needs_review(token_id, None, NOW)
+        tx.tokens.needs_review(token_id, None, None, NOW)
     assert query(seeded, status="needs_review", classification="UNKNOWN").total == 1
     assert query(seeded, status="failed").total == 0
 

@@ -251,7 +251,7 @@ def test_a_token_that_is_no_longer_pending_refuses_every_write(
         elif write == "escalate":
             changed = tx.tokens.escalate(token_id, 3)
         elif write == "needs_review":
-            changed = tx.tokens.needs_review(token_id, None, later(9))
+            changed = tx.tokens.needs_review(token_id, None, None, later(9))
         else:
             changed = tx.tokens.fail([token_id]) == 1
     assert changed is False

@@ -151,7 +151,7 @@ def test_review_band_tokens_start_with_paragraph_context(
     assert rows(seeded, "select distinct tier from llm_calls") == [(2,)]
 
 
-def test_past_top_tier_becomes_unknown_needs_review(
+def test_past_top_tier_needs_review_with_the_top_tiers_best_answer(
     seeded: SqlUnitOfWork, clock: FakeClock
 ) -> None:
     run, job = prepare(seeded, clock, numbered_text(4))
@@ -159,7 +159,7 @@ def test_past_top_tier_becomes_unknown_needs_review(
     classify_with(seeded, spy, clock).execute(job.id, "w1")
     assert len(spy.requests) == 3
     stored = set(rows(seeded, "select status, classification, tier, confidence from tokens"))
-    assert stored == {("needs_review", "UNKNOWN", 3, None)}
+    assert stored == {("needs_review", "PERSON", 3, 0.1)}, "a person reviews the best guess"
     after = run_of(seeded, run.id)
     assert after.status is RunStatus.COMPLETED
     assert (after.processed_count, after.failed_count) == (4, 0)

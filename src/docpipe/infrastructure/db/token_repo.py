@@ -111,14 +111,27 @@ class SqlTokenRepository:
     def escalate(self, token_id: UUID, next_tier: int) -> bool:
         return self._finish_pending(token_id, tier=next_tier)
 
-    def needs_review(self, token_id: UUID, llm_call_id: UUID | None, now: datetime) -> bool:
-        """No tier was confident enough: UNKNOWN, flagged for a person."""
+    def needs_review(
+        self,
+        token_id: UUID,
+        best: TokenClassification | None,
+        llm_call_id: UUID | None,
+        now: datetime,
+    ) -> bool:
+        """No tier was confident enough: flagged for a person, with the top tier's best answer.
+
+        Without an answer (invalid output, refusal, no tier) the label is UNKNOWN.
+        """
+        answer = (
+            {} if best is None else {"confidence": best.confidence, "reasoning": best.reasoning}
+        )
         return self._finish_pending(
             token_id,
             status=TokenStatus.NEEDS_REVIEW.value,
-            classification=Category.UNKNOWN.value,
+            classification=(best.classification if best else Category.UNKNOWN).value,
             llm_call_id=llm_call_id,
             classified_at=now,
+            **answer,
         )
 
     def fail(self, token_ids: Sequence[UUID]) -> int:

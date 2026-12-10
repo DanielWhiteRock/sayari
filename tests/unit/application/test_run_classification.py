@@ -108,16 +108,18 @@ def test_the_top_tier_sees_the_neighbouring_paragraphs(world: World) -> None:
     assert world.tokens()[0].tier == 3
 
 
-def test_a_token_no_tier_is_sure_about_is_flagged_for_review_as_unknown(world: World) -> None:
+def test_a_token_no_tier_is_sure_about_is_flagged_with_the_top_tiers_answer(
+    world: World,
+) -> None:
     spy = classify(world, JANE, by_model({"model-3": 0.69}))
     (token,) = world.tokens()
     assert [request.model for request in spy.requests] == ["model-1", "model-2", "model-3"]
     assert (token.status, token.classification, token.tier) == (
         TokenStatus.NEEDS_REVIEW,
-        Category.UNKNOWN,
+        Category.PERSON,
         3,
     )
-    assert (token.confidence, token.reasoning) == (None, None)
+    assert (token.confidence, token.reasoning) == (0.69, "r"), "the reviewer sees the best guess"
     assert token.llm_call_id == list(world.state.calls)[-1]
     run = world.run()
     assert (run.status, run.processed_count, run.failed_count) == (RunStatus.COMPLETED, 1, 0)

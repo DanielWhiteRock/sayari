@@ -74,7 +74,10 @@ The classifier is an interface with three adapters, chosen by `LLM_PROVIDER`:
 4. Classification: a ladder of tiers. A token a high-confidence rule is certain of gets
    its category without an LLM call; the rest go to the LLM in batches with their context.
    The LLM answers with one of 19 categories, `UNKNOWN` (an entity it cannot place, kept
-   for review) or `NOT_ENTITY` (the candidate should not have been extracted).
+   for review) or `NOT_ENTITY` (the candidate should not have been extracted). A token
+   even the top tier is unsure about is flagged `needs_review`. It keeps that tier's
+   answer as the best guess, so a reviewer confirms a label instead of starting from
+   nothing. The `status` field tells a client which labels are confirmed.
 5. Progress is `processed_count / total_tokens`; each stage records when it started and
    finished.
    A token the LLM could not answer after the retry budget is marked `failed` and still

@@ -113,7 +113,7 @@ class RunClassification:
         """Tokens on a tier the ladder does not have go straight to a person."""
         with self._uow.begin() as tx:
             now = self._own(tx, work)
-            done = sum(tx.tokens.needs_review(item.id, None, now) for item in tokens)
+            done = sum(tx.tokens.needs_review(item.id, None, None, now) for item in tokens)
             tx.runs.add_progress(work.run_id, done, 0)
 
     def _ask_llm(self, work: Work, tier: Tier, tokens: Sequence[TokenRecord]) -> bool:
@@ -172,7 +172,7 @@ class RunClassification:
                 elif outcome is TokenOutcome.ESCALATE:
                     tx.tokens.escalate(token.id, tier.level + 1)
                 else:
-                    done += tx.tokens.needs_review(token.id, call_id, now)
+                    done += tx.tokens.needs_review(token.id, answer, call_id, now)
             tx.runs.add_progress(work.run_id, done, 0)
 
     def _finish(self, work: Work) -> bool:

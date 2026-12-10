@@ -85,15 +85,28 @@ def test_escalate_ignores_a_finished_token(world: World) -> None:
         assert tx.tokens.escalate(token_id, 3) is False
 
 
-def test_needs_review_marks_unknown(world: World) -> None:
+def test_needs_review_without_an_answer_marks_unknown(world: World) -> None:
     token_id, call_id = world.token(0, tier=3), world.call()
     with world.uow.begin() as tx:
-        assert tx.tokens.needs_review(token_id, call_id, NOW) is True
-        assert tx.tokens.needs_review(token_id, call_id, NOW) is False
+        assert tx.tokens.needs_review(token_id, None, call_id, NOW) is True
+        assert tx.tokens.needs_review(token_id, None, call_id, NOW) is False
         stored = tx.tokens.get(token_id)
     assert stored is not None
     assert stored.status is TokenStatus.NEEDS_REVIEW and stored.classification is Category.UNKNOWN
     assert stored.llm_call_id == call_id and stored.classified_at == NOW
+
+
+def test_needs_review_keeps_the_top_tiers_best_answer_for_the_reviewer(world: World) -> None:
+    token_id, call_id = world.token(0, tier=3), world.call()
+    guess = TokenClassification(
+        token_id=token_id, classification=Category.GPE, confidence=0.6, reasoning="A city."
+    )
+    with world.uow.begin() as tx:
+        assert tx.tokens.needs_review(token_id, guess, call_id, NOW) is True
+        stored = tx.tokens.get(token_id)
+    assert stored is not None
+    assert (stored.status, stored.classification) == (TokenStatus.NEEDS_REVIEW, Category.GPE)
+    assert (stored.confidence, stored.reasoning, stored.tier) == (0.6, "A city.", 3)
 
 
 def test_fail_only_touches_pending_tokens_in_the_list(world: World) -> None:

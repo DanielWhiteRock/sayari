@@ -200,8 +200,17 @@ class MemoryTokens(Repository):
     def escalate(self, token_id: UUID, next_tier: int) -> bool:
         return self._finish_pending(token_id, tier=next_tier)
 
-    def needs_review(self, token_id: UUID, llm_call_id: UUID | None, now: datetime) -> bool:
-        flagged = {"status": en.TokenStatus.NEEDS_REVIEW, "classification": en.Category.UNKNOWN}
+    def needs_review(
+        self,
+        token_id: UUID,
+        best: TokenClassification | None,
+        llm_call_id: UUID | None,
+        now: datetime,
+    ) -> bool:
+        flagged: dict[str, object] = {"status": en.TokenStatus.NEEDS_REVIEW}
+        flagged["classification"] = best.classification if best else en.Category.UNKNOWN
+        if best is not None:
+            flagged.update(confidence=best.confidence, reasoning=best.reasoning)
         return self._finish_pending(token_id, llm_call_id=llm_call_id, classified_at=now, **flagged)
 
     def fail(self, token_ids: Sequence[UUID]) -> int:

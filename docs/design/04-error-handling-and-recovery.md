@@ -41,7 +41,7 @@ flowchart TD
     H -->|yes| I[classified]
     H -->|no| G
     G -->|tier exists| A
-    G -->|past top tier| J[UNKNOWN, needs_review]
+    G -->|past top tier| J[needs_review: best answer kept, or UNKNOWN if none]
 ```
 
 Every try is recorded in `llm_calls` with its outcome, so cost and failure rates

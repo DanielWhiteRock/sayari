@@ -273,7 +273,11 @@ Seeded ladder (editable in `escalation_tiers`):
 - A token's `tier` is the tier it will be tried at next (or was finally labelled
   at). After a call, if confidence is at or above the tier's `accept_threshold`
   the token becomes `classified`; otherwise its `tier` goes up by one and it stays
-  `pending`. Past the top tier it becomes `UNKNOWN` with status `needs_review`.
+  `pending`. Past the top tier it gets status `needs_review` and keeps the top
+  tier's answer (category, confidence, reasoning) as the best guess for the
+  reviewer. It is `UNKNOWN` only when no model answered (invalid output, refusal).
+  Changed after the document judge showed that most top-tier answers below the
+  threshold were right; see `docs/decisions-log.md`.
 - The tier change is committed with the call, so a resumed worker continues at the
   right tier.
 - LLM output is validated with Pydantic. Invalid output is retried once, then

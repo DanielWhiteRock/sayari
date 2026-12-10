@@ -128,3 +128,7 @@ Final: minor (deferred): test padding (domain Pydantic tests, triple-checked /pr
 Final: minor (deferred): clean_spans is not idempotent on "Toyota's"; an invariant test narrows its corpus around it
 Final: minor (deferred): two `# type: ignore` in src; tx.connection used directly in two routes
 Final: minor (deferred): pyproject.toml carries the author's email (left for the author to decide)
+
+## After the document judge (prompt 18)
+
+- Ruling: a token past the top tier keeps the top tier's answer (category, confidence, reasoning) with status `needs_review`, instead of becoming `UNKNOWN` — the spec said `UNKNOWN`, but the document judge on the held-out set found most of these answers right (Lisbon Region LOC, BLEU PRODUCT, Indian NORP, UNION GPE, …) and the pipeline was throwing them away; the review flag still sends every one to a person, so nothing unsure is silently accepted. Lowering the top tier's threshold was the alternative, and was rejected because it would accept the wrong guesses too ("England 2" as GPE) — cost if wrong: a client that reads `classification` without `status` now sees unconfirmed labels instead of `UNKNOWN`.
