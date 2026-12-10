@@ -54,6 +54,7 @@ NOT_NAMES = STOP_WORDS | frozenset(
         "january", "february", "march", "april", "may", "june", "july", "august", "september",
         "october", "november", "december", "monday", "tuesday", "wednesday", "thursday",
         "friday", "saturday", "sunday", "ok", "am", "pm", "tv", "id", "vs", "etc",
+        "mp", "mps", "mep", "meps", "ceo", "cfo", "cto",  # a role after a name is not part of it
     }
 )  # fmt: skip
 # Ordinary words that often open a sentence right before a name ("Later O'Brien said").

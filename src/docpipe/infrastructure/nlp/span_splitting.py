@@ -13,6 +13,14 @@ YEAR_RANGE = re.compile(r"^(\d{4})(\s+(?:to|and|or)\s+)(\d{4})$")
 CLOCK = r"\d{1,2}(?::\d{2}\s*(?:[ap]\.?m\.?)?|\s*[ap]\.?m\.?)"  # needs a colon or am/pm
 TIME_RANGE = re.compile(rf"^({CLOCK})\s+(?:to|until|and)\s+({CLOCK}(?:\s.*)?)$", re.IGNORECASE)
 # A line break, a spaced dash, a dash typed as two or three hyphens, or a back quote.
+# "Mayor of Greater Manchester Andy Burnham": after "<office> of" come a place and the person
+# who holds the office. The person is the last two words; the classifier labels both.
+OFFICE_OF = re.compile(
+    r"\b(?:Mayor|Governor|President|Premier|Prime Minister|First Minister|Minister|Secretary|"
+    r"Chancellor|Leader|Chairman|Chair|Director|Head|Bishop|Archbishop|Chief Executive)"
+    r"\s+of\s+(?:the\s+)?$"
+)
+PLACE_THEN_PERSON = re.compile(r"^(\S+(?: \S+)*?) ([A-Z][a-z]+ [A-Z][a-z'-]+)$")
 SEPARATOR = re.compile(r"\s*\n\s*|\s+[\u2014\u2013]\s+|\s*-{2,3}\s*|`")
 
 
@@ -87,3 +95,17 @@ def split_at_spaced_dash(text: str, span: RawSpan) -> list[RawSpan]:
     if span.end > start:
         pieces.append(RawSpan(start=start, end=span.end, label=span.label))
     return pieces
+
+
+def split_office_holder(text: str, span: RawSpan) -> list[RawSpan]:
+    """ "Greater Manchester Andy Burnham" after "Mayor of" is a place and a person."""
+    if span.label not in NAMED or not OFFICE_OF.search(text, 0, span.start):
+        return [span]
+    found = PLACE_THEN_PERSON.match(text[span.start : span.end])
+    if not found or not all(word[0].isupper() for word in found.group(1).split()):
+        return [span]
+    person = span.start + found.start(2)
+    return [
+        RawSpan(start=span.start, end=span.start + found.end(1), label="GPE"),
+        RawSpan(start=person, end=span.end, label="PERSON"),
+    ]

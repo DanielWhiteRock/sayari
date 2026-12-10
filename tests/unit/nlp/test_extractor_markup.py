@@ -64,3 +64,17 @@ def test_a_number_in_markup_is_the_number_alone() -> None:
     found = texts("This document and :pep:`257` were adapted from the essay.")
     assert "257" in found
     assert not any("pep" in item for item in found), found
+
+
+def test_a_role_word_after_a_party_is_not_part_of_its_name() -> None:
+    text = "She will become the fifth Green Party MP, the party said on Friday."
+    found = [item.text for item in live_extractor().extract(part(text))]
+    assert "Green Party MP" not in found
+    assert "Green Party" in found
+
+
+def test_a_place_and_a_person_after_a_role_of_are_two_tokens() -> None:
+    text = "The Mayor of Greater Lancashire Tom Hartley had applied to stand as the candidate."
+    found = [item.text for item in live_extractor().extract(part(text))]
+    assert "Greater Lancashire Tom Hartley" not in found, found
+    assert "Tom Hartley" in found and "Greater Lancashire" in found, found

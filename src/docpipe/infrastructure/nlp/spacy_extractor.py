@@ -15,6 +15,7 @@ from docpipe.infrastructure.nlp.name_joining import join_names
 from docpipe.infrastructure.nlp.name_propagation import propagate_names
 from docpipe.infrastructure.nlp.proper_nouns import CANDIDATE_LABEL, add_proper_nouns
 from docpipe.infrastructure.nlp.span_cleanup import clean_spans
+from docpipe.infrastructure.nlp.span_splitting import split_office_holder
 
 MODEL_NAME = "en_core_web_sm"
 UNUSED_PIPES = ["parser", "lemmatizer", "tagger", "attribute_ruler"]
@@ -59,6 +60,10 @@ class SpacyExtractor:
         merged = split_ranges(part.text, with_units(part.text, merged))
         if CANDIDATE_LABEL in self._extracted_types:
             merged = add_proper_nouns(part.text, merged)
+        # After the capitalised runs: a run can grow a person over the place before it.
+        merged = [
+            (piece, band) for span, band in merged for piece in split_office_holder(part.text, span)
+        ]
         return to_entities(part, propagate_names(part.text, join_names(part.text, merged)))
 
     def _model_spans(self, text: str) -> list[RawSpan]:
