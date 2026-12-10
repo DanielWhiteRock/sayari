@@ -1,38 +1,39 @@
 {
-  "id": "60c5bed9-ba77-4e39-8a46-9167e9c34951",
-  "created_at": "2026-12-09T22:25:59.246282Z",
+  "id": "f9769d82-2670-4731-9788-a8da38b80894",
+  "created_at": "2026-12-10T00:34:32.743567Z",
   "kind": "ruleset",
-  "version": "2",
+  "version": "11",
   "provider": "stub",
   "dataset": "default",
   "versions": {
-    "ruleset": 2,
-    "ladder": 1,
+    "ruleset": 11,
+    "ladder": 4,
     "prompts": {
-      "classify_v1": 1
+      "classify_v1": 5
     }
   },
-  "golden_size": 479,
-  "golden_fingerprint": "94a8674fd76b704ff374fd2318523f7410ef337df28a54e508c9f5ff172417f1",
+  "golden_size": 516,
+  "golden_fingerprint": "2491a0871802217d97d811e11a3026a22798308dac57428332586f94f8b2f607",
   "scores": [
     {
       "name": "extraction_f1",
-      "value": 0.9738019169329073,
+      "value": 0.9798234552332913,
       "threshold": 0.8,
       "passed": true,
       "details": {
-        "precision": 0.9806949806949807,
-        "recall": 0.9670050761421319,
-        "true_positives": 762,
-        "false_positives": 15,
-        "false_negatives": 26,
-        "type_agreement": 0.9212598425196851,
+        "precision": 0.9749058971141782,
+        "recall": 0.9847908745247148,
+        "true_positives": 777,
+        "false_positives": 20,
+        "false_negatives": 12,
+        "type_agreement": 0.9111969111969112,
         "unexpected_by_type": {
-          "EVENT": 1,
+          "DATE": 1,
           "GPE": 3,
-          "NORP": 2,
-          "ORG": 5,
-          "PERSON": 2,
+          "MISC": 6,
+          "NORP": 1,
+          "ORG": 4,
+          "PERSON": 3,
           "WORK_OF_ART": 2
         },
         "per_type": {
@@ -42,18 +43,18 @@
             "expected": 7
           },
           "CARDINAL": {
-            "recall": 0.9090909090909091,
+            "recall": 0.9545454545454546,
             "type_agreement": 1.0,
             "expected": 22
           },
           "DATE": {
-            "recall": 0.9925373134328358,
-            "type_agreement": 1.0,
+            "recall": 1.0,
+            "type_agreement": 0.9925373134328358,
             "expected": 134
           },
           "EVENT": {
-            "recall": 0.8571428571428571,
-            "type_agreement": 0.6666666666666666,
+            "recall": 1.0,
+            "type_agreement": 0.7142857142857143,
             "expected": 7
           },
           "FAC": {
@@ -62,8 +63,8 @@
             "expected": 8
           },
           "GPE": {
-            "recall": 0.9489795918367347,
-            "type_agreement": 0.7634408602150538,
+            "recall": 0.9693877551020408,
+            "type_agreement": 0.7473684210526316,
             "expected": 98
           },
           "LANGUAGE": {
@@ -77,8 +78,8 @@
             "expected": 1
           },
           "LOC": {
-            "recall": 0.9787234042553191,
-            "type_agreement": 0.9021739130434783,
+            "recall": 0.9893617021276596,
+            "type_agreement": 0.8924731182795699,
             "expected": 94
           },
           "MONEY": {
@@ -87,8 +88,8 @@
             "expected": 48
           },
           "NORP": {
-            "recall": 0.8913043478260869,
-            "type_agreement": 0.8536585365853658,
+            "recall": 0.9782608695652174,
+            "type_agreement": 0.8,
             "expected": 46
           },
           "ORDINAL": {
@@ -97,9 +98,9 @@
             "expected": 13
           },
           "ORG": {
-            "recall": 0.9759036144578314,
-            "type_agreement": 0.9876543209876543,
-            "expected": 166
+            "recall": 0.9880239520958084,
+            "type_agreement": 0.9757575757575757,
+            "expected": 167
           },
           "PERCENT": {
             "recall": 1.0,
@@ -107,8 +108,8 @@
             "expected": 5
           },
           "PERSON": {
-            "recall": 0.9586776859504132,
-            "type_agreement": 0.8879310344827587,
+            "recall": 0.9752066115702479,
+            "type_agreement": 0.8898305084745762,
             "expected": 121
           },
           "QUANTITY": {
@@ -130,8 +131,8 @@
       "threshold": 0.98,
       "passed": true,
       "details": {
-        "high_tokens": 145,
-        "correct": 145
+        "high_tokens": 181,
+        "correct": 181
       }
     }
   ],
@@ -148,42 +149,29 @@
       "stage": "extraction",
       "case_id": "0355faac-150b-5764-8b99-e4b587f7a0bc",
       "text": "Eiffel Tower (Wikipedia excerpt)\n\nThe Eiffel Tower (  EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889.\n\nLocally nicknamed \"La dame de fer\" (French for \"Iron Lady\") for its use of wrought iron, it was constructed as the centrepiece of the 1889 World's Fair, and to crown the centennial anniversary of the French Revolution. Although initially criticised by some of France's leading artists and intellectuals for its design, it has since become a global cultural icon of France and one of the most recognisable structures in the world.\n\nSource: https://en.wikipedia.org/wiki/Eiffel_Tower (CC BY-SA 4.0)\n",
-      "expected": [
-        [
-          403,
-          415,
-          "EVENT",
-          "World's Fair"
-        ]
-      ],
+      "expected": [],
       "found": [
         [
-          403,
-          408,
-          "EVENT",
-          "World"
+          54,
+          61,
+          "MISC",
+          "EYE-fəl"
         ]
       ]
     },
     {
       "stage": "extraction",
-      "case_id": "247947f7-eacb-54a6-886f-879310b9a01e",
-      "text": "Marie Curie (Wikipedia excerpt)\n\nMaria Salomea Skłodowska Curie  (née Skłodowska; 7 November 1867 – 4 July 1934), better known as Marie Curie, was a Polish and naturalised-French physicist and chemist. She shared the 1903 Nobel Prize in Physics with her husband, Pierre Curie, \"for their joint researches on the  radioactivity phenomena discovered by Professor Henri Becquerel\". She won the 1911 Nobel Prize in Chemistry \"[for] the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element\". \nCurie was the first woman to win a Nobel Prize, the first person to win a Nobel Prize twice and the only person to win a Nobel Prize in two different scientific fields. She and Pierre were the first married couple to win the Nobel Prize, launching the Curie family legacy of five Nobel Prizes. She was, in 1906, the first woman to become a professor at the University of Paris.\nCurie was born in Warsaw, Russian Empire, where she studied at the clandestine Flying University and began her practical scientific training. In 1891, Curie followed her elder sister Bronisława to study in Paris, where she earned her higher degrees and conducted her subsequent scientific work. In 1895, Curie married Pierre, with whom she conducted pioneering research on radioactivity—a term she coined. Pierre died in 1906 in a Paris street accident.\nUnder Curie's direction, the world's first studies were conducted into the treatment of neoplasms by the use of radioactive isotopes. She founded the Curie Institute in Paris in 1920, and the Curie Institute in Warsaw in 1932; both remain major medical research centres. During the First World War, she developed mobile radiography units to provide X-ray services to field hospitals.\nWhile a French citizen, Curie, who used both surnames, never lost her sense of Polish identity. She taught her daughters the Polish language and took them on visits to Poland. She named the first chemical element she and Pierre discovered polonium, after her native country. \nCurie died in 1934, aged 66, at the Sancellemoz sanatorium in Passy, Haute-Savoie, France, of aplastic anaemia likely from exposure to radiation in the course of her scientific research and in the course of her radiological work at field hospitals during the First World War.\n\nSource: https://en.wikipedia.org/wiki/Marie_Curie (CC BY-SA 4.0)\n",
-      "expected": [
+      "case_id": "43285ab6-be83-52f5-be09-1e4ed794aeb3",
+      "text": "Northwind Holdings reported revenue of $4.2 million, up 12% from last year.",
+      "expected": [],
+      "found": [
         [
-          1362,
-          1368,
-          "PERSON",
-          "Pierre"
-        ],
-        [
-          2139,
-          2151,
-          "GPE",
-          "Haute-Savoie"
+          65,
+          74,
+          "DATE",
+          "last year"
         ]
-      ],
-      "found": []
+      ]
     },
     {
       "stage": "extraction",
@@ -236,64 +224,16 @@
           "UNESCO"
         ],
         [
-          3027,
-          3038,
-          "LOC",
-          "Yarkon Park"
-        ],
-        [
-          3211,
-          3218,
-          "PERSON",
-          "Sokolow"
-        ],
-        [
           3301,
           3308,
           "WORK_OF_ART",
           "Ezekiel"
         ],
         [
-          4281,
-          4286,
-          "GPE",
-          "Odesa"
-        ],
-        [
-          5006,
-          5016,
-          "DATE",
-          "Bronze Age"
-        ],
-        [
-          5169,
-          5179,
-          "NORP",
-          "Israelites"
-        ],
-        [
-          5228,
-          5237,
-          "NORP",
-          "Ptolemies"
-        ],
-        [
-          5323,
-          5331,
-          "NORP",
-          "Ayyubids"
-        ],
-        [
           5550,
           5561,
           "LOC",
           "Tell Qasile"
-        ],
-        [
-          5870,
-          5882,
-          "NORP",
-          "Mizrahi Jews"
         ],
         [
           6428,
@@ -322,6 +262,12 @@
       ],
       "found": [
         [
+          554,
+          557,
+          "MISC",
+          "Tel"
+        ],
+        [
           563,
           580,
           "ORG",
@@ -340,10 +286,34 @@
           "House Estate'"
         ],
         [
+          1313,
+          1322,
+          "MISC",
+          "Homestead"
+        ],
+        [
+          1510,
+          1523,
+          "MISC",
+          "Mutasarrifate"
+        ],
+        [
           1527,
           1536,
           "GPE",
           "Jerusalem"
+        ],
+        [
+          1657,
+          1661,
+          "PERSON",
+          "Tell"
+        ],
+        [
+          1665,
+          1671,
+          "MISC",
+          "Spring"
         ],
         [
           2199,
@@ -364,10 +334,10 @@
           "UNESCO World Heritage Site"
         ],
         [
-          5878,
-          5882,
-          "NORP",
-          "Jews"
+          5555,
+          5561,
+          "MISC",
+          "Qasile"
         ],
         [
           6428,
@@ -391,27 +361,6 @@
     },
     {
       "stage": "extraction",
-      "case_id": "b671040a-cd85-59f0-9e98-9b9402749873",
-      "text": "Invoice 48213 totals $1,250.00 and is due on 2025-01-31.",
-      "expected": [
-        [
-          8,
-          13,
-          "CARDINAL",
-          "48213"
-        ]
-      ],
-      "found": [
-        [
-          0,
-          13,
-          "ORG",
-          "Invoice 48213"
-        ]
-      ]
-    },
-    {
-      "stage": "extraction",
       "case_id": "dd7226c7-ba77-54ef-8d18-250beb7bf505",
       "text": "FOR IMMEDIATE RELEASE: Strategic partnership announced (large)\n\nLondon, January 12, 2025 - Northwind Logistics today announced a strategic partnership with Atlas Foods valued at $1.2 million. \"We are proud to expand our presence in Toronto,\" said Hiroshi Tanaka, Chief Executive Officer of Ironbridge Bank. Marcus Bell, Vice President at Meridian Health, will lead the program starting September 21, 2025. Chicago, April 22, 2025 - Orbit Labs today announced a strategic partnership with Lumen Software valued at $250,000.\n\n\"We are proud to expand our presence in Seoul,\" said Claire Dubois, Chief Executive Officer of Redwood Insurance. Isabel Moreno, Vice President at Verdant Farms, will lead the program starting December 2, 2025. Madrid, July 15, 2025 - Cobalt Systems today announced a strategic partnership with Quanta Robotics valued at $640,000. \"We are proud to expand our presence in Dubai,\" said Liam O'Connor, Chief Executive Officer of Harbor Retail Group.\n\nVictor Almeida, Vice President at Skyline Airways, will lead the program starting March 18, 2025. Sydney, October 8, 2025 - Ironbridge Bank today announced a strategic partnership with Pioneer Motors valued at $1.5 billion. \"We are proud to expand our presence in Boston,\" said Anna Kowalski, Chief Executive Officer of Evergreen Paper. Aisha Bello, Vice President at Nimbus Cloud, will lead the program starting June 30, 2025.\n\nSao Paulo, January 12, 2025 - Redwood Insurance today announced a strategic partnership with Falcon Telecom valued at $18 million. \"We are proud to expand our presence in Warsaw,\" said Omar Haddad, Chief Executive Officer of Delta Mining. Rahul Mehta, Vice President at Sterling Pharma, will lead the program starting September 21, 2025. Paris, April 22, 2025 - Harbor Retail Group today announced a strategic partnership with Crescent Hotels valued at $3.8 billion.\n\n\"We are proud to expand our presence in Lisbon,\" said Nadia Karimi, Chief Executive Officer of Summit Outdoor. Mei Lin, Vice President at Zenith Media, will lead the program starting December 2, 2025. Austin, July 15, 2025 - Evergreen Paper today announced a strategic partnership with Tidal Water Utilities valued at $27 million. \"We are proud to expand our presence in Denver,\" said Lucas Meyer, Chief Executive Officer of Bluepeak Capital.\n\nNoah Brooks, Vice President at Apex Education, will lead the program starting March 18, 2025. Dublin, October 8, 2025 - Delta Mining today announced a strategic partnership with Helios Energy valued at $4.5 million. \"We are proud to expand our presence in Berlin,\" said Julia Svensson, Chief Executive Officer of Atlas Foods. Ingrid Larsen, Vice President at Northwind Logistics, will lead the program starting June 30, 2025.\n\nCape Town, January 12, 2025 - Summit Outdoor today announced a strategic partnership with Meridian Health valued at $72 million. \"We are proud to expand our presence in Singapore,\" said Diego Herrera, Chief Executive Officer of Lumen Software. Pavel Horak, Vice President at Orbit Labs, will lead the program starting September 21, 2025. Tel Aviv, April 22, 2025 - Bluepeak Capital today announced a strategic partnership with Verdant Farms valued at $9.1 million.\n\n\"We are proud to expand our presence in Lagos,\" said Tamar Levi, Chief Executive Officer of Quanta Robotics. Olga Ivanova, Vice President at Cobalt Systems, will lead the program starting December 2, 2025. Toronto, July 15, 2025 - Atlas Foods today announced a strategic partnership with Skyline Airways valued at $1.2 million. \"We are proud to expand our presence in Amsterdam,\" said Andre Silva, Chief Executive Officer of Pioneer Motors.\n\nYusuf Demir, Vice President at Ironbridge Bank, will lead the program starting March 18, 2025.\n",
       "expected": [
@@ -420,18 +369,6 @@
           651,
           "PERSON",
           "Isabel Moreno"
-        ],
-        [
-          1964,
-          1978,
-          "ORG",
-          "Summit Outdoor"
-        ],
-        [
-          2770,
-          2784,
-          "ORG",
-          "Summit Outdoor"
         ]
       ],
       "found": [

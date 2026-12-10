@@ -102,9 +102,9 @@ against the saved baseline. Reports are written to `eval_reports/`.
 | What | Where | Result |
 |---|---|---|
 | Extraction on the golden set (rules only, no LLM) | `make check`, `tests/quality/test_live_seeds.py` | F1 0.980, high-band precision 1.000 |
-| Classification on the golden set (real model) | `eval_reports/prompt-classify_v1-*-claude-cli.json` | see the report of the active prompt |
-| The 13 golden documents through `POST /process` (real model) | `eval_reports/e2e-golden-claude-cli.json` | see the report |
-| 30 held-out web documents through `POST /process` (real model) | `data/heldout/first_pass.jsonl`, `after_fix.jsonl`, `eval_reports/e2e-heldout-claude-cli.json` | see below |
+| Classification on the golden set (real model) | `eval_reports/prompt-classify_v1-5-claude-cli.json` | accuracy 0.985, judge agreement 0.983 |
+| The 13 golden documents through `POST /process` (real model) | `eval_reports/e2e-golden-claude-cli.json` | span F1 0.984, label accuracy 0.992 |
+| 30 held-out web documents through `POST /process` (real model) | `data/heldout/first_pass.jsonl`, `after_fix.jsonl`, `eval_reports/e2e-heldout-claude-cli.json` | first pass: span F1 0.880, labels 0.961; final: 0.957, 0.991 |
 | Extraction on the held-out documents (no LLM) | `tests/quality/test_heldout_extraction.py` | recall 0.958, F1 0.923 |
 
 ### The held-out documents: checking for overfitting
@@ -131,7 +131,10 @@ First-pass span F1, on documents the pipeline had never seen:
 | 21 to 30 | 0.928 | 0.990 |
 
 The later documents score higher on first sight than the early ones: the rules learned
-from earlier documents carry over.
+from earlier documents carry over. After the loop, all thirty were run again with the
+final configuration: span F1 0.957, label accuracy 0.991 (784 expected entities, 33
+missed, 34 unexpected). What remains is mostly annotator convention ("early 1900s",
+"2022 FIFA World Cup" as one event) and long names the small model splits.
 
 ## Tests
 

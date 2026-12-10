@@ -1,0 +1,1692 @@
+{
+ "created_at": "20261210T003901Z",
+ "prefix": "heldout",
+ "documents_run": 30,
+ "documents_completed": 30,
+ "total": {
+  "document": "TOTAL",
+  "expected": 784,
+  "found_spans": 751,
+  "right_labels": 744,
+  "unexpected": 34,
+  "missed": 33,
+  "needs_review": 36,
+  "rejected": 73,
+  "span_f1": 0.9572976418100702,
+  "label_accuracy": 0.9906790945406125,
+  "strict_f1": 0.9483747609942639
+ },
+ "documents": [
+  {
+   "document": "01_enc_ada_lovelace",
+   "expected": 36,
+   "found_spans": 35,
+   "right_labels": 35,
+   "unexpected": 0,
+   "missed": 1,
+   "needs_review": 2,
+   "rejected": 5,
+   "errors": [
+    {
+     "kind": "missed",
+     "text": "Ada",
+     "expected": "PERSON",
+     "at": 925
+    }
+   ],
+   "span_f1": 0.9859154929577465,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9859154929577465,
+   "status": {
+    "document_id": "heldout-01_enc_ada_lovelace",
+    "run_id": "0801f092-05e8-4451-aac8-f7367379fc00",
+    "run_number": 5,
+    "status": "completed",
+    "size_bytes": 1469,
+    "processed_count": 46,
+    "total_tokens": 46,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:12.197199Z",
+     "ended_at": "2026-12-10T00:34:12.965226Z",
+     "duration_seconds": 0.768027,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:17.650626Z",
+     "ended_at": "2026-12-10T00:35:05.716429Z",
+     "duration_seconds": 48.065803,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "02_news_scherzer",
+   "expected": 58,
+   "found_spans": 57,
+   "right_labels": 57,
+   "unexpected": 0,
+   "missed": 1,
+   "needs_review": 0,
+   "rejected": 5,
+   "errors": [
+    {
+     "kind": "missed",
+     "text": "Blue Jays",
+     "expected": "ORG",
+     "at": 1061
+    }
+   ],
+   "span_f1": 0.991304347826087,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.991304347826087,
+   "status": {
+    "document_id": "heldout-02_news_scherzer",
+    "run_id": "b31cd43e-2183-4ebf-9bfb-29362d01a714",
+    "run_number": 4,
+    "status": "completed",
+    "size_bytes": 1397,
+    "processed_count": 62,
+    "total_tokens": 62,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:12.197206Z",
+     "ended_at": "2026-12-10T00:34:12.977216Z",
+     "duration_seconds": 0.78001,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:17.657271Z",
+     "ended_at": "2026-12-10T00:35:01.334212Z",
+     "duration_seconds": 43.676941,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "03_travel_lisbon",
+   "expected": 29,
+   "found_spans": 28,
+   "right_labels": 26,
+   "unexpected": 1,
+   "missed": 1,
+   "needs_review": 3,
+   "rejected": 1,
+   "errors": [
+    {
+     "kind": "wrong_label",
+     "text": "Lisbon Region",
+     "expected": "LOC",
+     "got": "UNKNOWN",
+     "at": 212
+    },
+    {
+     "kind": "wrong_label",
+     "text": "Alfama",
+     "expected": "LOC",
+     "got": "UNKNOWN",
+     "at": 1219
+    },
+    {
+     "kind": "unexpected",
+     "text": "UNESCO World Heritage Site",
+     "got": "UNKNOWN",
+     "at": 558
+    },
+    {
+     "kind": "missed",
+     "text": "UNESCO",
+     "expected": "ORG",
+     "at": 558
+    }
+   ],
+   "span_f1": 0.9655172413793104,
+   "label_accuracy": 0.9285714285714286,
+   "strict_f1": 0.896551724137931,
+   "status": {
+    "document_id": "heldout-03_travel_lisbon",
+    "run_id": "2900ec9d-a9ce-45bb-bfe1-2fb8b84b67a2",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1452,
+    "processed_count": 30,
+    "total_tokens": 30,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:12.197198Z",
+     "ended_at": "2026-12-10T00:34:12.971766Z",
+     "duration_seconds": 0.774568,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:17.653813Z",
+     "ended_at": "2026-12-10T00:35:04.627070Z",
+     "duration_seconds": 46.973257,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "04_lit_eighty_days",
+   "expected": 25,
+   "found_spans": 25,
+   "right_labels": 23,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 2,
+   "rejected": 2,
+   "errors": [
+    {
+     "kind": "wrong_label",
+     "text": "Temple",
+     "expected": "ORG",
+     "got": "UNKNOWN",
+     "at": 838
+    },
+    {
+     "kind": "wrong_label",
+     "text": "Ecclesiastical Courts",
+     "expected": "ORG",
+     "got": "UNKNOWN",
+     "at": 988
+    }
+   ],
+   "span_f1": 1.0,
+   "label_accuracy": 0.92,
+   "strict_f1": 0.92,
+   "status": {
+    "document_id": "heldout-04_lit_eighty_days",
+    "run_id": "a7bfe324-d729-482f-83cd-3076477cad61",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1353,
+    "processed_count": 30,
+    "total_tokens": 30,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:19.005347Z",
+     "ended_at": "2026-12-10T00:34:19.800405Z",
+     "duration_seconds": 0.795058,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:06.254383Z",
+     "ended_at": "2026-12-10T00:36:05.546548Z",
+     "duration_seconds": 59.292165,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "05_sci_attention",
+   "expected": 25,
+   "found_spans": 25,
+   "right_labels": 25,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "rejected": 1,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "heldout-05_sci_attention",
+    "run_id": "957b890f-40a9-4a18-b7a1-b397462dfe76",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1315,
+    "processed_count": 29,
+    "total_tokens": 29,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:19.014380Z",
+     "ended_at": "2026-12-10T00:34:19.789847Z",
+     "duration_seconds": 0.775467,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:43.097434Z",
+     "ended_at": "2026-12-10T00:35:16.347689Z",
+     "duration_seconds": 33.250255,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "06_gov_register_a",
+   "expected": 15,
+   "found_spans": 14,
+   "right_labels": 14,
+   "unexpected": 0,
+   "missed": 1,
+   "needs_review": 0,
+   "rejected": 3,
+   "errors": [
+    {
+     "kind": "missed",
+     "text": "4:00 p.m.",
+     "expected": "TIME",
+     "at": 954
+    }
+   ],
+   "span_f1": 0.9655172413793104,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9655172413793104,
+   "status": {
+    "document_id": "heldout-06_gov_register_a",
+    "run_id": "8a75de60-abce-4e19-af31-59743a6273a5",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1044,
+    "processed_count": 18,
+    "total_tokens": 18,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:19.013608Z",
+     "ended_at": "2026-12-10T00:34:19.785421Z",
+     "duration_seconds": 0.771813,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:24.794480Z",
+     "ended_at": "2026-12-10T00:34:37.687296Z",
+     "duration_seconds": 12.892816,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "07_tech_requests_history",
+   "expected": 11,
+   "found_spans": 11,
+   "right_labels": 11,
+   "unexpected": 1,
+   "missed": 0,
+   "needs_review": 4,
+   "rejected": 10,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "apparent_encoding",
+     "got": "UNKNOWN",
+     "at": 837
+    }
+   ],
+   "span_f1": 0.9565217391304348,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9565217391304348,
+   "status": {
+    "document_id": "heldout-07_tech_requests_history",
+    "run_id": "ed89729b-ba0f-4e89-87ee-a5f2dd298df5",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1228,
+    "processed_count": 33,
+    "total_tokens": 33,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:24.793795Z",
+     "ended_at": "2026-12-10T00:34:25.570693Z",
+     "duration_seconds": 0.776898,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:10.340047Z",
+     "ended_at": "2026-12-10T00:35:54.277567Z",
+     "duration_seconds": 43.93752,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "08_enc_toyota",
+   "expected": 40,
+   "found_spans": 38,
+   "right_labels": 38,
+   "unexpected": 4,
+   "missed": 2,
+   "needs_review": 3,
+   "rejected": 2,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "Toyota",
+     "got": "ORG",
+     "at": 57
+    },
+    {
+     "kind": "unexpected",
+     "text": "Jidōsha kabushiki gaisha",
+     "got": "UNKNOWN",
+     "at": 64
+    },
+    {
+     "kind": "unexpected",
+     "text": "200",
+     "got": "CARDINAL",
+     "at": 1403
+    },
+    {
+     "kind": "unexpected",
+     "text": "millionth",
+     "got": "ORDINAL",
+     "at": 1407
+    },
+    {
+     "kind": "missed",
+     "text": "Toyota Jidōsha kabushiki gaisha",
+     "expected": "ORG",
+     "at": 57
+    },
+    {
+     "kind": "missed",
+     "text": "200 millionth",
+     "expected": "ORDINAL",
+     "at": 1403
+    }
+   ],
+   "span_f1": 0.926829268292683,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.926829268292683,
+   "status": {
+    "document_id": "heldout-08_enc_toyota",
+    "run_id": "513fb0e9-3932-4799-94ac-760f06730df3",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1515,
+    "processed_count": 46,
+    "total_tokens": 46,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:24.796375Z",
+     "ended_at": "2026-12-10T00:34:25.573974Z",
+     "duration_seconds": 0.777599,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:21.037089Z",
+     "ended_at": "2026-12-10T00:36:06.393198Z",
+     "duration_seconds": 45.356109,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "09_news_manchester_byelection",
+   "expected": 37,
+   "found_spans": 31,
+   "right_labels": 31,
+   "unexpected": 7,
+   "missed": 6,
+   "needs_review": 2,
+   "rejected": 2,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "The Green Party of England",
+     "got": "ORG",
+     "at": 23
+    },
+    {
+     "kind": "unexpected",
+     "text": "Wales",
+     "got": "GPE",
+     "at": 54
+    },
+    {
+     "kind": "unexpected",
+     "text": "Gorton",
+     "got": "GPE",
+     "at": 143
+    },
+    {
+     "kind": "unexpected",
+     "text": "Denton",
+     "got": "GPE",
+     "at": 154
+    },
+    {
+     "kind": "unexpected",
+     "text": "Green Party MP",
+     "got": "UNKNOWN",
+     "at": 482
+    },
+    {
+     "kind": "unexpected",
+     "text": "2024",
+     "got": "DATE",
+     "at": 887
+    },
+    {
+     "kind": "unexpected",
+     "text": "Greater Manchester Andy Burnham",
+     "got": "UNKNOWN",
+     "at": 1065
+    },
+    {
+     "kind": "missed",
+     "text": "Green Party of England and Wales",
+     "expected": "ORG",
+     "at": 27
+    },
+    {
+     "kind": "missed",
+     "text": "Gorton and Denton",
+     "expected": "GPE",
+     "at": 143
+    },
+    {
+     "kind": "missed",
+     "text": "Green Party",
+     "expected": "ORG",
+     "at": 482
+    },
+    {
+     "kind": "missed",
+     "text": "2024 general election",
+     "expected": "EVENT",
+     "at": 887
+    },
+    {
+     "kind": "missed",
+     "text": "Greater Manchester",
+     "expected": "GPE",
+     "at": 1065
+    },
+    {
+     "kind": "missed",
+     "text": "Andy Burnham",
+     "expected": "PERSON",
+     "at": 1084
+    }
+   ],
+   "span_f1": 0.8266666666666667,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.8266666666666667,
+   "status": {
+    "document_id": "heldout-09_news_manchester_byelection",
+    "run_id": "a76840ee-0ebf-4cab-844e-87aa401e3896",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1359,
+    "processed_count": 40,
+    "total_tokens": 40,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:24.792963Z",
+     "ended_at": "2026-12-10T00:34:25.569118Z",
+     "duration_seconds": 0.776155,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:09.478074Z",
+     "ended_at": "2026-12-10T00:35:43.720807Z",
+     "duration_seconds": 34.242733,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "10_lit_franklin",
+   "expected": 21,
+   "found_spans": 19,
+   "right_labels": 19,
+   "unexpected": 1,
+   "missed": 2,
+   "needs_review": 2,
+   "rejected": 0,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "New",
+     "got": "UNKNOWN",
+     "at": 671
+    },
+    {
+     "kind": "missed",
+     "text": "Josiah",
+     "expected": "PERSON",
+     "at": 0
+    },
+    {
+     "kind": "missed",
+     "text": "New England",
+     "expected": "LOC",
+     "at": 671
+    }
+   ],
+   "span_f1": 0.926829268292683,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.926829268292683,
+   "status": {
+    "document_id": "heldout-10_lit_franklin",
+    "run_id": "ac492e1a-a55c-459d-a406-815084f9fac0",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1267,
+    "processed_count": 24,
+    "total_tokens": 24,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:30.688636Z",
+     "ended_at": "2026-12-10T00:34:31.444570Z",
+     "duration_seconds": 0.755934,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:58.895487Z",
+     "ended_at": "2026-12-10T00:36:38.640991Z",
+     "duration_seconds": 39.745504,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "11_enc_lake_baikal",
+   "expected": 39,
+   "found_spans": 37,
+   "right_labels": 37,
+   "unexpected": 2,
+   "missed": 2,
+   "needs_review": 1,
+   "rejected": 0,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "North American Great Lakes",
+     "got": "LOC",
+     "at": 683
+    },
+    {
+     "kind": "unexpected",
+     "text": "World Heritage Site",
+     "got": "UNKNOWN",
+     "at": 1450
+    },
+    {
+     "kind": "missed",
+     "text": "North American",
+     "expected": "NORP",
+     "at": 683
+    },
+    {
+     "kind": "missed",
+     "text": "Great Lakes",
+     "expected": "LOC",
+     "at": 698
+    }
+   ],
+   "span_f1": 0.9487179487179487,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9487179487179487,
+   "status": {
+    "document_id": "heldout-11_enc_lake_baikal",
+    "run_id": "943c7e46-edb8-4bf6-a1a1-883fbc7216a9",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1495,
+    "processed_count": 40,
+    "total_tokens": 40,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:30.688710Z",
+     "ended_at": "2026-12-10T00:34:31.453895Z",
+     "duration_seconds": 0.765185,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:36:10.229529Z",
+     "ended_at": "2026-12-10T00:36:43.895687Z",
+     "duration_seconds": 33.666158,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "12_news_okinawa_boats",
+   "expected": 33,
+   "found_spans": 33,
+   "right_labels": 33,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "rejected": 1,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "heldout-12_news_okinawa_boats",
+    "run_id": "0aa38d81-29e2-454a-90b3-fb51c0bc3500",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 989,
+    "processed_count": 35,
+    "total_tokens": 35,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:30.688707Z",
+     "ended_at": "2026-12-10T00:34:31.434144Z",
+     "duration_seconds": 0.745437,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:48.765788Z",
+     "ended_at": "2026-12-10T00:36:11.164788Z",
+     "duration_seconds": 22.399,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "13_travel_kyoto",
+   "expected": 19,
+   "found_spans": 19,
+   "right_labels": 19,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 1,
+   "rejected": 4,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "heldout-13_travel_kyoto",
+    "run_id": "d6db0294-22e7-45fd-b128-46fecc8edffe",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1383,
+    "processed_count": 24,
+    "total_tokens": 24,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:36.615931Z",
+     "ended_at": "2026-12-10T00:34:37.333598Z",
+     "duration_seconds": 0.717667,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:36:45.203467Z",
+     "ended_at": "2026-12-10T00:37:09.770093Z",
+     "duration_seconds": 24.566626,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "14_sci_resnet",
+   "expected": 26,
+   "found_spans": 25,
+   "right_labels": 25,
+   "unexpected": 1,
+   "missed": 1,
+   "needs_review": 1,
+   "rejected": 0,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "layers---8x",
+     "got": "UNKNOWN",
+     "at": 696
+    },
+    {
+     "kind": "missed",
+     "text": "8x",
+     "expected": "CARDINAL",
+     "at": 705
+    }
+   ],
+   "span_f1": 0.9615384615384616,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9615384615384616,
+   "status": {
+    "document_id": "heldout-14_sci_resnet",
+    "run_id": "be04a809-a025-47ae-a8a1-0274c8f00edb",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1418,
+    "processed_count": 26,
+    "total_tokens": 26,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:36.615899Z",
+     "ended_at": "2026-12-10T00:34:37.333581Z",
+     "duration_seconds": 0.717682,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:36:17.221423Z",
+     "ended_at": "2026-12-10T00:36:44.771399Z",
+     "duration_seconds": 27.549976,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "15_gov_register_b",
+   "expected": 11,
+   "found_spans": 11,
+   "right_labels": 11,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 1,
+   "rejected": 12,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "heldout-15_gov_register_b",
+    "run_id": "f444c864-4749-4d00-b61a-174ff4f56c33",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1481,
+    "processed_count": 26,
+    "total_tokens": 26,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:36.615933Z",
+     "ended_at": "2026-12-10T00:34:37.333253Z",
+     "duration_seconds": 0.71732,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:36:11.474180Z",
+     "ended_at": "2026-12-10T00:36:56.048478Z",
+     "duration_seconds": 44.574298,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "16_enc_apollo_11",
+   "expected": 37,
+   "found_spans": 34,
+   "right_labels": 34,
+   "unexpected": 2,
+   "missed": 3,
+   "needs_review": 2,
+   "rejected": 2,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "Apollo",
+     "got": "UNKNOWN",
+     "at": 135
+    },
+    {
+     "kind": "unexpected",
+     "text": "Command Module",
+     "got": "UNKNOWN",
+     "at": 203
+    },
+    {
+     "kind": "missed",
+     "text": "Apollo program",
+     "expected": "EVENT",
+     "at": 135
+    },
+    {
+     "kind": "missed",
+     "text": "Eagle",
+     "expected": "PRODUCT",
+     "at": 1009
+    },
+    {
+     "kind": "missed",
+     "text": "Columbia",
+     "expected": "PRODUCT",
+     "at": 1149
+    }
+   ],
+   "span_f1": 0.9315068493150684,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9315068493150684,
+   "status": {
+    "document_id": "heldout-16_enc_apollo_11",
+    "run_id": "7eddf31c-bfdc-477a-b469-b66907eb4eb2",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1253,
+    "processed_count": 46,
+    "total_tokens": 46,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:43.096312Z",
+     "ended_at": "2026-12-10T00:34:44.009081Z",
+     "duration_seconds": 0.912769,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:36:50.416743Z",
+     "ended_at": "2026-12-10T00:37:31.109715Z",
+     "duration_seconds": 40.692972,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "17_news_moreton_bay",
+   "expected": 19,
+   "found_spans": 18,
+   "right_labels": 18,
+   "unexpected": 1,
+   "missed": 1,
+   "needs_review": 0,
+   "rejected": 0,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "This past Friday",
+     "got": "DATE",
+     "at": 23
+    },
+    {
+     "kind": "missed",
+     "text": "past Friday",
+     "expected": "DATE",
+     "at": 28
+    }
+   ],
+   "span_f1": 0.9473684210526315,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9473684210526315,
+   "status": {
+    "document_id": "heldout-17_news_moreton_bay",
+    "run_id": "648c8866-162f-45ac-8489-91cb6c5ba14a",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1459,
+    "processed_count": 28,
+    "total_tokens": 28,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:43.096301Z",
+     "ended_at": "2026-12-10T00:34:44.010773Z",
+     "duration_seconds": 0.914472,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:37:01.608708Z",
+     "ended_at": "2026-12-10T00:37:18.362707Z",
+     "duration_seconds": 16.753999,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "18_lit_moby_dick",
+   "expected": 4,
+   "found_spans": 4,
+   "right_labels": 4,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "rejected": 0,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "heldout-18_lit_moby_dick",
+    "run_id": "602f2322-493e-4b01-8948-9a537b446352",
+    "run_number": 2,
+    "status": "completed",
+    "size_bytes": 1490,
+    "processed_count": 5,
+    "total_tokens": 5,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:43.096870Z",
+     "ended_at": "2026-12-10T00:34:44.005133Z",
+     "duration_seconds": 0.908263,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:36:49.455454Z",
+     "ended_at": "2026-12-10T00:37:00.036025Z",
+     "duration_seconds": 10.580571,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "19_tech_pep8",
+   "expected": 11,
+   "found_spans": 9,
+   "right_labels": 7,
+   "unexpected": 1,
+   "missed": 2,
+   "needs_review": 5,
+   "rejected": 6,
+   "errors": [
+    {
+     "kind": "wrong_label",
+     "text": "Docstring Conventions",
+     "expected": "WORK_OF_ART",
+     "got": "UNKNOWN",
+     "at": 284
+    },
+    {
+     "kind": "wrong_label",
+     "text": "Python Style Guide",
+     "expected": "WORK_OF_ART",
+     "got": "UNKNOWN",
+     "at": 342
+    },
+    {
+     "kind": "unexpected",
+     "text": "PEP",
+     "got": "UNKNOWN",
+     "at": 163
+    },
+    {
+     "kind": "missed",
+     "text": "C",
+     "expected": "LANGUAGE",
+     "at": 209
+    },
+    {
+     "kind": "missed",
+     "text": "C",
+     "expected": "LANGUAGE",
+     "at": 223
+    }
+   ],
+   "span_f1": 0.8571428571428571,
+   "label_accuracy": 0.7777777777777778,
+   "strict_f1": 0.6666666666666666,
+   "status": {
+    "document_id": "heldout-19_tech_pep8",
+    "run_id": "ef76ba3b-1d00-4311-a0ee-ef8da660f805",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1494,
+    "processed_count": 19,
+    "total_tokens": 19,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:48.877924Z",
+     "ended_at": "2026-12-10T00:34:49.790401Z",
+     "duration_seconds": 0.912477,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:37:14.838992Z",
+     "ended_at": "2026-12-10T00:38:00.022878Z",
+     "duration_seconds": 45.183886,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "20_enc_world_cup_final",
+   "expected": 66,
+   "found_spans": 63,
+   "right_labels": 62,
+   "unexpected": 3,
+   "missed": 3,
+   "needs_review": 4,
+   "rejected": 0,
+   "errors": [
+    {
+     "kind": "wrong_label",
+     "text": "Qatari National Day",
+     "expected": "EVENT",
+     "got": "UNKNOWN",
+     "at": 186
+    },
+    {
+     "kind": "unexpected",
+     "text": "2022",
+     "got": "DATE",
+     "at": 23
+    },
+    {
+     "kind": "unexpected",
+     "text": "FIFA World Cup",
+     "got": "EVENT",
+     "at": 28
+    },
+    {
+     "kind": "unexpected",
+     "text": "England 2",
+     "got": "UNKNOWN",
+     "at": 1202
+    },
+    {
+     "kind": "missed",
+     "text": "2022 FIFA World Cup",
+     "expected": "EVENT",
+     "at": 23
+    },
+    {
+     "kind": "missed",
+     "text": "England",
+     "expected": "GPE",
+     "at": 1202
+    },
+    {
+     "kind": "missed",
+     "text": "2",
+     "expected": "CARDINAL",
+     "at": 1210
+    }
+   ],
+   "span_f1": 0.9545454545454546,
+   "label_accuracy": 0.9841269841269841,
+   "strict_f1": 0.9393939393939394,
+   "status": {
+    "document_id": "heldout-20_enc_world_cup_final",
+    "run_id": "5d0afcfe-f675-46f6-ba4f-6e7336910e91",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1476,
+    "processed_count": 70,
+    "total_tokens": 70,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:48.877918Z",
+     "ended_at": "2026-12-10T00:34:49.810806Z",
+     "duration_seconds": 0.932888,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:37:23.509129Z",
+     "ended_at": "2026-12-10T00:38:18.338743Z",
+     "duration_seconds": 54.829614,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "21_news_bob_weir",
+   "expected": 32,
+   "found_spans": 31,
+   "right_labels": 31,
+   "unexpected": 2,
+   "missed": 1,
+   "needs_review": 0,
+   "rejected": 1,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "Mother McCree",
+     "got": "ORG",
+     "at": 1218
+    },
+    {
+     "kind": "unexpected",
+     "text": "Uptown Jug Champions",
+     "got": "ORG",
+     "at": 1234
+    },
+    {
+     "kind": "missed",
+     "text": "Mother McCree's Uptown Jug Champions",
+     "expected": "ORG",
+     "at": 1218
+    }
+   ],
+   "span_f1": 0.9538461538461539,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9538461538461539,
+   "status": {
+    "document_id": "heldout-21_news_bob_weir",
+    "run_id": "afd06f9d-29ea-40c7-9ebf-742da1557e91",
+    "run_number": 2,
+    "status": "completed",
+    "size_bytes": 1358,
+    "processed_count": 34,
+    "total_tokens": 34,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:48.877914Z",
+     "ended_at": "2026-12-10T00:34:49.785951Z",
+     "duration_seconds": 0.908037,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:37:06.232785Z",
+     "ended_at": "2026-12-10T00:37:28.810127Z",
+     "duration_seconds": 22.577342,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "22_travel_nairobi",
+   "expected": 32,
+   "found_spans": 31,
+   "right_labels": 31,
+   "unexpected": 1,
+   "missed": 1,
+   "needs_review": 0,
+   "rejected": 1,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "1900s",
+     "got": "DATE",
+     "at": 958
+    },
+    {
+     "kind": "missed",
+     "text": "early 1900s",
+     "expected": "DATE",
+     "at": 952
+    }
+   ],
+   "span_f1": 0.96875,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.96875,
+   "status": {
+    "document_id": "heldout-22_travel_nairobi",
+    "run_id": "56efa954-915a-438c-8beb-cdc3764f14f1",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1448,
+    "processed_count": 35,
+    "total_tokens": 35,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:54.952851Z",
+     "ended_at": "2026-12-10T00:34:55.688483Z",
+     "duration_seconds": 0.735632,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:37:52.867784Z",
+     "ended_at": "2026-12-10T00:38:24.273168Z",
+     "duration_seconds": 31.405384,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "23_lit_federalist",
+   "expected": 2,
+   "found_spans": 2,
+   "right_labels": 2,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 1,
+   "rejected": 0,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "heldout-23_lit_federalist",
+    "run_id": "db173012-3967-45c2-bb89-d86b4202f8f9",
+    "run_number": 2,
+    "status": "completed",
+    "size_bytes": 1429,
+    "processed_count": 3,
+    "total_tokens": 3,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:54.952815Z",
+     "ended_at": "2026-12-10T00:34:55.683011Z",
+     "duration_seconds": 0.730196,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:37:33.771315Z",
+     "ended_at": "2026-12-10T00:37:49.507557Z",
+     "duration_seconds": 15.736242,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "24_enc_great_recession",
+   "expected": 22,
+   "found_spans": 20,
+   "right_labels": 20,
+   "unexpected": 2,
+   "missed": 2,
+   "needs_review": 0,
+   "rejected": 0,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "2007",
+     "got": "DATE",
+     "at": 163
+    },
+    {
+     "kind": "unexpected",
+     "text": "2008",
+     "got": "DATE",
+     "at": 218
+    },
+    {
+     "kind": "missed",
+     "text": "late 2007",
+     "expected": "DATE",
+     "at": 158
+    },
+    {
+     "kind": "missed",
+     "text": "2008 financial crisis",
+     "expected": "EVENT",
+     "at": 218
+    }
+   ],
+   "span_f1": 0.9090909090909091,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9090909090909091,
+   "status": {
+    "document_id": "heldout-24_enc_great_recession",
+    "run_id": "d5d813dc-9af9-4f23-a35b-331bd9f25c5a",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1484,
+    "processed_count": 22,
+    "total_tokens": 22,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:34:54.952820Z",
+     "ended_at": "2026-12-10T00:34:55.683770Z",
+     "duration_seconds": 0.73095,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:37:36.001265Z",
+     "ended_at": "2026-12-10T00:37:48.781753Z",
+     "duration_seconds": 12.780488,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "25_sci_gpt3",
+   "expected": 36,
+   "found_spans": 36,
+   "right_labels": 36,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "rejected": 2,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "heldout-25_sci_gpt3",
+    "run_id": "9920b300-52e1-4981-a261-add3cc8e307d",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1439,
+    "processed_count": 39,
+    "total_tokens": 39,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:00.949606Z",
+     "ended_at": "2026-12-10T00:35:01.842794Z",
+     "duration_seconds": 0.893188,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:38:10.137095Z",
+     "ended_at": "2026-12-10T00:38:28.177396Z",
+     "duration_seconds": 18.040301,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "26_gov_register_c",
+   "expected": 12,
+   "found_spans": 12,
+   "right_labels": 12,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "rejected": 2,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "heldout-26_gov_register_c",
+    "run_id": "9cf7adc0-5023-41e1-b4c9-4a70838065f6",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 735,
+    "processed_count": 14,
+    "total_tokens": 14,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:00.948891Z",
+     "ended_at": "2026-12-10T00:35:01.808732Z",
+     "duration_seconds": 0.859841,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:37:53.815174Z",
+     "ended_at": "2026-12-10T00:38:05.644209Z",
+     "duration_seconds": 11.829035,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "27_news_monta_ev",
+   "expected": 27,
+   "found_spans": 25,
+   "right_labels": 25,
+   "unexpected": 2,
+   "missed": 2,
+   "needs_review": 1,
+   "rejected": 9,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "Mennekes EV",
+     "got": "UNKNOWN",
+     "at": 631
+    },
+    {
+     "kind": "unexpected",
+     "text": "Driven",
+     "got": "ORG",
+     "at": 798
+    },
+    {
+     "kind": "missed",
+     "text": "Mennekes",
+     "expected": "ORG",
+     "at": 631
+    },
+    {
+     "kind": "missed",
+     "text": "The Driven",
+     "expected": "ORG",
+     "at": 794
+    }
+   ],
+   "span_f1": 0.9259259259259259,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.9259259259259259,
+   "status": {
+    "document_id": "heldout-27_news_monta_ev",
+    "run_id": "057c70f3-0bc4-4e81-989a-05babcd7f576",
+    "run_number": 3,
+    "status": "completed",
+    "size_bytes": 1431,
+    "processed_count": 36,
+    "total_tokens": 36,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:00.948897Z",
+     "ended_at": "2026-12-10T00:35:01.839773Z",
+     "duration_seconds": 0.890876,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:38:05.034540Z",
+     "ended_at": "2026-12-10T00:38:47.138234Z",
+     "duration_seconds": 42.103694,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "28_enc_mandela",
+   "expected": 38,
+   "found_spans": 38,
+   "right_labels": 38,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 1,
+   "rejected": 0,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "heldout-28_enc_mandela",
+    "run_id": "6687a5ce-15bc-4956-a45c-1c5b91eb1849",
+    "run_number": 2,
+    "status": "completed",
+    "size_bytes": 1405,
+    "processed_count": 39,
+    "total_tokens": 39,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:07.319533Z",
+     "ended_at": "2026-12-10T00:35:08.107947Z",
+     "duration_seconds": 0.788414,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:38:28.708930Z",
+     "ended_at": "2026-12-10T00:38:58.598544Z",
+     "duration_seconds": 29.889614,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "29_tech_rfc9110",
+   "expected": 4,
+   "found_spans": 4,
+   "right_labels": 4,
+   "unexpected": 0,
+   "missed": 0,
+   "needs_review": 0,
+   "rejected": 1,
+   "errors": [],
+   "span_f1": 1.0,
+   "label_accuracy": 1.0,
+   "strict_f1": 1.0,
+   "status": {
+    "document_id": "heldout-29_tech_rfc9110",
+    "run_id": "297a645b-2f8a-4abd-a701-b288411b3d07",
+    "run_number": 2,
+    "status": "completed",
+    "size_bytes": 1425,
+    "processed_count": 5,
+    "total_tokens": 5,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:07.318224Z",
+     "ended_at": "2026-12-10T00:35:08.090222Z",
+     "duration_seconds": 0.771998,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:38:23.526323Z",
+     "ended_at": "2026-12-10T00:38:29.209301Z",
+     "duration_seconds": 5.682978,
+     "last_error": null
+    }
+   }
+  },
+  {
+   "document": "30_lit_pride_prejudice",
+   "expected": 17,
+   "found_spans": 16,
+   "right_labels": 16,
+   "unexpected": 3,
+   "missed": 1,
+   "needs_review": 0,
+   "rejected": 1,
+   "errors": [
+    {
+     "kind": "unexpected",
+     "text": "evening",
+     "got": "TIME",
+     "at": 187
+    },
+    {
+     "kind": "unexpected",
+     "text": "Mrs",
+     "got": "PERSON",
+     "at": 640
+    },
+    {
+     "kind": "unexpected",
+     "text": "Mrs",
+     "got": "PERSON",
+     "at": 701
+    },
+    {
+     "kind": "missed",
+     "text": "To-morrow fortnight",
+     "expected": "DATE",
+     "at": 1356
+    }
+   ],
+   "span_f1": 0.8888888888888888,
+   "label_accuracy": 1.0,
+   "strict_f1": 0.8888888888888888,
+   "status": {
+    "document_id": "heldout-30_lit_pride_prejudice",
+    "run_id": "e1299651-ced5-4b98-81fd-9816f08ed191",
+    "run_number": 2,
+    "status": "completed",
+    "size_bytes": 1489,
+    "processed_count": 21,
+    "total_tokens": 21,
+    "failed_count": 0,
+    "extraction": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:35:07.328822Z",
+     "ended_at": "2026-12-10T00:35:08.123836Z",
+     "duration_seconds": 0.795014,
+     "last_error": null
+    },
+    "classification": {
+     "status": "succeeded",
+     "attempts": 1,
+     "started_at": "2026-12-10T00:38:32.678153Z",
+     "ended_at": "2026-12-10T00:38:57.875583Z",
+     "duration_seconds": 25.19743,
+     "last_error": null
+    }
+   }
+  }
+ ]
+}
