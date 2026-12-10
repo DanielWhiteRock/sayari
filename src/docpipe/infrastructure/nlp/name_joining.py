@@ -104,10 +104,16 @@ def _joined(text: str, first: Banded, second: Banded) -> Banded | None:
     return None
 
 
+def is_label_word(word: str) -> bool:
+    """ "Unit" or "Units" before a number labels it; it is not part of a name."""
+    lowered = word.lower()
+    return lowered in LABEL_WORDS or lowered.removesuffix("s") in LABEL_WORDS
+
+
 def _is_numbered_name(text: str, name: RawSpan, number: RawSpan) -> bool:
     if name.label not in NUMBERED or number.label != "CARDINAL":
         return False
-    last_word = text[name.start : name.end].split()[-1].lower()
-    return bool(SHORT_NUMBER.fullmatch(text[number.start : number.end])) and (
-        last_word not in LABEL_WORDS
+    last_word = text[name.start : name.end].split()[-1]
+    return bool(SHORT_NUMBER.fullmatch(text[number.start : number.end])) and not is_label_word(
+        last_word
     )

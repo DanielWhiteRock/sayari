@@ -3,7 +3,7 @@
 import re
 
 from docpipe.infrastructure.nlp.band_merge import RawSpan
-from docpipe.infrastructure.nlp.name_joining import LABEL_WORDS
+from docpipe.infrastructure.nlp.name_joining import is_label_word
 
 NUMERIC = frozenset({"CARDINAL", "MONEY", "PERCENT", "QUANTITY", "DATE", "TIME"})
 ARTICLE = re.compile(r"^(?:the|a|an)\s+", re.IGNORECASE)
@@ -135,7 +135,7 @@ def without_label_word(text: str, span: RawSpan) -> RawSpan:
     found = LABELLED_NUMBER.match(text[span.start : span.end])
     if not found or span.label not in NAMED - {"LAW"}:
         return span
-    if found.group(1).lower() not in LABEL_WORDS:
+    if not is_label_word(found.group(1)):
         return span
     return RawSpan(start=span.start + found.start(2), end=span.end, label="CARDINAL")
 

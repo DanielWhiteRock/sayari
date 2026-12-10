@@ -90,3 +90,10 @@ def test_an_institution_after_a_role_of_stays_whole() -> None:
 def test_a_one_letter_language_before_code_is_a_candidate() -> None:
     found = texts("The R code and the C implementation share one parser. A grade C student.")
     assert found.count("R") == 1 and found.count("C") == 1, found
+
+
+def test_a_plural_label_word_is_not_joined_to_its_number() -> None:
+    text = "Amendments cover Hollow Creek Nuclear Plant, Units 1 and 2. See Sections 4 and 5."
+    found = [item.text for item in live_extractor().extract(part(text))]
+    assert "Units 1" not in found and "Sections 4" not in found, found
+    assert {"1", "2", "4", "5"} <= set(found), found
