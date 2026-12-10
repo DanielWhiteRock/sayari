@@ -12,6 +12,7 @@ the pipeline is doing.
 | `GET /ops/metrics`: the metrics below as JSON, computed from the database | Built (call) |
 | `GET /health`: liveness and database reachability | Built |
 | `GET /tokens/{id}/trace`: full LLM input and output for one token | Built |
+| Document judge score per document and flow total, tagged with the commit (`eval_reports/<time>-<commit>-e2e-*.json`) | Built (evaluation runs; see 10) |
 | Dashboards, alert routing, on-call paging | Paper |
 
 "Built" means planned for the POC build. All threshold values below are starting
@@ -51,6 +52,8 @@ flowchart LR
 | Recovery | Jobs with `attempts > 1`; expired leases per hour; failed jobs | `jobs` | Workers are crashing |
 | Database | Connections in use, slow queries, table growth of `llm_traces` | Postgres statistics | Database is the limit; traces need retention |
 | Configuration | Active versions; time since last activation; last evaluation result | Config tables, `eval_reports/` | A change correlates with a metric shift |
+| Correctness | Document judge score per document, documents correct (0.9 or more), flow total score | End-to-end reports, one per commit | A commit made extraction or labels worse |
+| Judge | Judge latency, input and output tokens per document; failed judge calls; gap to the annotations | End-to-end reports | The judge is slow, costly or no longer agrees with people |
 
 ## Alerts
 
@@ -69,6 +72,8 @@ flowchart LR
 | Cost per document | Above twice the weekly baseline | Escalation surge or bigger documents | Check tier mix and `size_bytes` |
 | Failed tokens | Any run completing with `failed_count > 0` | Retries exhausted | Retry the run |
 | Database | Connection pool above 80%, or `/health` failing | Too many workers or slow queries | Reduce concurrency; check slow queries |
+| Correctness drop | Flow total below 0.9, or any document correct at the previous commit now below 0.9 | A rule, prompt or code change | Read the judge's findings for that document; follow the loop in 10 |
+| Judge drift | Mean gap between judge score and annotation above 0.05 | The judge prompt or model changed, or the annotations are wrong | Read the disagreeing findings against the document |
 | Trace growth | `llm_traces` size above its budget | No retention | Apply retention |
 
 ## Reading a bottleneck

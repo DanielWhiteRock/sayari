@@ -153,3 +153,6 @@ approved before any code was written (see `docs/superpowers/specs/`).
 
 (Answer to the follow-up question "where should the judge run": evaluation only, not as a
 pipeline stage.)
+
+**19.**
+> make sure we update the design docs with the llm as a judge verification loop, and monitoring per commit tag , artifact expected

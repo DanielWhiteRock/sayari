@@ -15,6 +15,7 @@ makes every event durable and replayable by definition.
 | Extraction worker | Split, extract, band, write tokens, enqueue classification | Extraction concurrency limit |
 | Classification worker | Route tokens through tiers, call the LLM, write results | Classification concurrency limit |
 | Evaluation command | Score a draft against the golden set, write a report, activate if passed | Runs on demand |
+| End-to-end evaluation with the document judge | Process documents through the API, judge each one, report score, correctness and flow total per commit (see 10) | Runs on demand |
 | Postgres | State, queue, configuration, traces | Vertical, then read replicas for queries |
 
 Each worker is the same command locally and in production:

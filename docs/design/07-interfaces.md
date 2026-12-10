@@ -181,6 +181,9 @@ class Scorer(Protocol):
 class Judge(Protocol):
     def judge(self, token: TokenToClassify, result: TokenClassification) -> JudgeVerdict: ...
 
+class DocumentJudge(Protocol):  # implemented by LlmDocumentJudge; used by scripts/e2e_eval.py
+    def judge(self, text: str, tokens: Sequence[FinalToken]) -> DocumentJudgement: ...
+
 class TraceStore(Protocol):
     def save(self, call: LlmCallRecord, request: dict[str, object],
              response: dict[str, object]) -> UUID: ...
@@ -207,6 +210,7 @@ depend on the provider: `LlmTimeout`, `LlmRateLimited(retry_after)`,
 | `Splitter` | `BoundarySplitter` (page, then paragraph, never mid-sentence) |
 | `Scorer` | Extraction F1, classification accuracy and per-category precision and recall, high-band precision, operations (cost, latency, escalation) |
 | `Judge` | `LlmJudge` (prompt of kind `judge`, large model) |
+| Document judge | `LlmDocumentJudge` (prompt `seeds/document_judge_v1.md`, large model, one call per document; score computed from its findings, see 10) |
 
 The provider is chosen by `LLM_PROVIDER` (`anthropic`, `claude_cli`, `stub`).
 Stub and real implementations pass the same contract tests.
@@ -313,6 +317,7 @@ invalid input, 503 if the database is unreachable.
 | `orchestrator` | Poll and spawn workers until stopped | — |
 | `seed` | Load JSON seeds (idempotent) | 0 or non-zero on invalid seed |
 | `evaluate --kind <prompt\|ruleset\|ladder> --version <n> [--activate]` | Score a draft, write a report, optionally activate | 0 passed; non-zero failed |
+| `scripts/e2e_eval.py [--documents --annotations --prefix --judge-model --no-judge]` | Send documents through `POST /process`, score against annotations, run the document judge, write a report tagged with the commit | 0 if every document completed |
 
 A worker told to run a job it cannot claim (already owned, cancelled or finished)
 exits 0 without doing anything, so duplicate spawns are harmless.

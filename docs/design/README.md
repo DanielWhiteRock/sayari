@@ -14,6 +14,7 @@ root `README.md` describes how to run it and what was measured.
 | [07 Interfaces](07-interfaces.md) | Domain types, ports, HTTP API, commands | — |
 | [08 Dependencies](08-dependencies.md) | Runtime, development, settings, module layering | Layers, startup order |
 | [09 Technology and trade-offs](09-technology-and-tradeoffs.md) | Technology selection table; alternatives, reasons and costs of each decision | — |
+| [10 Evaluation and verification](10-evaluation-and-verification.md) | Gate, token judge, document judge and its score, the verification loop, quality per commit | Verification loop |
 
 The agreed design these expand on:
 `../superpowers/specs/2026-12-09-document-pipeline-design.md`.
@@ -22,7 +23,7 @@ The agreed design these expand on:
 
 | Topic | Where |
 |---|---|
-| Evaluation process (golden set, scorers, judge, gate) | The spec, and "Changing rules and prompts safely" in the root README |
+| Evaluation gate (golden set, scorers, token judge) | The spec, "Changing rules and prompts safely" in the root README, and 10 |
 | Test strategy and guard checks | "Tests" in the root README, `Makefile` |
 | Held-out documents and overfitting check | "Quality evidence" in the root README, `data/heldout/` |
 | Running and demo | Root README, `scripts/demo/` |
