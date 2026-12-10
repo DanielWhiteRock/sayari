@@ -1,4 +1,4 @@
-.PHONY: check lint types layers limits test up down demo
+.PHONY: check lint types layers limits test up down demo logs logs-check
 
 check: lint types layers limits test
 
@@ -26,3 +26,9 @@ down:
 
 demo:
 	scripts/demo/run_all.sh
+
+logs:
+	uv run python scripts/analyse_logs.py --log-dir logs --out logs/analysis
+
+logs-check:
+	uv run python scripts/analyse_logs.py --log-dir logs --check
