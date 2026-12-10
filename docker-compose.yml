@@ -24,6 +24,8 @@ x-app: &app
     JOB_MAX_ATTEMPTS: ${JOB_MAX_ATTEMPTS:-5}
     LLM_RETRY_BUDGET: ${LLM_RETRY_BUDGET:-3}
     STUB_DELAY_MS: ${STUB_DELAY_MS:-0}
+    LOG_DIR: /app/logs
+    REQUESTS_DIR: /app/requests
 
 services:
   postgres:
@@ -56,6 +58,10 @@ services:
     <<: *app
     volumes:
       - eval_reports:/app/eval_reports
+      # Each request body is kept here before it is queued, and replayed on start if the
+      # database never got it. Losing this volume loses only unfinished requests.
+      - requests:/app/requests
+      - logs:/app/logs
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
@@ -71,6 +77,8 @@ services:
   orchestrator:
     <<: *app
     command: ["python", "-m", "docpipe.entrypoints.orchestrator"]
+    volumes:
+      - logs:/app/logs
     depends_on:
       migrate-seed:
         condition: service_completed_successfully
@@ -78,3 +86,6 @@ services:
 volumes:
   pgdata:
   eval_reports:
+  requests:
+  # api.log, orchestrator.log, worker.log. `make logs-pull` copies them to ./logs.
+  logs:

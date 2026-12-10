@@ -1,4 +1,4 @@
-.PHONY: check lint types layers limits test up down demo logs logs-check
+.PHONY: check lint types layers limits test up down demo logs logs-check logs-pull
 
 check: lint types layers limits test
 
@@ -32,3 +32,6 @@ logs:
 
 logs-check:
 	uv run python scripts/analyse_logs.py --log-dir logs --check
+
+logs-pull:
+	mkdir -p logs && docker compose cp api:/app/logs/. logs/

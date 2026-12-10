@@ -45,9 +45,23 @@ curl 'http://localhost:8080/documents/doc-123/tokens?classification=PERSON'
 | `GET /ops/metrics` | Queue depth and age per stage, retries and failures, tokens by status, tier and confidence band, LLM latency percentiles and token use per model. |
 | `GET /health` | Liveness. |
 | `/admin/*` | Configuration drafts, evaluation and activation. Needs the `X-Admin-Token` header. |
+| `DELETE /admin/request-files` | Delete the saved request files of finished runs (`status=completed`, `failed` or `superseded`). |
 | `GET /ui/` | The browser view. |
 
 `GET /openapi.json` has the full schema.
+
+### Request files and logs
+
+Every accepted request is first saved as `REQUESTS_DIR/<request_id>.json`, then queued;
+if the API stops in between, it replays the file on its next start (a file it cannot
+read moves to `rejected/`). Each process writes JSON lines to `LOG_DIR/<process>.log`
+(`api`, `orchestrator`, `worker`) as well as stdout. In Compose both are volumes:
+
+```sh
+make logs-pull     # copy the stack's logs to ./logs
+make logs          # summary, plus CSVs in logs/analysis
+make logs-check    # exit 1 if any line is critical
+```
 
 ### Which LLM
 

@@ -9,6 +9,8 @@ the pipeline is doing.
 | Piece | Status |
 |---|---|
 | Structured JSON logs with `document_id`, `run_id`, `job_id`, `stage` on every line | Built |
+| One log file per process (`api.log`, `orchestrator.log`, `worker.log` in `LOG_DIR`), same JSON as stdout | Built |
+| `scripts/analyse_logs.py` / `make logs-check`: counts, criticals, stage timings; exits 1 on a critical line | Built |
 | `GET /ops/metrics`: the metrics below as JSON, computed from the database | Built (call) |
 | `GET /health`: liveness and database reachability | Built |
 | `GET /tokens/{id}/trace`: full LLM input and output for one token | Built |
@@ -75,6 +77,20 @@ flowchart LR
 | Correctness drop | Flow total below `JUDGE_CORRECT_FROM`, or any document correct at the previous commit now below it | A rule, prompt or code change | Read the judge's findings for that document; follow the loop in 10 |
 | Judge drift | Mean gap between judge score and annotation above 0.05 | The judge prompt or model changed, or the annotations are wrong | Read the disagreeing findings against the document |
 | Trace growth | `llm_traces` size above its budget | No retention | Apply retention |
+
+## Log events and the critical level
+
+Every stage logs ids, counts, durations and outcomes, never document or token text:
+`request accepted`, `request replayed`, `extraction started` / `finished` (tokens, ms),
+`classification started`, `classification batch` (tier, model, tokens, calls, ms,
+classified / escalated / review / failed), `classification finished`, `llm retry`
+(warning: outcome, try, wait), `job finished`, `worker spawned`.
+
+`critical` is kept for what a person must act on, so that "any critical line" can be
+the alert: `job failed` (attempts used up, LLM authentication), `llm retries used up`,
+`database unavailable` (API and orchestrator), `request file not written`,
+`request replay rejected`, `request replay failed`, `settings invalid`. Files are
+not rotated in the process (`WatchedFileHandler`); rotate with logrotate.
 
 ## Reading a bottleneck
 

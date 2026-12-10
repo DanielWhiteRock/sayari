@@ -308,6 +308,14 @@ invalid input, 503 if the database is unreachable.
 `/admin/*` requires the admin token header. Errors use one shape:
 `{"error": {"code": "...", "message": "..."}}`.
 
+**`DELETE /admin/request-files?status=completed|failed|superseded`** (admin token)
+
+Deletes the request files of runs with that status and marks their `requests` rows
+`file_deleted_at`; any other status is a 422. Returns `{"status": "completed", "deleted": 3}`.
+
+A `POST /process` whose body cannot be saved returns 503 `request_not_saved`; a body
+that is not `application/json` returns 415 `unsupported_media_type`; blank text is a 422.
+
 ## Worker and command-line contracts
 
 | Command | Meaning | Exit code |

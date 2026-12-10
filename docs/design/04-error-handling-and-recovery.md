@@ -114,6 +114,25 @@ later. If the outage outlasts the lease, the worker exits and the orchestrator
 re-spawns the job when the database is back. No state lives outside Postgres, so
 nothing can be inconsistent when it returns.
 
+## A request stopped before it was queued
+
+`POST /process` writes the validated body to `<REQUESTS_DIR>/<request_id>.json`
+(temp file, fsync, rename; folder 0700, file 0600) before its transaction. The same
+transaction that queues the run inserts a `requests` row (file name, `source` api or
+replay, run). So a file with no row is a request the process stopped between the two.
+
+| Case | What happens |
+|---|---|
+| The file cannot be written (disk full, permissions) | 503 `request_not_saved`, nothing stored, critical `request file not written` |
+| The API stops after the file, before the commit | On the next start the lifespan replays it: same validation, `source = replay` |
+| The file was already recorded | Left alone; replaying twice gives one request and one run (the request id is the key, submission is idempotent) |
+| The file is not a valid request (truncated, bad id, blank text, bad name) | Moved to `rejected/`, critical `request replay rejected` |
+| The database is down at start | Critical `request replay failed`; the API still starts and the files wait for the next start |
+
+Files of finished runs are deleted by `DELETE /admin/request-files?status=completed`
+(also `failed`, `superseded`); a run in progress always keeps its file. The file is a
+copy for replay and audit: Postgres stays the queue and the source of truth.
+
 ## What recovery does not cover
 
 - A token whose every retry fails stays `failed` until someone retries the run.

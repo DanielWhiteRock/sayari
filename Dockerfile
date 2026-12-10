@@ -23,7 +23,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY src ./src
 COPY seeds ./seeds
 COPY scripts ./scripts
-RUN uv sync --frozen --no-dev && mkdir -p eval_reports && chown -R app:app /app
+RUN uv sync --frozen --no-dev && mkdir -p eval_reports logs requests && chmod 700 requests && chown -R app:app /app
 
 USER app
 EXPOSE 8080
