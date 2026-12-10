@@ -6,7 +6,7 @@ from enum import StrEnum
 from docpipe.domain.base import Frozen
 from docpipe.domain.enums import JobStatus, RunStatus, Stage
 from docpipe.domain.ports import Clock
-from docpipe.domain.records import NewRun, RunRecord
+from docpipe.domain.records import NewRequest, NewRun, RequestOrigin, RunRecord
 from docpipe.domain.repositories import Transaction, UnitOfWork
 
 
@@ -44,13 +44,34 @@ class SubmitDocument:
         self._uow = uow
         self._clock = clock
 
-    def execute(self, document_id: str, text: str, force: bool = False) -> SubmitResult:
-        """One transaction, serialised per document by a row lock."""
+    def execute(
+        self,
+        document_id: str,
+        text: str,
+        force: bool = False,
+        origin: RequestOrigin | None = None,
+    ) -> SubmitResult:
+        """One transaction, serialised per document by a row lock.
+
+        With an origin, the request is recorded against the run it got, in the same
+        transaction: a request has a row exactly when its submission committed.
+        """
         digest = text_sha256(text)
         with self._uow.begin() as tx:
             current, failed_job = self._lock_current_run(tx, document_id)
             action = decide_submission(current, failed_job, digest, force)
             run = self._apply(tx, action, current, document_id, text, digest)
+            if origin is not None:
+                tx.requests.add(
+                    NewRequest(
+                        id=origin.request_id,
+                        document_id=document_id,
+                        run_id=run.id,
+                        file_name=origin.file_name,
+                        source=origin.source,
+                        received_at=self._clock.now(),
+                    )
+                )
             return SubmitResult(run=run, action=action)
 
     def _lock_current_run(self, tx: Transaction, document_id: str) -> tuple[RunRecord | None, bool]:

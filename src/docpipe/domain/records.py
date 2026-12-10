@@ -53,6 +53,14 @@ class RunRecord(Frozen):
     completed_at: datetime | None
 
 
+class RequestOrigin(Frozen):
+    """Where a submission came from: its request id, the file keeping it and the source."""
+
+    request_id: UUID
+    file_name: str = Field(min_length=1)
+    source: RequestSource
+
+
 class NewRequest(Frozen):
     """A request as received: the file that keeps its body and the run it was given."""
 

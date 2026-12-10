@@ -1,6 +1,7 @@
 """API fixtures: an app on the test database and helpers to process a document in-process."""
 
 from collections.abc import Callable, Iterator
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -33,8 +34,8 @@ def make_settings(database_url: str, **overrides: object) -> Settings:
 
 
 @pytest.fixture
-def settings(database_url: str) -> Settings:
-    return make_settings(database_url)
+def settings(database_url: str, tmp_path: Path) -> Settings:
+    return make_settings(database_url, requests_dir=tmp_path / "requests")
 
 
 @pytest.fixture

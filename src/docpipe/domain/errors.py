@@ -19,6 +19,10 @@ class TokenNotFound(DomainError):
     pass
 
 
+class RequestNotSaved(DomainError):
+    """The copy of a request could not be written, so the request was not accepted."""
+
+
 class InvalidConfig(DomainError):
     """A configuration draft or golden case that must not be stored."""
 

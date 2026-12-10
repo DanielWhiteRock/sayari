@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import DataError, InterfaceError, OperationalError
 from starlette.exceptions import HTTPException
 
-from docpipe.domain.errors import DocumentNotFound, InvalidConfig, TokenNotFound
+from docpipe.domain.errors import DocumentNotFound, InvalidConfig, RequestNotSaved, TokenNotFound
 from docpipe.infrastructure.logging import error_fields, get_logger
 
 RETRY_AFTER_SECONDS = "5"
@@ -54,6 +54,15 @@ async def on_http(_: Request, error: Exception) -> JSONResponse:
     return error_response(error.status_code, code, str(error.detail))
 
 
+async def on_request_not_saved(_: Request, error: Exception) -> JSONResponse:
+    return error_response(
+        503,
+        "request_not_saved",
+        "the request could not be saved; nothing was accepted, try again",
+        headers={"Retry-After": RETRY_AFTER_SECONDS},
+    )
+
+
 async def on_database_down(_: Request, error: Exception) -> JSONResponse:
     get_logger().error("database unavailable", **error_fields(error))
     return error_response(
@@ -82,6 +91,7 @@ def install_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(DocumentNotFound, on_not_found)
     app.add_exception_handler(TokenNotFound, on_not_found)
     app.add_exception_handler(InvalidConfig, on_invalid_config)
+    app.add_exception_handler(RequestNotSaved, on_request_not_saved)
     app.add_exception_handler(HTTPException, on_http)
     app.add_exception_handler(OperationalError, on_database_down)
     app.add_exception_handler(InterfaceError, on_database_down)
