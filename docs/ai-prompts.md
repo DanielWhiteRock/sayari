@@ -156,3 +156,6 @@ pipeline stage.)
 
 **19.**
 > make sure we update the design docs with the llm as a judge verification loop, and monitoring per commit tag , artifact expected
+
+**20.**
+> make the score threshold configurable in env

@@ -49,3 +49,13 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             return frozenset(item.strip() for item in value.split(",") if item.strip())
         return value
+
+
+class JudgeSettings(BaseSettings):
+    """The document judge of the end-to-end evaluation. Needs no database."""
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", frozen=True)
+
+    judge_model: str = "claude-opus-5-5"
+    # A document is correct when its judge score is at least this.
+    judge_correct_from: float = Field(default=0.9, gt=0, le=1)

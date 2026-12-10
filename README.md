@@ -116,7 +116,8 @@ the mistakes it finds:
 
 The score is the strict F1 computed from those mistakes, so every lost point points at a
 finding. A wrong label counts once as extra and once as missed. A document is **correct**
-when its score is at least 0.9.
+when its score is at least `JUDGE_CORRECT_FROM`, 0.9 by default. Set it in the environment
+or `.env`; `--correct-from` overrides it for one run. `JUDGE_MODEL` sets the judge's model.
 
 The report, `eval_reports/<time>-<commit>-e2e-<prefix>.json`, records the following:
 

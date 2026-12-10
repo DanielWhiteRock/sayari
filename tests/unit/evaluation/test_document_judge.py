@@ -5,7 +5,6 @@ import json
 import pytest
 
 from docpipe.application.evaluation.document_judge import (
-    CORRECT_FROM,
     LlmDocumentJudge,
     flow_total,
     judge_question,
@@ -59,7 +58,7 @@ def test_a_document_with_no_findings_scores_one() -> None:
     counts = score_findings(TOKENS, DocumentFindings(wrong=[], missed=[]))
     assert counts == JudgeCounts(entities=4, correct=4, extra=0, missed=0)
     assert counts.score == 1.0
-    assert counts.is_correct
+    assert counts.is_correct(0.9)
 
 
 def test_a_wrong_category_counts_against_precision_and_recall() -> None:
@@ -114,10 +113,13 @@ def test_a_finding_for_a_token_that_does_not_exist_is_invalid() -> None:
         score_findings(TOKENS, DocumentFindings(wrong=wrong, missed=[]))
 
 
-def test_a_document_is_correct_from_the_threshold_up() -> None:
-    assert CORRECT_FROM == 0.9
-    assert JudgeCounts(entities=10, correct=9, extra=1, missed=1).is_correct  # 18/20
-    assert not JudgeCounts(entities=10, correct=9, extra=1, missed=2).is_correct  # 18/21
+def test_a_document_is_correct_from_the_given_threshold_up() -> None:
+    at_090 = JudgeCounts(entities=10, correct=9, extra=1, missed=1)  # 18/20
+    below = JudgeCounts(entities=10, correct=9, extra=1, missed=2)  # 18/21
+    assert at_090.is_correct(0.9)
+    assert not below.is_correct(0.9)
+    assert not at_090.is_correct(0.95), "a stricter threshold is honoured"
+    assert below.is_correct(0.8)
 
 
 def test_the_flow_total_sums_the_counts_of_every_document() -> None:

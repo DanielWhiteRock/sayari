@@ -37,6 +37,7 @@ from docpipe.infrastructure.llm.structured import (  # noqa: E402
     AnthropicStructuredLlm,
     ClaudeCliStructuredLlm,
 )
+from docpipe.infrastructure.settings import JudgeSettings  # noqa: E402
 from e2e_judging import (  # noqa: E402
     JUDGE_PROMPT,
     JudgeCall,
@@ -64,7 +65,12 @@ def parse() -> argparse.Namespace:
     parser.add_argument("--log", type=Path, help="append one JSON line per document to this file")
     parser.add_argument("--note", default="", help="free text stored with each --log line")
     parser.add_argument("--no-judge", action="store_true", help="skip the document judge")
-    parser.add_argument("--judge-model", default="claude-opus-5-5")
+    judge = JudgeSettings()
+    parser.add_argument("--judge-model", default=judge.judge_model, help="env JUDGE_MODEL")
+    parser.add_argument(
+        "--correct-from", type=float, default=judge.judge_correct_from,
+        help="a document is correct at this judge score or above (env JUDGE_CORRECT_FROM)",
+    )  # fmt: skip
     parser.add_argument(
         "--judge-provider", choices=["claude_cli", "anthropic"], default="claude_cli"
     )
@@ -165,7 +171,7 @@ def run_judge(
     print(f"judging {len(tokens)} documents with {args.judge_model}...", flush=True)
     results = judge_all(
         make_judge(args), {name: (cases[name].text, found) for name, found in tokens.items()},
-        args.judge_workers,
+        args.judge_workers, args.correct_from,
     )  # fmt: skip
     print(f"{'document':<24}{'judge':>8}{'correct':>8}{'annot':>8}{'in':>9}{'out':>8}{'time':>9}")
     pairs: list[tuple[float, float]] = []
@@ -178,7 +184,7 @@ def run_judge(
         if "score" in result and truth is not None:
             pairs.append((result["score"], truth))
         print(judge_row(item["document"], result, truth))
-    summary = judge_total(list(results.values()))
+    summary = judge_total(list(results.values()), args.correct_from)
     print(
         f"{'FLOW TOTAL':<24}{summary['score']:8.3f}{'yes' if summary['correct'] else 'NO':>8}"
         f"   {summary['documents_correct']}/{summary['documents_judged']} documents correct"
@@ -187,7 +193,8 @@ def run_judge(
         "model": args.judge_model,
         "prompt": JUDGE_PROMPT.name,
         "total": summary,
-        "calibration": calibration(pairs),
+        "correct_from": args.correct_from,
+        "calibration": calibration(pairs, args.correct_from),
     }
 
 

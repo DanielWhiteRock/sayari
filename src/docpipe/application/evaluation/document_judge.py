@@ -13,7 +13,6 @@ from pydantic import ValidationError
 
 from docpipe.application.evaluation.end_to_end import REJECTED, FinalToken
 from docpipe.domain.document_judgement import (
-    CORRECT_FROM,
     DocumentFindings,
     DocumentJudgement,
     JudgeCounts,
@@ -23,7 +22,7 @@ from docpipe.domain.enums import Category
 from docpipe.domain.errors import LlmInvalidOutput
 from docpipe.domain.ports import StructuredLlm
 
-__all__ = ["CORRECT_FROM", "LlmDocumentJudge", "flow_total", "judge_question", "score_findings"]
+__all__ = ["LlmDocumentJudge", "flow_total", "judge_question", "score_findings"]
 
 OPEN, CLOSE = "<document_data>", "</document_data>"
 CATEGORIES = [category.value for category in Category]

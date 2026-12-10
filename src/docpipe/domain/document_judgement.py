@@ -8,8 +8,6 @@ from docpipe.domain.base import Frozen
 from docpipe.domain.entities import LlmUsage
 from docpipe.domain.enums import Category
 
-CORRECT_FROM = 0.9  # a document is correct when its judge score is at least this
-
 
 class Problem(StrEnum):
     WRONG_CATEGORY = "wrong_category"  # an entity with the wrong label
@@ -50,9 +48,9 @@ class JudgeCounts(Frozen):
         denominator = 2 * self.correct + self.extra + self.missed
         return 1.0 if denominator == 0 else 2 * self.correct / denominator
 
-    @property
-    def is_correct(self) -> bool:
-        return self.score >= CORRECT_FROM
+    def is_correct(self, correct_from: float) -> bool:
+        """Correct when the score reaches the threshold (JUDGE_CORRECT_FROM, default 0.9)."""
+        return self.score >= correct_from
 
 
 class DocumentJudgement(Frozen):

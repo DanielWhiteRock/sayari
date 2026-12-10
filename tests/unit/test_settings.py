@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from docpipe.infrastructure.settings import SPACY_DEFAULT_TYPES, Settings
+from docpipe.infrastructure.settings import SPACY_DEFAULT_TYPES, JudgeSettings, Settings
 
 
 def settings(**env: str) -> Settings:
@@ -64,3 +64,22 @@ def test_secrets_are_not_shown_in_repr() -> None:
 def test_limits_must_be_positive(field: str) -> None:
     with pytest.raises(ValidationError):
         settings(**{field: "0"})
+
+
+def test_the_judge_threshold_defaults_to_090_and_comes_from_the_environment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    assert JudgeSettings(_env_file=None).judge_correct_from == 0.9
+    monkeypatch.setenv("JUDGE_CORRECT_FROM", "0.95")
+    monkeypatch.setenv("JUDGE_MODEL", "claude-sonnet-5-5")
+    judge = JudgeSettings(_env_file=None)
+    assert (judge.judge_correct_from, judge.judge_model) == (0.95, "claude-sonnet-5-5")
+
+
+@pytest.mark.parametrize("value", ["0", "-0.1", "1.01", "high"])
+def test_a_judge_threshold_outside_zero_to_one_is_rejected(
+    monkeypatch: pytest.MonkeyPatch, value: str
+) -> None:
+    monkeypatch.setenv("JUDGE_CORRECT_FROM", value)
+    with pytest.raises(ValidationError):
+        JudgeSettings(_env_file=None)

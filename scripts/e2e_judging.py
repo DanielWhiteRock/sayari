@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from docpipe.application.evaluation.document_judge import CORRECT_FROM, flow_total
+from docpipe.application.evaluation.document_judge import flow_total
 from docpipe.application.evaluation.end_to_end import FinalToken
 from docpipe.domain.document_judgement import DocumentJudgement, JudgeCounts
 from docpipe.domain.errors import LlmError
@@ -36,39 +36,44 @@ def counts_of(item: dict[str, Any]) -> JudgeCounts:
     return JudgeCounts.model_validate(item["counts"])
 
 
-def judged(judgement: DocumentJudgement) -> dict[str, Any]:
+def judged(judgement: DocumentJudgement, correct_from: float) -> dict[str, Any]:
     counts = judgement.counts
     return {
         "score": counts.score,
-        "correct": counts.is_correct,
+        "correct": counts.is_correct(correct_from),
         "counts": counts.model_dump(),
         "usage": judgement.usage.model_dump(),
         "findings": judgement.findings.model_dump(mode="json"),
     }
 
 
-def judge_one(judge: JudgeCall, text: str, tokens: Sequence[FinalToken]) -> dict[str, Any]:
+def judge_one(
+    judge: JudgeCall, text: str, tokens: Sequence[FinalToken], correct_from: float
+) -> dict[str, Any]:
     """One document's judgement as report data; a failed call is recorded, not raised."""
     try:
-        return judged(judge(text, tokens))
+        return judged(judge(text, tokens), correct_from)
     except LlmError as error:
         usage = error.usage.model_dump() if error.usage else None
         return {"error": f"{type(error).__name__}: {error}", "usage": usage}
 
 
 def judge_all(
-    judge: JudgeCall, documents: dict[str, tuple[str, list[FinalToken]]], workers: int
+    judge: JudgeCall,
+    documents: dict[str, tuple[str, list[FinalToken]]],
+    workers: int,
+    correct_from: float,
 ) -> dict[str, dict[str, Any]]:
     """Every document judged, a few at a time."""
     with ThreadPoolExecutor(max_workers=max(workers, 1)) as pool:
         futures = {
-            name: pool.submit(judge_one, judge, text, tokens)
+            name: pool.submit(judge_one, judge, text, tokens, correct_from)
             for name, (text, tokens) in documents.items()
         }
         return {name: future.result() for name, future in futures.items()}
 
 
-def judge_total(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
+def judge_total(results: Sequence[dict[str, Any]], correct_from: float) -> dict[str, Any]:
     """The flow's score and correctness, with the judge's own cost and speed."""
     ok = [item for item in results if "counts" in item]
     usage = [item["usage"] for item in results if item.get("usage")]
@@ -76,8 +81,8 @@ def judge_total(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
     latencies = sorted(item["latency_ms"] for item in usage)
     return {
         "score": total.score,
-        "correct": total.is_correct,
-        "correct_from": CORRECT_FROM,
+        "correct": total.is_correct(correct_from),
+        "correct_from": correct_from,
         "counts": total.model_dump(),
         "documents_judged": len(ok),
         "documents_failed": len(results) - len(ok),
@@ -89,12 +94,12 @@ def judge_total(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def calibration(pairs: Sequence[tuple[float, float]]) -> dict[str, Any] | None:
+def calibration(pairs: Sequence[tuple[float, float]], correct_from: float) -> dict[str, Any] | None:
     """How well the judge's score tracks the annotation score (strict F1) per document."""
     if not pairs:
         return None
     gaps = [abs(judge - truth) for judge, truth in pairs]
-    agree = sum((judge >= CORRECT_FROM) == (truth >= CORRECT_FROM) for judge, truth in pairs)
+    agree = sum((judge >= correct_from) == (truth >= correct_from) for judge, truth in pairs)
     return {
         "documents": len(pairs),
         "mean_abs_gap": sum(gaps) / len(gaps),

@@ -9,7 +9,7 @@ Three checks work at three different scales:
 |---|---|---|---|
 | Evaluation gate | Golden cases: extraction spans and single-token labels | Before a rule set, prompt or ladder version is activated | Whether the draft goes live |
 | Token judge (`LlmJudge`) | One label with its context and the reasoning given | Inside the gate, on a fixed sample | Whether the reasoning supports the label; its agreement is a gate threshold |
-| Document judge (`LlmDocumentJudge`) | A whole processed document and every final token | After a document finishes processing, in `scripts/e2e_eval.py` | The document's score, whether it is correct (0.9 or more), and the flow's total score |
+| Document judge (`LlmDocumentJudge`) | A whole processed document and every final token | After a document finishes processing, in `scripts/e2e_eval.py` | The document's score, whether it is correct (score at the threshold or above, 0.9 by default), and the flow's total score |
 
 The gate and the token judge are described in the spec and in "Changing rules and
 prompts safely" in the root README. This document adds the document judge, the
@@ -44,7 +44,9 @@ The judge returns only its findings; the score is computed from them, in code:
 **score = 2·correct / (2·correct + extra + missed)**. This is the same strict F1 the
 annotation scorer uses, so the two numbers can be compared directly. A document with
 nothing to find and nothing found scores 1.0. A document is **correct when its score is
-at least 0.9**.
+at least the threshold**: `JUDGE_CORRECT_FROM`, 0.9 by default, read from the environment
+or `.env` (`JudgeSettings`). `--correct-from` overrides it for one run. It must be above 0
+and at most 1, and every report records the threshold it used.
 
 The **flow total** adds up every document's correct, extra and missed counts and applies
 the same formula: one micro-averaged score for the whole run. The run also counts how many
@@ -63,7 +65,7 @@ The golden and held-out documents also have human annotations. For them the repo
 the judge's score next to the annotation-based strict F1 and records:
 
 - the mean and largest gap between the two scores;
-- correctness agreement: how often both put the document on the same side of 0.9.
+- correctness agreement: how often both put the document on the same side of the threshold.
 
 When the judge and the annotation disagree, the finding is read against the document
 before anything is changed. Either the annotation was wrong, and it is corrected under the
@@ -76,7 +78,7 @@ flowchart TD
     C[Commit] --> R[e2e_eval.py: documents through POST /process]
     R --> J[Document judge on every completed document]
     J --> S[Score per document and flow total, tagged with the commit]
-    S --> Q{Every document 0.9 or more,<br/>and flow total 0.9 or more?}
+    S --> Q{Every document and the flow total<br/>at the threshold or above?}
     Q -->|yes| D[Report published; done]
     Q -->|no| F[Read each finding against the document]
     F --> W{Is the finding real?}
@@ -96,7 +98,7 @@ The rules of the loop:
 3. **Nothing goes live ungated.** Rule set and prompt changes still go through the
    evaluation gate. Code changes must pass `make check`, which includes the held-out
    extraction floors.
-4. **Rerun what changed.** Documents under 0.9 are run again on the new commit, and the
+4. **Rerun what changed.** Documents under the threshold are run again on the new commit, and the
    new report replaces the old one as that set's current result.
 
 ## Monitoring per commit
@@ -112,8 +114,8 @@ it.
 
 | Signal | From | Watch for |
 |---|---|---|
-| Flow total score | `judge.total.score` | Below 0.9, or lower than the previous commit |
-| Documents correct | `judge.total.documents_correct` / `documents_judged` | Any document dropping below 0.9 that was correct at the previous commit |
+| Flow total score | `judge.total.score` | Below the threshold, or lower than the previous commit |
+| Documents correct | `judge.total.documents_correct` / `documents_judged` | Any document dropping below the threshold that was correct at the previous commit |
 | Judge cost | `judge.total.input_tokens`, `output_tokens`, `latency_ms_total`, `latency_ms_max` | Input per document far above its expected size: the token list or prompt has grown |
 | Judge failures | `judge.total.documents_failed` | Above zero: a timeout or a schema problem in the judge |
 | Calibration | `judge.calibration` | Mean gap above 0.05, or agreement below 0.9: the judge or the annotations need a look |
