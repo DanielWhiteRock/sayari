@@ -176,3 +176,13 @@ audit, or the inbox that drives processing":)
 
 **23.**
 > yes go a head
+
+**24.**
+> request replay rejected
+>
+> was this was fixed? why it happend?
+
+**25.**
+> no leave it its a good example, cool,please make artifacts public and add them to readme and add thresholds for alerts for critical, on one line . on score degradation and show in red if "alert is on"
+>
+> then please review our project with fresh eyes and say what you would have done differently and what it would have improved ,
